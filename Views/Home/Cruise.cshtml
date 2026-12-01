@@ -1,0 +1,232 @@
+@model List<LTW.Models.DuThuyen>
+
+@{
+    ViewData["Title"] = "Tìm du thuyền";
+    var vinhAll = (List<string>)ViewBag.VinhAll;
+    var tenAll = (List<string>)ViewBag.TenAll;
+    var tienIchAll = (List<string>)ViewBag.TienIchAll;
+    var saoChon = (int[])ViewBag.SaoChon;
+    var tienIchChon = (string[])ViewBag.TienIchChon;
+    string sapXep = ViewBag.SapXep ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/gd-datve.css" asp-append-version="true">
+}
+
+
+        <!-- ═══ HERO BANNER SECTION ═══ -->
+        <section class="hero-banner-section">
+            <div class="banner-bg">
+                <img src="~/images/banner-cruise.png" alt="Banner Du Thuyền 6 Thái Tử" class="banner-img">
+            </div>
+        </section>
+
+        <!-- ═══ OVERLAPPING SEARCH CARD ═══ -->
+        <div class="search-card-wrapper">
+            <div class="search-card">
+                <h2>Mở cánh cửa khám phá cùng 6 Thái Tử</h2>
+                <p class="sub">Khám phá thiên đường biển đảo cùng du thuyền 5★</p>
+
+                <form asp-controller="Home" asp-action="Cruise" method="get" class="form-grid">
+
+                    <!-- Options Bar (Radio & Checkbox) -->
+                    <div class="options-bar">
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="tripType" value="oneWay" checked>
+                                <span>2 Ngày 1 Đêm</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="tripType" value="roundTrip">
+                                <span>3 Ngày 2 Đêm</span>
+                            </label>
+                        </div>
+
+                        <label class="checkbox-right">
+                            <input type="checkbox">
+                            <span>Ưu đãi tốt nhất</span>
+                        </label>
+                    </div>
+
+                    <!-- Row 1: Điểm đến & Hãng du thuyền -->
+                    <div class="form-row col-2">
+                        <div class="field-box">
+                            <label>Khu vực vịnh</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-ship"></i>
+                                <select name="vinh">
+                                    <option value="">Tất cả khu vực</option>
+                                    @foreach (var v in vinhAll)
+                                    {
+                                        <option value="@v" selected="@(v == (string?)ViewBag.Vinh)">@v</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Hạng du thuyền</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-anchor"></i>
+                                <select name="ten">
+                                    <option value="">Tất cả du thuyền</option>
+                                    @foreach (var tn in tenAll)
+                                    {
+                                        <option value="@tn" selected="@(tn == (string?)ViewBag.Ten)">@tn</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Ngày đi -->
+                    <div class="form-row col-1">
+                        <div class="field-box">
+                            <label>Ngày khởi hành</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="date" value="2026-07-24">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Hành khách & Nút tìm kiếm -->
+                    <div class="form-row col-4">
+                        <div class="field-box">
+                            <label>Người lớn</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="2" min="1">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Trẻ em</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Em bé</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <button type="submit" class="submit-btn">
+                                Tìm du thuyền
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- ═══ MAIN LISTING CONTAINER ═══ -->
+        <div class="listing-container">
+
+            <div class="results-header" data-aos="fade-up">
+                <div class="results-count">
+                    <h2>Tìm thấy @Model.Count kết quả</h2>
+                    <div class="results-dash">///////</div>
+                </div>
+
+                <div class="sort-dropdown">
+                    <select name="sapXep" form="filterForm" onchange="this.form.submit()">
+                        <option value="" selected="@(sapXep == "")">Không sắp xếp</option>
+                        <option value="gia" selected="@(sapXep == "gia")">Giá tăng dần</option>
+                        <option value="giagiam" selected="@(sapXep == "giagiam")">Giá giảm dần</option>
+                        <option value="danhgia" selected="@(sapXep == "danhgia")">Đánh giá cao nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="listing-grid">
+
+                <aside class="filter-sidebar" data-aos="fade-up">
+                    <form id="filterForm" asp-controller="Home" asp-action="Cruise" method="get">
+                        <input type="hidden" name="vinh" value="@ViewBag.Vinh">
+                        <input type="hidden" name="ten" value="@ViewBag.Ten">
+
+                        <div class="filter-top">
+                            <h3>Lọc kết quả</h3>
+                            <a class="filter-clear" href="@Url.Action("Cruise", "Home", new { vinh = (string?)ViewBag.Vinh, ten = (string?)ViewBag.Ten })"
+                               onclick="location.href=this.href">Xóa lọc</a>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">Xếp hạng sao</div>
+                            <div class="checkbox-list">
+                                @foreach (var s in new[] { 5, 4, 3 })
+                                {
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="sao" value="@s" checked="@saoChon.Contains(s)" onchange="this.form.submit()"> @s sao
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">Tiện ích</div>
+                            <div class="checkbox-list">
+                                @foreach (var ti in tienIchAll)
+                                {
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="tienIch" value="@ti" checked="@tienIchChon.Contains(ti)" onchange="this.form.submit()"> @ti
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </form>
+                </aside>
+
+                <div class="cards-list">
+                    @if (!Model.Any())
+                    {
+                        <p style="padding:24px;color:#64748B;">Không tìm thấy du thuyền phù hợp. Hãy thử đổi khu vực hoặc bỏ bớt bộ lọc.</p>
+                    }
+
+                    @foreach (var d in Model)
+                    {
+                        var tags = d.TienIchList;
+                        <div class="product-card">
+                            <div class="card-img-wrap">
+                                <img src="@d.HinhAnhHienThi" alt="@d.TenDuThuyen">
+                                <div class="rating-badge"><i class="fa-solid fa-star"></i> @d.DanhGiaText</div>
+                            </div>
+                            <div class="card-info">
+                                <div>
+                                    <div class="card-location"><i class="fa-solid fa-location-dot"></i> @d.DiaDiem</div>
+                                    <h3 class="card-title">@d.TenDuThuyen</h3>
+                                    <div class="card-sub"><i class="fa-solid fa-anchor"></i> @d.MoTaNgan</div>
+                                    <div class="tags-row">
+                                        @foreach (var ti in tags.Take(5))
+                                        {
+                                            <span class="tag-badge">@ti</span>
+                                        }
+                                        @if (tags.Length > 5)
+                                        {
+                                            <span class="tag-badge">+ @(tags.Length - 5)</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="card-bottom">
+                                    <div class="price-wrap">
+                                        <span class="price-num">@d.GiaText</span>
+                                        <span class="price-unit">/khách</span>
+                                    </div>
+                                    <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@d.MaDuThuyen" class="btn-book">Đặt ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>

@@ -1,0 +1,233 @@
+/* =====================================================
+   PAYMENT.CSS — Trang thanh toán
+   ===================================================== */
+
+/* ── Banner ── */
+.payment-banner {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--white);
+}
+
+.payment-banner h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.payment-banner p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 6px;
+}
+
+/* ── Layout 2 cột ── */
+.payment-container {
+    display: flex;
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}
+
+.payment-content {
+    flex: 2;
+}
+
+/* ── Payment card ── */
+.payment-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.payment-card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.payment-card h2 i {
+    color: var(--primary);
+}
+
+/* ── Order info ── */
+.order-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.order-info p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    line-height: 1.7;
+}
+
+.order-info p strong {
+    color: var(--gray-800);
+}
+
+.order-info hr {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 14px 0;
+}
+
+/* ── Payment method ── */
+.payment-method {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.qr-box {
+    text-align: center;
+    padding: 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+}
+
+.qr-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.qr-box img {
+    max-width: 180px;
+    margin: 0 auto 12px;
+}
+
+.qr-box p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.counter-box {
+    padding: 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+}
+
+.counter-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.counter-box p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ── Sidebar summary ── */
+.booking-summary {
+    flex: 1;
+    position: sticky;
+    top: calc(72px + 16px);
+    align-self: flex-start;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.booking-summary h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.booking-summary h2 i {
+    color: var(--primary);
+}
+
+.booking-summary .summary-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.booking-summary .summary-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.booking-summary .summary-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.booking-summary hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+}
+
+.booking-summary .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.booking-summary .summary-total h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.booking-summary .summary-total h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0;
+}
+
+.summary-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.summary-btn a {
+    text-align: center;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .payment-container {
+        flex-direction: column;
+    }
+
+    .booking-summary {
+        position: static;
+    }
+
+    .payment-method {
+        grid-template-columns: 1fr;
+    }
+}

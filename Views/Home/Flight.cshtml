@@ -1,0 +1,215 @@
+@model List<LTW.Models.ChuyenBay>
+
+@{
+    ViewData["Title"] = "Tìm vé máy bay giá rẻ";
+    var hangList = (List<HangHangKhong>)ViewBag.Hang;
+    var hangChon = (int[])ViewBag.HangChon;
+    var gioChon = (string[])ViewBag.GioChon;
+    string sapXep = ViewBag.SapXep ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/gd-datve.css" asp-append-version="true">
+}
+
+
+        <!-- ═══ HERO BANNER SECTION ═══ -->
+        <section class="hero-banner-section">
+            <div class="banner-bg">
+                <img src="~/images/banner-flight.png" alt="Banner Máy Bay 6 Thái Tử" class="banner-img">
+            </div>
+        </section>
+
+        <!-- ═══ OVERLAPPING SEARCH CARD ═══ -->
+        <div class="search-card-wrapper">
+            <div class="search-card">
+                <h2>Mở cánh cửa khám phá cùng 6 Thái Tử</h2>
+                <p class="sub">6 Thái Tử - Đặt chân lên đỉnh mây với một bước nhảy</p>
+
+                <form asp-controller="Home" asp-action="Flight" method="get" class="form-grid">
+
+                    <!-- Options Bar (Radio & Checkbox) -->
+                    <div class="options-bar">
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="tripType" value="oneWay" checked>
+                                <span>Một chiều</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="tripType" value="roundTrip">
+                                <span>Khứ hồi</span>
+                            </label>
+                        </div>
+
+                        <label class="checkbox-right">
+                            <input type="checkbox">
+                            <span>Vé rẻ nhất tháng</span>
+                        </label>
+                    </div>
+
+                    <!-- Row 1: Điểm đi & Điểm đến -->
+                    <div class="form-row col-2">
+                        <div class="field-box">
+                            <label>Điểm đi</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-plane-departure"></i>
+                                <input type="text" name="di" value="@ViewBag.Di" placeholder="Vui lòng nhập điểm đi (Ví dụ: Hà Nội HAN)">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Điểm đến</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-plane-arrival"></i>
+                                <input type="text" name="den" value="@ViewBag.Den" placeholder="Vui lòng nhập điểm đến (Ví dụ: TP.HCM SGN)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Ngày đi -->
+                    <div class="form-row col-1">
+                        <div class="field-box">
+                            <label>Ngày đi</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                <input type="date" name="ngay" value="@ViewBag.Ngay">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Hành khách & Nút tìm kiếm -->
+                    <div class="form-row col-4">
+                        <div class="field-box">
+                            <label>Người lớn</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="1" min="1">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Trẻ em</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Em bé</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="number" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="field-box">
+                            <button type="submit" class="submit-btn">
+                                Tìm chuyến bay
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- ═══ MAIN LISTING CONTAINER ═══ -->
+        <div class="listing-container">
+
+            <div class="results-header" data-aos="fade-up">
+                <div class="results-count">
+                    <h2>Tìm thấy @Model.Count chuyến bay</h2>
+                    <div class="results-dash">///////</div>
+                </div>
+
+                <div class="sort-dropdown">
+                    <select name="sapXep" form="filterForm" onchange="this.form.submit()">
+                        <option value="" selected="@(sapXep == "")">Không sắp xếp</option>
+                        <option value="gia" selected="@(sapXep == "gia")">Giá rẻ nhất</option>
+                        <option value="gio" selected="@(sapXep == "gio")">Giờ cất cánh sớm nhất</option>
+                        <option value="nhanh" selected="@(sapXep == "nhanh")">Thời gian bay ngắn nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="listing-grid">
+
+                <!-- Bộ lọc -->
+                <aside class="filter-sidebar" data-aos="fade-up">
+                    <form id="filterForm" asp-controller="Home" asp-action="Flight" method="get">
+                        <input type="hidden" name="di" value="@ViewBag.Di">
+                        <input type="hidden" name="den" value="@ViewBag.Den">
+                        <input type="hidden" name="ngay" value="@ViewBag.Ngay">
+
+                        <div class="filter-top">
+                            <h3>Lọc chuyến bay</h3>
+                            <a class="filter-clear" href="@Url.Action("Flight", "Home", new { di = (string?)ViewBag.Di, den = (string?)ViewBag.Den, ngay = (string?)ViewBag.Ngay })"
+                               onclick="location.href=this.href">Xóa lọc</a>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">Hãng hàng không</div>
+                            <div class="checkbox-list">
+                                @foreach (var h in hangList)
+                                {
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hang" value="@h.MaHang" checked="@hangChon.Contains(h.MaHang)" onchange="this.form.submit()"> @h.TenHang
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="filter-title">Giờ cất cánh</div>
+                            <div class="checkbox-list">
+                                <label class="checkbox-item"><input type="checkbox" name="gio" value="sang" checked="@gioChon.Contains("sang")" onchange="this.form.submit()"> Buổi sáng (trước 12:00)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="gio" value="chieu" checked="@gioChon.Contains("chieu")" onchange="this.form.submit()"> Buổi chiều (12:00 - 18:00)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="gio" value="toi" checked="@gioChon.Contains("toi")" onchange="this.form.submit()"> Buổi tối (sau 18:00)</label>
+                            </div>
+                        </div>
+                    </form>
+                </aside>
+
+                <!-- Danh sách chuyến bay từ SQL -->
+                <div class="cards-list">
+                    @if (!Model.Any())
+                    {
+                        <p style="padding:24px;color:#64748B;">Không tìm thấy chuyến bay phù hợp. Hãy thử đổi điểm đi/điểm đến hoặc bỏ bớt bộ lọc.</p>
+                    }
+
+                    @foreach (var cb in Model)
+                    {
+                        <div class="product-card">
+                            <div class="card-img-wrap">
+                                <img src="@cb.HinhAnhHienThi" alt="@cb.MaHangNavigation.TenHang">
+                            </div>
+
+                            <div class="card-info">
+                                <div>
+                                    <div class="card-location"><i class="fa-solid fa-plane"></i> Chặng: @cb.SanBayDiNavigation.ThanhPho (@cb.SanBayDiNavigation.MaIata) ➔ @cb.SanBayDenNavigation.ThanhPho (@cb.SanBayDenNavigation.MaIata)</div>
+                                    <h3 class="card-title">@cb.MaHangNavigation.TenHang • Chuyến bay @cb.SoHieu</h3>
+                                    <div class="card-sub"><i class="fa-solid fa-clock"></i> Khởi hành: @cb.GioKhoiHanh.ToString("HH:mm dd/MM/yyyy") - Đến nơi: @cb.GioDen.ToString("HH:mm") (@cb.ThoiLuongText)</div>
+                                    <div class="tags-row">
+                                        <span class="tag-badge">@cb.TrangThai</span>
+                                        @if (cb.MaMayBayNavigation != null)
+                                        {
+                                            <span class="tag-badge">@cb.MaMayBayNavigation.DongMayBay</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="card-bottom">
+                                    <div class="price-wrap">
+                                        <span class="price-num">@cb.GiaVeText</span>
+                                        <span class="price-unit">/vé</span>
+                                    </div>
+                                    <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.MaChuyenBay" class="btn-book">Chọn chuyến</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>

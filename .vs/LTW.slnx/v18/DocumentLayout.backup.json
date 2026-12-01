@@ -1,0 +1,146 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\LTW\\LTW\\LTW\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\cosodulieuchuyenbaycontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\cosodulieuchuyenbaycontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\loaichotau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\loaichotau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\phongduthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\phongduthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\maybay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\maybay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\hanghangkhong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\hanghangkhong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\appsettings.json*",
+              "RelativeToolTip": "appsettings.json*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-01T09:29:57.474Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CoSoDuLieuChuyenBayContext.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\CoSoDuLieuChuyenBayContext.cs",
+              "RelativeDocumentMoniker": "Models\\CoSoDuLieuChuyenBayContext.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\CoSoDuLieuChuyenBayContext.cs",
+              "RelativeToolTip": "Models\\CoSoDuLieuChuyenBayContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:27:06.064Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PhongDuThuyen.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\PhongDuThuyen.cs",
+              "RelativeDocumentMoniker": "Models\\PhongDuThuyen.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\PhongDuThuyen.cs",
+              "RelativeToolTip": "Models\\PhongDuThuyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:26:58.707Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MayBay.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\MayBay.cs",
+              "RelativeDocumentMoniker": "Models\\MayBay.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\MayBay.cs",
+              "RelativeToolTip": "Models\\MayBay.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:26:58.101Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoaiChoTau.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\LoaiChoTau.cs",
+              "RelativeDocumentMoniker": "Models\\LoaiChoTau.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\LoaiChoTau.cs",
+              "RelativeToolTip": "Models\\LoaiChoTau.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAA8wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:26:57.277Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HangHangKhong.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\HangHangKhong.cs",
+              "RelativeDocumentMoniker": "Models\\HangHangKhong.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\HangHangKhong.cs",
+              "RelativeToolTip": "Models\\HangHangKhong.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:26:56.494Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T09:26:52.334Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

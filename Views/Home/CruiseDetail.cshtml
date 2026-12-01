@@ -1,0 +1,139 @@
+@model LTW.Models.DuThuyen
+
+@{
+    var d = Model;
+    ViewData["Title"] = d.TenDuThuyen;
+    var anhKhac = ((List<string?>)ViewBag.AnhKhac).Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/gd-ketqua.css" asp-append-version="true">
+}
+
+        <div class="detail-container">
+            <div class="detail-header" data-aos="fade-up">
+                <div class="detail-title-wrap">
+                    <h1>@d.TenDuThuyen</h1>
+                    <div class="detail-meta">
+                        <span class="detail-rating"><i class="fa-solid fa-star"></i> @(d.DanhGia.HasValue ? (d.DanhGia.Value / 2).ToString("0.0") : "-") (@d.SoDanhGia đánh giá)</span>
+                        <span class="detail-location"><i class="fa-solid fa-anchor"></i> @(d.DiaChiCang ?? d.DiaDiem) <a href="#sec-intro">Xem bản đồ và lịch trình</a></span>
+                    </div>
+                    <div class="detail-dash">///////</div>
+                </div>
+                <div class="detail-price-top"><span class="price-num">@d.GiaText</span><span class="price-unit">/ khách</span></div>
+            </div>
+
+            <div class="detail-gallery" data-aos="fade-up" data-aos-delay="100">
+                <div class="main-photo-box">
+                    <img src="@d.HinhAnhHienThi" id="mainGalleryImg" alt="@d.TenDuThuyen">
+                    <button class="gallery-nav prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="gallery-nav next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="gallery-thumbs">
+                        <div class="thumb-item active"><img src="@d.HinhAnhHienThi" alt="@d.TenDuThuyen"></div>
+                        @foreach (var a in anhKhac)
+                        {
+                            <div class="thumb-item"><img src="@LTW.Models.DichVuHelper.Anh(a)" alt="Du thuyền khác"></div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky-tabs">
+                <div class="tabs-list">
+                    <a href="#sec-features" class="tab-link active">Đặc điểm</a>
+                    <a href="#sec-pricing" class="tab-link">Phòng & giá</a>
+                    <a href="#sec-intro" class="tab-link">Giới thiệu</a>
+                    <a href="#sec-rules" class="tab-link">Quy định</a>
+                    <a href="#sec-rules" class="tab-link">Đánh giá</a>
+                </div>
+            </div>
+
+            <section id="sec-features" class="highlights-grid" data-aos="fade-up">
+                <div class="highlights-content">
+                    <h2 class="sec-title">Đặc điểm nổi bật</h2>
+                    <div class="sec-dash">///////</div>
+                    <div class="highlights-bullets">
+                        @foreach (var b in d.DiemNoiBatList)
+                        {
+                            <div class="bullet-item"><i class="fa-solid fa-check"></i><span>@b</span></div>
+                        }
+                    </div>
+                </div>
+
+                <aside class="info-card">
+                    <h4>Thông tin du thuyền</h4>
+                    <div class="info-row"><span class="label"><i class="fa-solid fa-anchor"></i> Hạ thủy</span><span class="val">@d.NamHaThuy</span></div>
+                    <div class="info-row"><span class="label"><i class="fa-solid fa-bed"></i> Cabin</span><span class="val">@d.SoPhong</span></div>
+                    <div class="info-row"><span class="label"><i class="fa-solid fa-shield"></i> Thân vỏ</span><span class="val">@d.VoTau</span></div>
+                    <div class="info-row"><span class="label"><i class="fa-solid fa-route"></i> Hành trình</span><span class="val">@d.HanhTrinh</span></div>
+                    <div class="info-row"><span class="label"><i class="fa-solid fa-building"></i> Điều hành</span><span class="val">@d.DieuHanh</span></div>
+                </aside>
+            </section>
+
+            <section id="sec-pricing" class="pricing-section" data-aos="fade-up">
+                <div class="pricing-top">
+                    <div>
+                        <h2 class="sec-title">Các loại phòng & giá</h2>
+                        <div class="sec-dash">///////</div>
+                    </div>
+                    <button type="button" class="clear-btn clear-rooms-btn"><i class="fa-solid fa-xmark"></i> Xoá lựa chọn</button>
+                </div>
+
+                <div class="room-list">
+                    @foreach (var p in d.PhongDuThuyens.OrderBy(x => x.Gia))
+                    {
+                        <div class="room-item" data-price="@((long)p.Gia)">
+                            <div class="room-left">
+                                <img src="@p.HinhAnhHienThi" alt="@p.TenPhong" class="room-img">
+                                <div class="room-details">
+                                    <h3>@p.TenPhong</h3>
+                                    <p>
+                                        @if (p.DienTich.HasValue) { <span><i class="fa-solid fa-maximize"></i> @p.DienTich m²</span> }
+                                        <span><i class="fa-solid fa-user"></i> Tối đa: @p.SoNguoiToiDa người</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="room-right">
+                                <div class="room-price"><div class="num">@p.GiaText</div><div class="unit">/KHÁCH</div></div>
+                                <div class="counter-control">
+                                    <button type="button" class="counter-btn minus-btn" disabled>-</button>
+                                    <span class="counter-val">0</span>
+                                    <button type="button" class="counter-btn plus-btn">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="pricing-bottom-bar">
+                    <div class="total-left"><span>Tổng tiền</span><h2 id="totalPriceVal">0 đ</h2></div>
+                    <div class="total-actions">
+                        <a href="~/contact.html" class="charter-btn">Thuê trọn tàu</a>
+                        <a href="~/passenger.html" class="book-now-btn">Đặt ngay <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-intro" class="intro-section" data-aos="fade-up">
+                <h2 class="sec-title">Giới thiệu</h2>
+                <div class="sec-dash">///////</div>
+                <div class="intro-content">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px; color: #0F172A;">Giới thiệu về @d.TenDuThuyen</h3>
+                    <p>@d.GioiThieu</p>
+                    <img src="@d.HinhAnhHienThi" alt="@d.TenDuThuyen" class="intro-image">
+                </div>
+            </section>
+
+            <section id="sec-rules" class="rules-section" data-aos="fade-up">
+                <div class="rule-box">
+                    <h3>Quy định chung và lưu ý</h3>
+                    <div class="sec-dash">///////</div>
+                    <p>Bạn có thể xem Quy định chung và lưu ý: <a href="~/terms.html">Tại đây ➔</a></p>
+                </div>
+                <div class="rule-box">
+                    <h3>Câu hỏi thường gặp</h3>
+                    <div class="sec-dash">///////</div>
+                    <p>Bạn có thể xem Câu hỏi thường gặp: <a href="~/contact.html">Tại đây ➔</a></p>
+                </div>
+            </section>
+        </div>

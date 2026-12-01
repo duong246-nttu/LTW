@@ -1,0 +1,523 @@
+@model LTW.Models.TrangChuViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    var danhSachChuyenBay = (Model?.ChuyenBays ?? new List<LTW.Models.ChuyenBay>()).AsEnumerable();
+    var danhSachTau = Model?.ChuyenTaus ?? new List<LTW.Models.ChuyenTau>();
+    var danhSachThuyen = Model?.DuThuyens ?? new List<LTW.Models.DuThuyen>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true">
+}
+
+<!-- ═══ SEARCH CARD ═══ -->
+<section class="banner">
+    <img src="~/images/banner-index.png" alt="Banner" class="banner-bg">
+
+    <div class="search-card" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="search-card-title">Đặt vé dễ dàng — Hành trình trọn vẹn</h2>
+        <p class="search-card-desc">Đặt vé máy bay, du thuyền, tàu lửa nhanh chóng với giá tốt nhất</p>
+
+        <div class="search-inputs">
+            <div class="search-field search-field-select">
+                <i class="fa-solid fa-list"></i>
+                <select id="search-service-type">
+                    <option value="all">Tất cả dịch vụ</option>
+                    <option value="flight">✈ Vé máy bay</option>
+                    <option value="train">🚂 Vé tàu lửa</option>
+                    <option value="cruise">🚢 Du thuyền</option>
+                </select>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="search-field search-field-text">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-keyword" placeholder="Nhập điểm đến hoặc tên dịch vụ...">
+            </div>
+            <div class="search-field search-field-select">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <select id="search-price">
+                    <option>Tất cả mức giá</option>
+                    <option>Dưới 2 triệu</option>
+                    <option>2 - 5 triệu</option>
+                    <option>Trên 5 triệu</option>
+                </select>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <button type="button" class="search-submit-btn" onclick="executeSearch()">Tìm kiếm</button>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Section 1: Du thuyền phổ biến (dữ liệu tĩnh) ═══ -->
+<section class="popular-section" data-aos="fade-up">
+
+    <div class="section-header">
+        <div class="section-title">
+            <h2>Du thuyền mới <br>và phổ biến nhất</h2>
+            <img src="~/images/heading-border.png" alt="" class="heading-border">
+        </div>
+        <p class="section-desc">
+            Tận hưởng sự xa hoa và đẳng cấp tối đa trên du thuyền mới
+            nhất và phổ biến nhất. Khám phá hành trình tuyệt vời
+            đưa bạn vào thế giới sang trọng, tiện nghi.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        @if (!danhSachThuyen.Any())
+        {
+            <p class="section-desc">Hiện chưa có du thuyền nào. Vui lòng quay lại sau.</p>
+        }
+
+        @foreach (var dt in danhSachThuyen)
+        {
+            <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@dt.MaDuThuyen" class="product-card" data-aos="fade-up">
+                <div class="product-image">
+                    <img src="@dt.HinhAnhHienThi" alt="@dt.TenDuThuyen">
+                    <span class="badge-rating">⭐ @dt.DanhGiaText</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-body">
+                        <span class="badge-location"><i class="fa-solid fa-location-dot"></i> @dt.DiaDiem</span>
+                        <h3 class="product-name">@dt.TenDuThuyen</h3>
+                        <p class="product-desc"><i class="fa-solid fa-ship"></i> @dt.MoTaNgan</p>
+                    </div>
+                    <div class="product-footer">
+                        <p class="product-price">@dt.GiaText / khách</p>
+                        <span class="btn-book">Đặt ngay</span>
+                    </div>
+                </div>
+            </a>
+        }
+
+    </div>
+
+    <div class="view-all">
+        <a asp-controller="Home" asp-action="Cruise" class="view-all-link">
+            Xem tất cả Du thuyền <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+<!-- ═══ Section 2: Chuyến bay (lấy từ database) ═══ -->
+<section class="popular-section">
+
+    <div class="section-header">
+        <div class="section-title">
+            <h2>Chuyến bay <br>được yêu thích nhất</h2>
+            <img src="~/images/heading-border.png" alt="" class="heading-border">
+        </div>
+        <p class="section-desc">
+            Đặt vé máy bay giá rẻ đến các điểm đến du lịch hàng đầu.
+            Bay linh hoạt với nhiều hãng hàng không uy tín,
+            giá vé cạnh tranh cùng dịch vụ chuyên nghiệp.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        @if (!danhSachChuyenBay.Any())
+        {
+            <p class="section-desc">Hiện chưa có chuyến bay nào. Vui lòng quay lại sau.</p>
+        }
+
+        @foreach (var cb in danhSachChuyenBay.Take(6))
+        {
+            string hinhAnh = cb.HinhAnhHienThi;
+
+            TimeSpan thoiGianBay = cb.GioDen - cb.GioKhoiHanh;
+            string thoiLuong = $"{(int)thoiGianBay.TotalHours}h{thoiGianBay.Minutes:00}";
+            string giaVe = cb.GiaVe.HasValue ? cb.GiaVe.Value.ToString("N0") + "đ / vé" : "Liên hệ";
+
+            <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.MaChuyenBay" class="product-card">
+                <div class="product-image">
+                    <img src="@hinhAnh" alt="@cb.SoHieu">
+                    <span class="badge-rating">✈ @cb.TrangThai</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-body">
+                        <span class="badge-location">
+                            <i class="fa-solid fa-plane-departure"></i> @cb.MaHangNavigation?.TenHang
+                        </span>
+                        <h3 class="product-name">
+                            @cb.SanBayDiNavigation?.ThanhPho → @cb.SanBayDenNavigation?.ThanhPho
+                        </h3>
+                        <p class="product-desc">
+                            <i class="fa-regular fa-clock"></i>
+                            @cb.SoHieu - @thoiLuong - @cb.GioKhoiHanh.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+                    </div>
+                    <div class="product-footer">
+                        <p class="product-price">@giaVe</p>
+                        <span class="btn-book">Đặt ngay</span>
+                    </div>
+                </div>
+            </a>
+        }
+
+    </div>
+
+    <div class="view-all">
+        <a asp-controller="Home" asp-action="Flight" class="view-all-link">
+            Xem tất cả Vé máy bay <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+<!-- ═══ Section 3: Vé tàu lửa phổ biến (dữ liệu tĩnh) ═══ -->
+<section class="popular-section">
+
+    <div class="section-header">
+        <div class="section-title">
+            <h2>Tuyến tàu lửa <br>được ưa chuộng</h2>
+            <img src="~/images/heading-border.png" alt="" class="heading-border">
+        </div>
+        <p class="section-desc">
+            Trải nghiệm hành trình xuyên Việt trên những chuyến tàu
+            lửa chất lượng cao. Ngắm cảnh thiên nhiên tuyệt đẹp
+            với giá vé hợp lý và dịch vụ tận tâm.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        @if (!danhSachTau.Any())
+        {
+            <p class="section-desc">Hiện chưa có chuyến tàu nào. Vui lòng quay lại sau.</p>
+        }
+
+        @foreach (var tau in danhSachTau)
+        {
+            <a asp-controller="Home" asp-action="TrainDetail" asp-route-id="@tau.MaChuyenTau" class="product-card">
+                <div class="product-image">
+                    <img src="@tau.HinhAnhHienThi" alt="@tau.GaDiNgan - @tau.GaDenNgan">
+                    <span class="badge-rating">🚂 @tau.NhanNoiBat</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-body">
+                        <span class="badge-location"><i class="fa-solid fa-train"></i> @tau.TenTau</span>
+                        <h3 class="product-name">@tau.GaDiNgan → @tau.GaDenNgan</h3>
+                        <p class="product-desc"><i class="fa-regular fa-clock"></i> @tau.PhuDe - @tau.GioKhoiHanh.ToString("H'h'mm")</p>
+                    </div>
+                    <div class="product-footer">
+                        <p class="product-price">@tau.GiaVeText / vé</p>
+                        <span class="btn-book">Đặt ngay</span>
+                    </div>
+                </div>
+            </a>
+        }
+
+    </div>
+
+    <div class="view-all">
+        <a asp-controller="Home" asp-action="Train" class="view-all-link">
+            Xem tất cả Vé tàu lửa <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+
+<!-- ═══ Đánh giá của khách hàng ═══ -->
+<section class="testimonial-section">
+    <div class="testimonial-container">
+
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Đánh giá từ những<br>người đã trải nghiệm</h2>
+                <img src="~/images/heading-border.png" alt="" class="heading-border">
+            </div>
+            <p class="section-desc">
+                Khách hàng chia sẻ về những kỷ niệm tuyệt vời trên chuyến du lịch với chúng tôi.
+            </p>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="quote-icon">
+                <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <div class="testimonial-content">
+                <h3 class="testimonial-service" id="review-service">Du thuyền Heritage Bình Chuẩn</h3>
+                <p class="testimonial-text" id="review-text">
+                    Chị rất cảm ơn team đã tư vấn cho chị chọn du thuyền Heritage Bình Chuẩn. Bố mẹ chị rất ưng ý em ạ! Tàu đẹp, mang đậm phong cách Á Đông. Đồ ăn hợp khẩu vị. Các bạn nhân viên trên tàu nhiệt tình và chu đáo.
+                </p>
+                <p class="testimonial-author" id="review-author">CHỊ THU HÀ -</p>
+            </div>
+        </div>
+
+        <div class="testimonial-pills">
+            <button type="button" class="pill-btn active" onclick="selectReview(0)">Chị Thu Hà</button>
+            <button type="button" class="pill-btn" onclick="selectReview(1)">Anh Khánh</button>
+            <button type="button" class="pill-btn" onclick="selectReview(2)">Chị Linh - Anh Dũng</button>
+            <button type="button" class="pill-btn" onclick="selectReview(3)">Bạn Minh Hoàng</button>
+            <button type="button" class="pill-btn" onclick="selectReview(4)">Cô Thanh Hằng và bạn</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══ Các điểm đến ═══ -->
+<section class="destinations-section">
+    <div class="destinations-container">
+
+        <div class="destinations-header">
+            <h2>Các điểm đến của 6 Thái Tử</h2>
+            <p class="section-desc">Khám phá vẻ đẹp tuyệt vời từ Vịnh Hạ Long, Hà Nội, Đà Nẵng đến Nha Trang: Hành trình đến thiên đường du lịch</p>
+            <img src="~/images/heading-border.png" alt="" class="heading-border centered">
+        </div>
+
+        <div class="destinations-grid">
+
+            <div class="destination-card">
+                <div class="destination-img">
+                    <img src="~/images/vinhhalong.png" alt="Vịnh Hạ Long">
+                </div>
+                <h3 class="destination-title">Vịnh Hạ Long</h3>
+                <a asp-controller="Home" asp-action="Cruise" class="btn-destination-view">Xem ngay</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-img">
+                    <img src="~/images/vinhlanha.jpg" alt="Vịnh Lan Hạ">
+                </div>
+                <h3 class="destination-title">Vịnh Lan Hạ</h3>
+                <a asp-controller="Home" asp-action="Cruise" class="btn-destination-view">Xem ngay</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-img">
+                    <img src="~/images/hanoi.jpg" alt="Hà Nội - Sapa">
+                </div>
+                <h3 class="destination-title">Hà Nội - Sapa</h3>
+                <a asp-controller="Home" asp-action="Train" class="btn-destination-view">Xem ngay</a>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-img">
+                    <img src="~/images/danang.jpg" alt="Đà Nẵng - Nha Trang">
+                </div>
+                <h3 class="destination-title">Đà Nẵng - Nha Trang</h3>
+                <a asp-controller="Home" asp-action="Flight" class="btn-destination-view">Xem ngay</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Đối tác ═══ -->
+<section class="partners-section">
+    <div class="partners-container">
+
+        <div class="destinations-header">
+            <h2>Đối Tác Chiến Lược Các Hãng Dịch Vụ Lớn</h2>
+            <p class="section-desc">Hợp tác trực tiếp cùng các Hãng Hàng Không, Đường Sắt Việt Nam & Tập Đoàn Du Thuyền 5★ danh tiếng mang đến ưu đãi độc quyền dành riêng cho bạn.</p>
+            <img src="~/images/heading-border.png" alt="" class="heading-border centered">
+        </div>
+
+        <div class="partner-tabs">
+            <button type="button" class="partner-tab active" onclick="filterPartners('all')">⭐ Tất cả đối tác</button>
+            <button type="button" class="partner-tab" onclick="filterPartners('air')"><i class="fa-solid fa-plane"></i> Hàng không</button>
+            <button type="button" class="partner-tab" onclick="filterPartners('train')"><i class="fa-solid fa-train"></i> Đường sắt</button>
+            <button type="button" class="partner-tab" onclick="filterPartners('cruise')"><i class="fa-solid fa-ship"></i> Du thuyền 5★</button>
+        </div>
+
+        <div class="partners-luxury-grid">
+
+            <div class="partner-card" data-category="air">
+                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
+                <div class="partner-card-logo"><img src="~/images/logo-vietnamairlines.jpg" alt="Vietnam Airlines"></div>
+                <h4 class="partner-card-name">Vietnam Airlines</h4>
+                <p class="partner-card-sub">Hãng Hàng Không Quốc Gia</p>
+            </div>
+
+            <div class="partner-card" data-category="air">
+                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
+                <div class="partner-card-logo"><img src="~/images/Logo-VietjetAir.jpg" alt="VietJet Air"></div>
+                <h4 class="partner-card-name">VietJet Air</h4>
+                <p class="partner-card-sub">Bay Là Thích Ngay</p>
+            </div>
+
+            <div class="partner-card" data-category="air">
+                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
+                <div class="partner-card-logo"><img src="~/images/logo-bambooairways.png" alt="Bamboo Airways"></div>
+                <h4 class="partner-card-name">Bamboo Airways</h4>
+                <p class="partner-card-sub">Hơn Cả Một Chuyến Bay</p>
+            </div>
+
+            <div class="partner-card" data-category="train">
+                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
+                <div class="partner-card-logo"><img src="~/images/logo-duongsatbacnam.webp" alt="Đường Sắt Bắc Nam"></div>
+                <h4 class="partner-card-name">Đường Sắt Bắc Nam</h4>
+                <p class="partner-card-sub">Tổng Công Ty ĐSVN</p>
+            </div>
+
+            <div class="partner-card" data-category="train">
+                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
+                <div class="partner-card-logo"><img src="~/images/Logo_Spsapa.webp" alt="Tàu SP Sapa"></div>
+                <h4 class="partner-card-name">Tàu Du Lịch SP Sapa</h4>
+                <p class="partner-card-sub">Hành Trình Mây Ngàn</p>
+            </div>
+
+            <div class="partner-card" data-category="train">
+                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
+                <div class="partner-card-logo"><img src="~/images/logo-TàuSE3SE7.jpg" alt="Tàu SE3 SE7"></div>
+                <h4 class="partner-card-name">Tàu 5★ SE3 / SE7</h4>
+                <p class="partner-card-sub">Tàu Hỏa Hạng Sang</p>
+            </div>
+
+            <div class="partner-card" data-category="cruise">
+                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
+                <div class="partner-card-logo"><img src="~/images/logo-Ambassador Cruise.jpg" alt="Ambassador Cruise"></div>
+                <h4 class="partner-card-name">Ambassador Cruise</h4>
+                <p class="partner-card-sub">Du Thuyền 5★ Hạ Long</p>
+            </div>
+
+            <div class="partner-card" data-category="cruise">
+                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
+                <div class="partner-card-logo"><img src="~/images/logo-Grand Pioneers.jpg" alt="Grand Pioneers"></div>
+                <h4 class="partner-card-name">Grand Pioneers</h4>
+                <p class="partner-card-sub">Du Thuyền Đẳng Cấp</p>
+            </div>
+
+            <div class="partner-card" data-category="cruise">
+                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
+                <div class="partner-card-logo"><img src="~/images/logo-Scarlet Pearl.png" alt="Scarlet Pearl"></div>
+                <h4 class="partner-card-name">Scarlet Pearl</h4>
+                <p class="partner-card-sub">Sang Trọng & Tinh Tế</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // @@ts-nocheck
+        function executeSearch() {
+            const serviceSelect = document.getElementById('search-service-type');
+            const keywordInput = document.getElementById('search-keyword');
+
+            const serviceValue = serviceSelect instanceof HTMLSelectElement
+                ? serviceSelect.value
+                : '';
+
+            const keyword = keywordInput instanceof HTMLInputElement
+                ? keywordInput.value.trim()
+                : '';
+
+            const kw = keyword.toLowerCase();
+
+            let targetUrl = '/Home/Flight';
+            if (serviceValue === 'train') {
+                targetUrl = '/Home/Train';
+            } else if (serviceValue === 'cruise') {
+                targetUrl = '/Home/Cruise';
+            } else if (serviceValue === 'all') {
+                if (kw.includes('sapa') || kw.includes('tàu')) {
+                    targetUrl = '/Home/Train';
+                } else if (kw.includes('vịnh') || kw.includes('hạ long') || kw.includes('thuyền')) {
+                    targetUrl = '/Home/Cruise';
+                }
+            }
+
+            if (keyword) {
+                targetUrl += '?q=' + encodeURIComponent(keyword);
+            }
+            window.location.href = targetUrl;
+        }
+
+        const reviewsData = [
+            {
+                service: "Du thuyền Heritage Bình Chuẩn",
+                text: "Chị rất cảm ơn team đã tư vấn cho chị chọn du thuyền Heritage Bình Chuẩn. Bố mẹ chị rất ưng ý em ạ! Tàu đẹp, mang đậm phong cách Á Đông. Đồ ăn hợp khẩu vị. Các bạn nhân viên trên tàu nhiệt tình và chu đáo.",
+                author: "CHỊ THU HÀ -"
+            },
+            {
+                service: "Chuyến bay TP.HCM → Hà Nội (Vietnam Airlines)",
+                text: "Vé đặt rất nhanh chóng, nhân viên hỗ trợ nhiệt tình chọn chặng bay giờ đẹp. Chuyến bay khởi hành đúng giờ, dịch vụ hành lý chu đáo. Lần sau chắc chắn sẽ tiếp tục ủng hộ!",
+                author: "ANH KHÁNH -"
+            },
+            {
+                service: "Du thuyền Ambassador Hạ Long",
+                text: "Chuyến đi 2 ngày 1 đêm trên du thuyền Ambassador tuyệt vời vượt mong đợi. Phòng ốc rộng rãi, view vịnh triệu đô. Đồ ăn buffet hải sản tươi ngon phong phú.",
+                author: "CHỊ LINH - ANH DŨNG -"
+            },
+            {
+                service: "Vé tàu hỏa chất lượng cao Sài Gòn → Nha Trang",
+                text: "Tàu SE3 giường nằm 4 điều hòa rất sạch sẽ và êm ái. Đặt vé trực tuyến xác nhận tức thì, không phải xếp hàng mua tại ga. Dịch vụ rất tiện lợi cho du lịch gia đình.",
+                author: "BẠN MINH HOÀNG -"
+            },
+            {
+                service: "Du thuyền Scarlet Pearl",
+                text: "Cả nhóm bạn mình rất hài lòng với du thuyền Scarlet Pearl. Chèo thuyền Kayak khám phá hang động rất thích, nhân viên hướng dẫn thân thiện và chụp ảnh rất đẹp!",
+                author: "CÔ THANH HẰNG VÀ BẠN -"
+            }
+        ];
+
+        // Cập nhật nội dung đánh giá đang được chọn.
+        function selectReview(index) {
+            const item = reviewsData[index];
+            if (!item) return;
+
+            const serviceEl = document.getElementById('review-service');
+            const textEl = document.getElementById('review-text');
+            const authorEl = document.getElementById('review-author');
+
+            if (
+                serviceEl instanceof HTMLElement &&
+                textEl instanceof HTMLElement &&
+                authorEl instanceof HTMLElement
+            ) {
+                serviceEl.style.opacity = '0';
+                textEl.style.opacity = '0';
+                authorEl.style.opacity = '0';
+
+                setTimeout(() => {
+                    serviceEl.textContent = item.service;
+                    textEl.textContent = item.text;
+                    authorEl.textContent = item.author;
+
+                    serviceEl.style.opacity = '1';
+                    textEl.style.opacity = '1';
+                    authorEl.style.opacity = '1';
+                }, 150);
+            }
+
+            const reviewButtons = document.querySelectorAll(
+                '.testimonial-pills .pill-btn'
+            );
+
+            reviewButtons.forEach((button, buttonIndex) => {
+                button.classList.toggle('active', buttonIndex === index);
+            });
+        }
+
+        // Lọc danh sách đối tác theo nhóm dịch vụ.
+        function filterPartners(category) {
+            const partnerTabs = document.querySelectorAll('.partner-tab');
+
+            const activeTabIndex =
+                category === 'all' ? 0 :
+                category === 'air' ? 1 :
+                category === 'train' ? 2 : 3;
+
+            partnerTabs.forEach((tab, tabIndex) => {
+                tab.classList.toggle('active', tabIndex === activeTabIndex);
+            });
+
+            const partnerCards = document.querySelectorAll('.partner-card');
+
+            partnerCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const shouldShow = category === 'all' || cardCategory === category;
+
+                if (card instanceof HTMLElement) {
+                    card.style.display = shouldShow ? 'block' : 'none';
+                }
+            });
+        }
+    </script>
+}

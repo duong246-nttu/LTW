@@ -1,0 +1,1000 @@
+
+.banner {
+    position: relative;
+    width: 100%;
+}
+
+.banner-bg {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Search Card: nổi giữa bên dưới banner ── */
+.search-card {
+    position: relative;
+    max-width: 920px;
+    margin: -90px auto 0;
+    padding: 40px 48px 36px;
+    z-index: 10;
+
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+
+    text-align: center;
+}
+
+.search-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.search-card-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
+/* ── Search Inputs Row ── */
+.search-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-field:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 207, 232, 0.08);
+}
+
+.search-field > i:first-child {
+    color: var(--gray-400);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.search-field-text {
+    flex: 1.5;
+}
+
+.search-field-text input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-dark);
+    width: 100%;
+    font-family: inherit;
+}
+
+.search-field-text input::placeholder {
+    color: var(--gray-400);
+}
+
+.search-field-select {
+    flex: 1;
+    cursor: pointer;
+}
+
+.search-field-select select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-dark);
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.search-field-select .arrow {
+    font-size: 10px;
+    color: var(--gray-400);
+    flex-shrink: 0;
+}
+
+/* Search submit button */
+.search-submit-btn {
+    flex-shrink: 0;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.search-submit-btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+/* ── SECTION HEADER: tiêu đề trái + mô tả phải + gạch vàng ── */
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: var(--container);
+    margin: 0 auto 40px;
+    padding: 0 24px;
+}
+
+.section-header .section-title {
+    flex-shrink: 0;
+}
+
+.section-header .section-title h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.section-header .section-title h2::after {
+    content: '';
+    display: block;
+    margin-top: 12px;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #D4A574, #E8C9A0, #D4A574, #E8C9A0, #D4A574);
+    border-radius: 4px;
+    background-size: 20px 4px;
+}
+
+.section-header .section-desc {
+    flex: 1;
+    max-width: 480px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    padding-top: 4px;
+}
+
+/* ── REVIEW SECTION ── */
+.review {
+    padding: 80px 0 60px;
+}
+
+.review > h2 {
+    /* Nếu dùng h2 trực tiếp thay vì section-header */
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 48px;
+    position: relative;
+}
+
+.review > h2::after {
+    content: '';
+    display: block;
+    margin: 12px auto 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #D4A574, #E8C9A0, #D4A574, #E8C9A0, #D4A574);
+    border-radius: 4px;
+    background-size: 20px 4px;
+}
+
+.review-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.review-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.review-card .stars {
+    color: #FDB022;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.review-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.review-card h4 {
+    color: var(--gray-900);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ── SERVICES SECTION ── */
+.services {
+    padding: 60px 24px;
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service {
+    text-align: center;
+    padding: 28px 20px;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.service i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 18px;
+}
+
+.service h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.service p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ── POPULAR SECTION (Product Cards giống Mixivivu) ── */
+.popular-section {
+    padding: 80px 0 40px;
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.heading-border {
+    width: 80px;
+    height: auto;
+    margin-top: 12px;
+}
+
+/* ── Product Grid ── */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 24px;
+}
+
+/* ── Product Card ── */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ── Product Image ── */
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 216px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+/* Badge rating (góc trái ảnh) */
+.badge-rating {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-700);
+    white-space: nowrap;
+}
+
+/* ── Product Content ── */
+.product-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 16px 20px 20px;
+}
+
+.product-body {
+    margin-bottom: 16px;
+}
+
+/* Location badge */
+.badge-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+}
+
+.badge-location i {
+    font-size: 10px;
+}
+
+/* Product name */
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+/* Product description (ship info) */
+.product-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.product-desc i {
+    color: var(--gray-400);
+    font-size: 14px;
+}
+
+/* ── Product Footer: price + button ── */
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.product-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.btn-book {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--primary);
+    border-radius: var(--radius-md);
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.product-card:hover .btn-book {
+    background: var(--primary-hover);
+}
+
+/* ── View All Link ── */
+.view-all {
+    text-align: center;
+    padding: 40px 0 0;
+}
+
+.view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius-full);
+    transition: all 0.25s ease;
+}
+
+.view-all-link:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.view-all-link i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.view-all-link:hover i {
+    transform: translateX(4px);
+}
+
+/* ── TESTIMONIAL SECTION (Đánh giá từ khách hàng - Mixivivu style) ── */
+.testimonial-section {
+    padding: 80px 0 70px;
+    background: #f4faf9;
+    position: relative;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.testimonial-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.testimonial-card {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding-left: 12px;
+}
+
+.quote-icon {
+    font-size: 36px;
+    color: #46c7c7;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.testimonial-content {
+    flex: 1;
+    max-width: 800px;
+}
+
+.testimonial-service {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 14px;
+    transition: opacity 0.15s ease;
+}
+
+.testimonial-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--gray-700);
+    margin-bottom: 24px;
+    transition: opacity 0.15s ease;
+}
+
+.testimonial-author {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--gray-900);
+    text-transform: uppercase;
+    transition: opacity 0.15s ease;
+}
+
+/* ── Testimonial Pills (Danh sách người đánh giá) ── */
+.testimonial-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-left: 12px;
+}
+
+.pill-btn {
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-700);
+    background: #eef6f5;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.pill-btn:hover {
+    background: #e0f2f0;
+}
+
+.pill-btn.active {
+    background: transparent;
+    border-color: var(--gray-900);
+    color: var(--gray-900);
+    font-weight: 600;
+}
+
+/* =====================================================
+   DESTINATIONS SECTION (Các điểm đến của 6 Thái Tử)
+   ===================================================== */
+.destinations-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.destinations-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.destinations-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+}
+
+.destinations-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 10px;
+}
+
+.destinations-header .section-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.heading-border.centered {
+    display: block;
+    margin: 12px auto 0;
+}
+
+/* ── Grid điểm đến ── */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.destination-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.destination-img {
+    width: 100%;
+    height: 180px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.destination-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.destination-card:hover .destination-img img {
+    transform: scale(1.06);
+}
+
+.destination-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 14px;
+}
+
+.btn-destination-view {
+    display: inline-block;
+    padding: 6px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    background: var(--white);
+    transition: all 0.2s ease;
+}
+
+.btn-destination-view:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* =====================================================
+   PARTNERS SECTION (Đối tác Cùng Các Hãng Dịch Vụ Lớn)
+   ===================================================== */
+.partners-section {
+    padding: 80px 0;
+    background: #f4faf9;
+    border-top: 1px solid var(--border);
+}
+
+.partners-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Filter Tabs ── */
+.partner-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 36px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.partner-tab {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.partner-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-bg);
+}
+
+.partner-tab.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(0, 207, 232, 0.25);
+}
+
+/* ── Luxury Partner Cards Grid ── */
+.partners-luxury-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.partner-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 24px 20px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.partner-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 207, 232, 0.12);
+    border-color: var(--primary);
+}
+
+.partner-cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    margin-bottom: 16px;
+}
+
+.partner-card-logo {
+    height: 70px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200);
+}
+
+.partner-card-logo img {
+    max-width: 100%;
+    max-height: 52px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.partner-card:hover .partner-card-logo img {
+    transform: scale(1.08);
+}
+
+.partner-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+}
+
+.partner-card-sub {
+    font-size: 12px;
+    color: var(--gray-500);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .banner-bg {
+        height: 400px;
+    }
+
+    .search-card {
+        margin: -70px 24px 0;
+        padding: 32px;
+    }
+
+    .search-card-title {
+        font-size: 20px;
+    }
+
+    .search-inputs {
+        flex-wrap: wrap;
+    }
+
+    .search-field-text {
+        flex: 1 1 100%;
+    }
+
+    .search-field-select {
+        flex: 1 1 calc(50% - 40px);
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destinations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .partners-luxury-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-bg {
+        height: 280px;
+    }
+
+    .search-card {
+        margin: -50px 16px 0;
+        padding: 24px 20px;
+    }
+
+    .search-card-title {
+        font-size: 18px;
+    }
+
+    .search-card-desc {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .search-inputs {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-field {
+        width: 100%;
+    }
+
+    .search-submit-btn {
+        width: 100%;
+    }
+
+    .popular-section {
+        padding: 48px 0 24px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 0 16px;
+    }
+
+    .product-image {
+        height: 200px;
+    }
+
+    .destinations-section,
+    .partners-section,
+    .testimonial-section {
+        padding: 48px 0;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .partners-luxury-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .testimonial-card {
+        gap: 16px;
+        margin-top: 24px;
+        margin-bottom: 24px;
+        padding-left: 0;
+    }
+
+    .quote-icon {
+        font-size: 28px;
+    }
+
+    .testimonial-service {
+        font-size: 17px;
+    }
+
+    .testimonial-text {
+        font-size: 14px;
+    }
+
+    .testimonial-pills {
+        padding-left: 0;
+        gap: 8px;
+    }
+
+    .pill-btn {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .review-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .partner-tabs {
+        gap: 6px;
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+    
+    .partner-tab {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+    
+    .partner-card {
+        padding: 18px 14px 16px;
+    }
+    
+    .partner-card-logo {
+        height: 58px;
+    }
+    
+    .partner-card-logo img {
+        max-height: 42px;
+    }
+    
+    .partner-card-name {
+        font-size: 14px;
+    }
+    
+    .partner-card-sub {
+        font-size: 11px;
+    }
+}
