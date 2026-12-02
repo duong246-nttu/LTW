@@ -1,0 +1,40 @@
+@model List<ChuyenTau>
+@{
+    ViewData["Title"] = "Chuyến tàu";
+}
+<div class="ad-bar">
+    <form method="get" class="ad-search">
+        <input name="q" value="@ViewBag.Q" placeholder="Tìm mác, tên, ga...">
+        <button class="ad-btn ghost" type="submit">Tìm</button>
+    </form>
+    <a class="ad-btn" asp-action="Create"><i class="fa-solid fa-plus"></i> Thêm chuyến tàu</a>
+</div>
+
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Mác</th><th>Tên tàu</th><th>Hành trình</th><th>Khởi hành</th><th>Giá vé</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td><b>@x.Mac</b></td>
+                <td>@x.Ten</td>
+                <td>@x.GaDiNgan → @x.GaDenNgan</td>
+                <td>@x.GioDi.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@x.GiaText</td>
+                <td><span class="ad-tag">@x.TrangThai</span></td>
+                <td class="ad-actions">
+                    <a class="ad-btn ghost sm" asp-controller="GheTau" asp-action="Index" asp-route-tau="@x.Ma">Loại ghế</a>
+                    <a class="ad-btn ghost sm" asp-action="Edit" asp-route-id="@x.Ma">Sửa</a>
+                    <form asp-action="Xoa" asp-route-id="@x.Ma" method="post" onsubmit="return confirm('Xóa mục này?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="7" class="ad-empty">Không có dữ liệu.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

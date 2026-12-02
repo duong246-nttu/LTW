@@ -1,0 +1,149 @@
+@model ThongTinDatVeVM
+@{
+    ViewData["Title"] = "Thông tin đặt vé";
+    var loaiText = Model.Loai switch { "bay" => "Vé máy bay", "tau" => "Vé tàu hỏa", _ => "Du thuyền" };
+    var nhanKhach = Model.Loai == "thuyen" ? "Khách" : "Hành khách";
+    var tong = Model.DonGia * Model.SoLuong;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/passenger.css" asp-append-version="true">
+}
+
+<section class="passenger-banner">
+    <h1>THÔNG TIN @nhanKhach.ToUpper()</h1>
+    <p>Vui lòng nhập đầy đủ và chính xác thông tin để hoàn tất việc đặt dịch vụ.</p>
+</section>
+
+        <section class="booking-step">
+            <div class="step completed"><div class="step-icon"><i class="fa-solid fa-check"></i></div><p>Chọn dịch vụ</p></div>
+            <div class="line active"></div>
+            <div class="step active"><div class="step-icon"><i class="fa-solid fa-user"></i></div><p>Hành khách</p></div>
+            <div class="line "></div>
+            <div class="step "><div class="step-icon"><i class="fa-solid fa-credit-card"></i></div><p>Thanh toán</p></div>
+            <div class="line "></div>
+            <div class="step "><div class="step-icon"><i class="fa-solid fa-circle-check"></i></div><p>Hoàn tất</p></div>
+        </section>
+<section class="booking-container">
+    <form asp-action="ThongTin" method="post" style="display:contents" novalidate>
+        <div class="booking-form">
+            <input type="hidden" asp-for="Loai" />
+            <input type="hidden" asp-for="MaDichVu" />
+            <input type="hidden" asp-for="SoLuong" />
+
+            @if (Model.HangGhes.Count > 0)
+            {
+                <div class="form-card">
+                    <h2><i class="fa-solid fa-couch"></i> Hạng ghế</h2>
+                    <div class="form-group">
+                        <label for="hgChon">Chọn hạng ghế (đổi hạng sẽ tải lại trang)</label>
+                        <select id="hgChon" name="MaHangGhe" onchange="location.href='@Url.Action("ThongTin", new { loai = Model.Loai, id = Model.MaDichVu, sl = Model.SoLuong })&hg=' + this.value">
+                            @foreach (var h in Model.HangGhes)
+                            {
+                                <option value="@h.Ma" selected="@(h.Ma == Model.MaHangGhe)">@h.Ten - @h.GiaText</option>
+                            }
+                        </select>
+                        @{ var hc = Model.HangGhes.FirstOrDefault(h => h.Ma == Model.MaHangGhe); }
+                        @if (hc != null && !string.IsNullOrEmpty(hc.MoTa)) { <small>@hc.MoTa</small> }
+                    </div>
+                </div>
+            }
+
+            <div class="form-card">
+                <h2><i class="fa-solid fa-hashtag"></i> Số lượng</h2>
+                <div class="form-group">
+                    <label for="slChon">Số @nhanKhach.ToLower() (đổi số lượng sẽ tải lại trang)</label>
+                    <select id="slChon" onchange="location.href='@Url.Action("ThongTin", new { loai = Model.Loai, id = Model.MaDichVu, hg = Model.MaHangGhe })&sl=' + this.value">
+                        @for (int i = 1; i <= 9; i++)
+                        {
+                            <option value="@i" selected="@(i == Model.SoLuong)">@i</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h2><i class="fa-solid fa-user"></i> Thông tin người đặt</h2>
+                <div asp-validation-summary="ModelOnly" style="color:#B42318"></div>
+                <div class="form-group">
+                    <label>Họ và tên *</label>
+                    <input asp-for="HoTen" placeholder="Nhập họ và tên">
+                    <span asp-validation-for="HoTen" style="color:#B42318;font-size:12px"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input asp-for="Email" type="email" placeholder="example@email.com">
+                        <span asp-validation-for="Email" style="color:#B42318;font-size:12px"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại *</label>
+                        <input asp-for="SoDienThoai" type="tel" placeholder="09xxxxxxxx">
+                        <span asp-validation-for="SoDienThoai" style="color:#B42318;font-size:12px"></span>
+                    </div>
+                </div>
+            </div>
+
+            @for (int i = 0; i < Model.HanhKhach.Count; i++)
+            {
+                <div class="form-card">
+                    <h2><i class="fa-solid fa-id-card"></i> @nhanKhach @(i + 1)</h2>
+                    <div class="form-group">
+                        <label>Họ và tên *</label>
+                        <input asp-for="HanhKhach[i].HoTen" placeholder="Theo CCCD hoặc Hộ chiếu">
+                        <span asp-validation-for="HanhKhach[i].HoTen" style="color:#B42318;font-size:12px"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>CCCD / Hộ chiếu *</label>
+                            <input asp-for="HanhKhach[i].Cccd" placeholder="Nhập số giấy tờ">
+                            <span asp-validation-for="HanhKhach[i].Cccd" style="color:#B42318;font-size:12px"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Năm sinh *</label>
+                            <input asp-for="HanhKhach[i].NamSinh" type="number" min="1900" max="2026" placeholder="VD: 1995">
+                            <span asp-validation-for="HanhKhach[i].NamSinh" style="color:#B42318;font-size:12px"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại *</label>
+                        <input asp-for="HanhKhach[i].SoDienThoai" type="tel" placeholder="09xxxxxxxx">
+                        <span asp-validation-for="HanhKhach[i].SoDienThoai" style="color:#B42318;font-size:12px"></span>
+                    </div>
+                </div>
+            }
+
+            <div class="form-card">
+                <h2><i class="fa-solid fa-note-sticky"></i> Ghi chú</h2>
+                <textarea asp-for="GhiChu" rows="4" placeholder="Nhập yêu cầu đặc biệt (nếu có)..."></textarea>
+            </div>
+        </div>
+
+        <aside class="booking-summary">
+            <h2><i class="fa-solid fa-receipt"></i> Tóm tắt đơn hàng</h2>
+            <div class="summary-card">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+                    @if (!string.IsNullOrEmpty(Model.Anh))
+                    {
+                        <img src="@Model.Anh" alt="" style="height:48px;width:64px;object-fit:cover;border-radius:6px">
+                    }
+                    <div>
+                        <h3 style="margin:0;font-size:14px">@Model.TenDichVu</h3>
+                        <small>@loaiText</small>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.HanhTrinh)) { <p><strong>Hành trình:</strong> @Model.HanhTrinh</p> }
+                @if (Model.ThoiGian.HasValue) { <p><strong>Khởi hành:</strong> @Model.ThoiGian.Value.ToString("dd/MM/yyyy HH:mm")</p> }
+                <p><strong>Đơn giá:</strong> @HamChuyenHTML.Tien(Model.DonGia) × @Model.SoLuong</p>
+            </div>
+            <div class="summary-total">
+                <div><span>Thuế & phí</span><span>Đã bao gồm</span></div>
+                <hr>
+                <div><strong>Tổng cộng</strong><strong>@HamChuyenHTML.Tien(tong)</strong></div>
+            </div>
+            <div class="summary-btn">
+                <a href="javascript:history.back()" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+                <button type="submit" class="continue-btn">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </aside>
+    </form>
+</section>

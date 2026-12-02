@@ -1,0 +1,47 @@
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Quản trị 6 Thái Tử</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="~/admin.css" asp-append-version="true">
+</head>
+<body class="ad-body">
+    <aside class="ad-side">
+        <a href="/Admin" class="ad-brand"><img src="~/images/logo.png" alt="6 Thái Tử"><span>Quản trị</span></a>
+        <nav class="ad-nav">
+            <a href="/Admin" class="@(ctl == "Dashboard" ? "on" : "")"><i class="fa-solid fa-gauge"></i> Tổng quan</a>
+
+            <span class="ad-nav-title">Quản lý chuyến</span>
+            <a href="/Admin/ChuyenBay" class="@(ctl == "ChuyenBay" || ctl == "GheBay" ? "on" : "")"><i class="fa-solid fa-plane"></i> Chuyến bay</a>
+            <a href="/Admin/ChuyenTau" class="@(ctl == "ChuyenTau" || ctl == "GheTau" ? "on" : "")"><i class="fa-solid fa-train"></i> Chuyến tàu</a>
+            <a href="/Admin/DuThuyen" class="@(ctl == "DuThuyen" || ctl == "Phong" ? "on" : "")"><i class="fa-solid fa-ship"></i> Du thuyền</a>
+            <a href="/Admin/DonHang" class="@(ctl == "DonHang" ? "on" : "")"><i class="fa-solid fa-ticket"></i> Đơn đặt vé</a>
+
+            <span class="ad-nav-title">Hệ thống</span>
+            <a href="/Admin/NguoiDung" class="@(ctl == "NguoiDung" ? "on" : "")"><i class="fa-solid fa-users"></i> Người dùng</a>
+        </nav>
+        <a href="/" class="ad-back"><i class="fa-solid fa-arrow-left"></i> Về trang web</a>
+    </aside>
+
+    <div class="ad-main">
+        <header class="ad-top">
+            <h1>@ViewData["Title"]</h1>
+            <div class="ad-user">
+                <span>@User.Identity?.Name</span>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="ad-btn ghost">Đăng xuất</button>
+                </form>
+            </div>
+        </header>
+        <main class="ad-content">
+            @if (TempData["Loi"] != null) { <div class="ad-alert">@TempData["Loi"]</div> }
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

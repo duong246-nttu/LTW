@@ -1,0 +1,33 @@
+@model List<GheTau>
+@{
+    var tau = (ChuyenTau)ViewBag.Tau;
+    ViewData["Title"] = "Loại ghế - " + tau.Ten;
+}
+<div class="ad-bar">
+    <a class="ad-btn ghost" asp-controller="ChuyenTau" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Về danh sách tàu</a>
+    <a class="ad-btn" asp-action="Create" asp-route-tau="@tau.Ma"><i class="fa-solid fa-plus"></i> Thêm loại ghế</a>
+</div>
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Tên loại ghế</th><th>Giá</th><th>Tính năng</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td><b>@x.Ten</b></td>
+                <td>@x.GiaText</td>
+                <td>@x.TinhNang1 @(string.IsNullOrEmpty(x.TinhNang2) ? "" : "· " + x.TinhNang2)</td>
+                <td class="ad-actions">
+                    <a class="ad-btn ghost sm" asp-action="Edit" asp-route-id="@x.Ma">Sửa</a>
+                    <form asp-action="Xoa" asp-route-id="@x.Ma" method="post" onsubmit="return confirm('Xóa loại ghế này?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="4" class="ad-empty">Chưa có loại ghế nào.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

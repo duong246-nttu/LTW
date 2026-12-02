@@ -12,6 +12,7 @@
     <title>@ViewData["Title"] - 6 Thái Tử</title>
 
     <link rel="stylesheet" href="~/global.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/account.css" asp-append-version="true">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="stylesheet" href="https://unpkg.com/@@studio-freight/lenis@1.0.42/dist/lenis.css">
@@ -41,7 +42,32 @@
                 <i class="fa-solid fa-phone"></i>
                 <a href="tel:0936363636">Hotline: 0936363636</a>
             </div>
-            <a href="~/contact.html" class="header-contact-btn">Liên hệ</a>
+
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                var ten = User.Identity!.Name ?? "";
+                @if (User.IsInRole("Admin"))
+                {
+                    <a href="/Admin" class="header-btn muted">Quản trị</a>
+                }
+                else
+                {
+                    <a asp-controller="DatVe" asp-action="DonCuaToi" class="header-btn muted">Vé đã đặt</a>
+                }
+                <a asp-controller="Account" asp-action="ChangePassword" class="header-user" title="Đổi mật khẩu" style="text-decoration:none;color:inherit">
+                    <span class="header-avatar">@(ten.Length > 0 ? ten.Substring(0, 1).ToUpper() : "?")</span>
+                    <span class="header-user-name">@ten</span>
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="header-logout">
+                    <button type="submit" class="header-btn muted">Đăng xuất</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="header-btn">Đăng nhập</a>
+                <a asp-controller="Account" asp-action="Register" class="header-btn solid">Đăng ký</a>
+            }
         </div>
     </header>
 

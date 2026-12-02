@@ -1,18 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
+/// <summary>Chuyến bay (bảng chuyen_bay)</summary>
 [Table("chuyen_bay")]
-[Index("SanBayDi", "SanBayDen", "GioKhoiHanh", Name = "idx_chuyen_bay_hanh_trinh")]
-public partial class ChuyenBay
+[Index("MaDi", "MaDen", "GioDi", Name = "idx_chuyen_bay_hanh_trinh")]
+public class ChuyenBay
 {
     [Key]
     [Column("ma_chuyen_bay")]
-    public int MaChuyenBay { get; set; }
+    public int Ma { get; set; }
 
     [Column("so_hieu")]
     [StringLength(10)]
@@ -26,14 +25,14 @@ public partial class ChuyenBay
     public int? MaMayBay { get; set; }
 
     [Column("san_bay_di")]
-    public int SanBayDi { get; set; }
+    public int MaDi { get; set; }
 
     [Column("san_bay_den")]
-    public int SanBayDen { get; set; }
+    public int MaDen { get; set; }
 
     [Column("gio_khoi_hanh")]
     [Precision(0)]
-    public DateTime GioKhoiHanh { get; set; }
+    public DateTime GioDi { get; set; }
 
     [Column("gio_den")]
     [Precision(0)]
@@ -47,18 +46,24 @@ public partial class ChuyenBay
     public string TrangThai { get; set; } = null!;
 
     [ForeignKey("MaHang")]
-    [InverseProperty("ChuyenBays")]
-    public virtual HangHangKhong MaHangNavigation { get; set; } = null!;
+    public virtual Hang Hang { get; set; } = null!;
 
     [ForeignKey("MaMayBay")]
-    [InverseProperty("ChuyenBays")]
-    public virtual MayBay? MaMayBayNavigation { get; set; }
+    public virtual MayBay? MayBay { get; set; }
 
-    [ForeignKey("SanBayDen")]
-    [InverseProperty("ChuyenBaySanBayDenNavigations")]
-    public virtual SanBay SanBayDenNavigation { get; set; } = null!;
+    [ForeignKey("MaDi")]
+    [InverseProperty("ChuyenBayDis")]
+    public virtual SanBay NoiDi { get; set; } = null!;
 
-    [ForeignKey("SanBayDi")]
-    [InverseProperty("ChuyenBaySanBayDiNavigations")]
-    public virtual SanBay SanBayDiNavigation { get; set; } = null!;
+    [ForeignKey("MaDen")]
+    [InverseProperty("ChuyenBayDens")]
+    public virtual SanBay NoiDen { get; set; } = null!;
+
+    // ---- Thuộc tính phụ (không lưu vào database) ----
+    [NotMapped] public TimeSpan ThoiGianBay => GioDen - GioDi;
+    [NotMapped] public string ThoiLuongText => $"{(int)ThoiGianBay.TotalHours}h {ThoiGianBay.Minutes:00}m";
+    [NotMapped] public string GiaText => GiaVe.HasValue ? GiaVe.Value.ToString("N0") + "đ" : "Liên hệ";
+
+    /// <summary>Ảnh máy bay nếu có, không thì logo hãng</summary>
+    [NotMapped] public string Anh => HamChuyenHTML.Anh(MayBay?.HinhAnh, Hang?.Logo ?? "/images/logo.png");
 }

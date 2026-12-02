@@ -1,21 +1,20 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
+/// <summary>Du thuyền (bảng du_thuyen)</summary>
 [Table("du_thuyen")]
-public partial class DuThuyen
+public class DuThuyen
 {
     [Key]
     [Column("ma_du_thuyen")]
-    public int MaDuThuyen { get; set; }
+    public int Ma { get; set; }
 
     [Column("ten_du_thuyen")]
     [StringLength(150)]
-    public string TenDuThuyen { get; set; } = null!;
+    public string Ten { get; set; } = null!;
 
     [Column("dia_diem")]
     [StringLength(100)]
@@ -76,6 +75,13 @@ public partial class DuThuyen
     [StringLength(30)]
     public string TrangThai { get; set; } = "Đang mở bán";
 
-    [InverseProperty("MaDuThuyenNavigation")]
     public virtual ICollection<PhongDuThuyen> PhongDuThuyens { get; set; } = new List<PhongDuThuyen>();
+
+    // ---- Thuộc tính phụ (không lưu vào database) ----
+    [NotMapped] public string Anh => HamChuyenHTML.Anh(HinhAnh);
+    [NotMapped] public string[] DsTienIch => HamChuyenHTML.TachDau(TienIch, ',');
+    [NotMapped] public string[] DsNoiBat => HamChuyenHTML.TachDau(DiemNoiBat, '|');
+    [NotMapped] public string GiaText => HamChuyenHTML.Tien(GiaTu);
+    [NotMapped] public string DanhGiaText => DanhGia.HasValue ? $"{DanhGia:0.0} ({SoDanhGia}) đánh giá" : "Chưa có đánh giá";
+    [NotMapped] public string MoTaNgan => $"Hạ thủy {NamHaThuy} - Tàu vỏ {VoTau} - {SoPhong} phòng";
 }

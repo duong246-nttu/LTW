@@ -1,9 +1,12 @@
-namespace LTW.Models
-{
-    public class ErrorViewModel
-    {
-        public string? RequestId { get; set; }
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
-        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-    }
+namespace LTW.Models;
+
+public class ErrorViewModel
+{
+    public string? RequestId { get; set; }
+
+    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
 }

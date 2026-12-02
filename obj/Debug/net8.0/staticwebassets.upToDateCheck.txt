@@ -1,4 +1,6 @@
 wwwroot\about.html
+wwwroot\account.css
+wwwroot\admin.css
 wwwroot\contact.html
 wwwroot\css\about.css
 wwwroot\css\contact.css

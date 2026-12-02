@@ -1,0 +1,15 @@
+@model HangGheBay
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm hạng ghế" : "Sửa hạng ghế";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" asp-route-bay="@Model.MaChuyenBay" class="ad-panel ad-form">
+    <div asp-validation-summary="All" class="ad-err full"></div>
+    <label>Tên hạng ghế<input asp-for="Ten" placeholder="Phổ thông"><span asp-validation-for="Ten" class="ad-err"></span></label>
+    <label>Giá (đ)<input asp-for="Gia" type="number" step="1000" min="0"><span asp-validation-for="Gia" class="ad-err"></span></label>
+    <label class="full">Mô tả<textarea asp-for="MoTa" rows="3" placeholder="Hành lý, suất ăn..."></textarea></label>
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index" asp-route-bay="@Model.MaChuyenBay">Hủy</a>
+    </div>
+</form>

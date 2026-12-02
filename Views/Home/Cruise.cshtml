@@ -194,16 +194,16 @@
 
                     @foreach (var d in Model)
                     {
-                        var tags = d.TienIchList;
+                        var tags = d.DsTienIch;
                         <div class="product-card">
                             <div class="card-img-wrap">
-                                <img src="@d.HinhAnhHienThi" alt="@d.TenDuThuyen">
+                                <img src="@d.Anh" alt="@d.Ten">
                                 <div class="rating-badge"><i class="fa-solid fa-star"></i> @d.DanhGiaText</div>
                             </div>
                             <div class="card-info">
                                 <div>
                                     <div class="card-location"><i class="fa-solid fa-location-dot"></i> @d.DiaDiem</div>
-                                    <h3 class="card-title">@d.TenDuThuyen</h3>
+                                    <h3 class="card-title">@d.Ten</h3>
                                     <div class="card-sub"><i class="fa-solid fa-anchor"></i> @d.MoTaNgan</div>
                                     <div class="tags-row">
                                         @foreach (var ti in tags.Take(5))
@@ -221,7 +221,7 @@
                                         <span class="price-num">@d.GiaText</span>
                                         <span class="price-unit">/khách</span>
                                     </div>
-                                    <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@d.MaDuThuyen" class="btn-book">Đặt ngay</a>
+                                    <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@d.Ma" class="btn-book">Đặt ngay</a>
                                 </div>
                             </div>
                         </div>

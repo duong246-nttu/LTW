@@ -1,0 +1,31 @@
+@model ChuyenTau
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm chuyến tàu" : "Sửa chuyến tàu";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" class="ad-panel ad-form">
+    <div asp-validation-summary="All" class="ad-err full"></div>
+    <label>Mác tàu<input asp-for="Mac" placeholder="SE1"><span asp-validation-for="Mac" class="ad-err"></span></label>
+    <label>Tên tàu<input asp-for="Ten"><span asp-validation-for="Ten" class="ad-err"></span></label>
+    <label>Phụ đề<input asp-for="PhuDe"><span asp-validation-for="PhuDe" class="ad-err"></span></label>
+    <label>Ga đi<input asp-for="GaDi" placeholder="Ga Hà Nội"><span asp-validation-for="GaDi" class="ad-err"></span></label>
+    <label>Ga đến<input asp-for="GaDen" placeholder="Ga Sài Gòn"><span asp-validation-for="GaDen" class="ad-err"></span></label>
+    <label>Giờ khởi hành<input asp-for="GioDi" type="datetime-local"><span asp-validation-for="GioDi" class="ad-err"></span></label>
+    <label>Giờ đến<input asp-for="GioDen" type="datetime-local"><span asp-validation-for="GioDen" class="ad-err"></span></label>
+    <label>Giá vé (đ)<input asp-for="GiaVe" type="number" step="1000" min="0"><span asp-validation-for="GiaVe" class="ad-err"></span></label>
+    <label>Hình ảnh<input asp-for="HinhAnh" placeholder="/images/ten-anh"><span asp-validation-for="HinhAnh" class="ad-err"></span></label>
+    <label>Đánh giá (0-10)<input asp-for="DanhGia" type="number" step="0.1" min="0" max="10"><span asp-validation-for="DanhGia" class="ad-err"></span></label>
+    <label>Số lượt đánh giá<input asp-for="SoDanhGia" type="number" min="0"><span asp-validation-for="SoDanhGia" class="ad-err"></span></label>
+    <label>Nhãn nổi bật (hiện ở trang chủ)<input asp-for="Nhan"><span asp-validation-for="Nhan" class="ad-err"></span></label>
+    <label>Đơn vị điều hành<input asp-for="DieuHanh"><span asp-validation-for="DieuHanh" class="ad-err"></span></label>
+    <label>Trạng thái<input asp-for="TrangThai"><span asp-validation-for="TrangThai" class="ad-err"></span></label>
+    <label class="full">Hành trình<textarea asp-for="HanhTrinh" rows="3"></textarea></label>
+    <label class="full">Tiện ích (cách nhau dấu phẩy)<textarea asp-for="TienIch" rows="3"></textarea></label>
+    <label class="full">Điểm nổi bật (cách nhau dấu |)<textarea asp-for="DiemNoiBat" rows="3"></textarea></label>
+    <label class="full">Giới thiệu<textarea asp-for="GioiThieu" rows="3"></textarea></label>
+
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index">Hủy</a>
+    </div>
+</form>

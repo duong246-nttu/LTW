@@ -1,0 +1,24 @@
+@model ChuyenBay
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm chuyến bay" : "Sửa chuyến bay";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" class="ad-panel ad-form">
+    <input type="hidden" asp-for="Ma" />
+    <div asp-validation-summary="ModelOnly" class="ad-err"></div>
+
+    <label>Số hiệu<input asp-for="SoHieu" placeholder="VN210"><span asp-validation-for="SoHieu" class="ad-err"></span></label>
+    <label>Hãng<select asp-for="MaHang" asp-items="@((SelectList)ViewBag.Hangs)"></select></label>
+    <label>Máy bay<select asp-for="MaMayBay" asp-items="@((SelectList)ViewBag.MayBays)"><option value="">(không chọn)</option></select></label>
+    <label>Nơi đi<select asp-for="MaDi" asp-items="@((SelectList)ViewBag.SanBays)"></select></label>
+    <label>Nơi đến<select asp-for="MaDen" asp-items="@((SelectList)ViewBag.SanBays)"></select><span asp-validation-for="MaDen" class="ad-err"></span></label>
+    <label>Giờ khởi hành<input asp-for="GioDi" type="datetime-local"></label>
+    <label>Giờ đến<input asp-for="GioDen" type="datetime-local"><span asp-validation-for="GioDen" class="ad-err"></span></label>
+    <label>Giá vé (đ)<input asp-for="GiaVe" type="number" step="1000" min="0"></label>
+    <label>Trạng thái<input asp-for="TrangThai"></label>
+
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index">Hủy</a>
+    </div>
+</form>

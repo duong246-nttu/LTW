@@ -1,0 +1,18 @@
+@model PhongDuThuyen
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm phòng" : "Sửa phòng";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" asp-route-thuyen="@Model.MaDuThuyen" class="ad-panel ad-form">
+    <div asp-validation-summary="All" class="ad-err full"></div>
+    <label>Tên phòng<input asp-for="Ten" placeholder="Deluxe Ocean View"><span asp-validation-for="Ten" class="ad-err"></span></label>
+    <label>Diện tích (m²)<input asp-for="DienTich" type="number" min="0"><span asp-validation-for="DienTich" class="ad-err"></span></label>
+    <label>Số người tối đa<input asp-for="SoNguoi" type="number" min="0"><span asp-validation-for="SoNguoi" class="ad-err"></span></label>
+    <label>Giá (đ)<input asp-for="Gia" type="number" step="1000" min="0"><span asp-validation-for="Gia" class="ad-err"></span></label>
+    <label>Hình ảnh<input asp-for="HinhAnh" placeholder="/images/ten-anh"><span asp-validation-for="HinhAnh" class="ad-err"></span></label>
+
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index" asp-route-thuyen="@Model.MaDuThuyen">Hủy</a>
+    </div>
+</form>

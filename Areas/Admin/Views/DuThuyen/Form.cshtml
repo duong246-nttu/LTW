@@ -1,0 +1,31 @@
+@model DuThuyen
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm du thuyền" : "Sửa du thuyền";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" class="ad-panel ad-form">
+    <div asp-validation-summary="All" class="ad-err full"></div>
+    <label>Tên du thuyền<input asp-for="Ten"><span asp-validation-for="Ten" class="ad-err"></span></label>
+    <label>Địa điểm<input asp-for="DiaDiem" placeholder="Vịnh Hạ Long"><span asp-validation-for="DiaDiem" class="ad-err"></span></label>
+    <label>Năm hạ thủy<input asp-for="NamHaThuy" type="number" min="0"><span asp-validation-for="NamHaThuy" class="ad-err"></span></label>
+    <label>Vỏ tàu<input asp-for="VoTau"><span asp-validation-for="VoTau" class="ad-err"></span></label>
+    <label>Số phòng<input asp-for="SoPhong" type="number" min="0"><span asp-validation-for="SoPhong" class="ad-err"></span></label>
+    <label>Số sao<input asp-for="SoSao" type="number" min="0"><span asp-validation-for="SoSao" class="ad-err"></span></label>
+    <label>Giá từ (đ)<input asp-for="GiaTu" type="number" step="1000" min="0"><span asp-validation-for="GiaTu" class="ad-err"></span></label>
+    <label>Hình ảnh<input asp-for="HinhAnh" placeholder="/images/ten-anh"><span asp-validation-for="HinhAnh" class="ad-err"></span></label>
+    <label>Đánh giá (0-10)<input asp-for="DanhGia" type="number" step="0.1" min="0" max="10"><span asp-validation-for="DanhGia" class="ad-err"></span></label>
+    <label>Số lượt đánh giá<input asp-for="SoDanhGia" type="number" min="0"><span asp-validation-for="SoDanhGia" class="ad-err"></span></label>
+    <label>Địa chỉ cảng<input asp-for="DiaChiCang"><span asp-validation-for="DiaChiCang" class="ad-err"></span></label>
+    <label>Đơn vị điều hành<input asp-for="DieuHanh"><span asp-validation-for="DieuHanh" class="ad-err"></span></label>
+    <label>Trạng thái<input asp-for="TrangThai"><span asp-validation-for="TrangThai" class="ad-err"></span></label>
+    <label class="chk"><input asp-for="NoiBat" type="checkbox"> Nổi bật (hiện ở trang chủ)</label>
+    <label class="full">Hành trình<textarea asp-for="HanhTrinh" rows="3"></textarea></label>
+    <label class="full">Tiện ích (cách nhau dấu phẩy)<textarea asp-for="TienIch" rows="3"></textarea></label>
+    <label class="full">Điểm nổi bật (cách nhau dấu |)<textarea asp-for="DiemNoiBat" rows="3"></textarea></label>
+    <label class="full">Giới thiệu<textarea asp-for="GioiThieu" rows="3"></textarea></label>
+
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index">Hủy</a>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+@model List<NguoiDung>
+@{
+    ViewData["Title"] = "Người dùng";
+}
+<div class="ad-bar">
+    <form method="get" class="ad-search">
+        <input name="q" value="@ViewBag.Q" placeholder="Tìm tên hoặc email...">
+        <button class="ad-btn ghost" type="submit">Tìm</button>
+    </form>
+</div>
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Vai trò</th><th>Ngày đăng ký</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td>@n.HoTen</td><td>@n.Email</td><td>@n.SoDienThoai</td>
+                <td><span class="ad-tag @(n.VaiTro == "Admin" ? "adm" : "")">@n.VaiTro</span></td>
+                <td>@n.NgayTao.ToString("dd/MM/yyyy")</td>
+                <td class="ad-actions">
+                    <form asp-action="DoiVaiTro" asp-route-id="@n.Ma" method="post">
+                        <button type="submit" class="ad-btn ghost sm">@(n.VaiTro == "Admin" ? "Hạ xuống User" : "Cấp Admin")</button>
+                    </form>
+                    <form asp-action="Xoa" asp-route-id="@n.Ma" method="post" onsubmit="return confirm('Xóa tài khoản @n.Email?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="6" class="ad-empty">Không có người dùng.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

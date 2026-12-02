@@ -1,4 +1,4 @@
-@model LTW.Models.TrangChuViewModel
+@model LTW.Models.TrangChuVM
 
 @{
     ViewData["Title"] = "Trang chủ";
@@ -73,15 +73,15 @@
 
         @foreach (var dt in danhSachThuyen)
         {
-            <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@dt.MaDuThuyen" class="product-card" data-aos="fade-up">
+            <a asp-controller="Home" asp-action="CruiseDetail" asp-route-id="@dt.Ma" class="product-card" data-aos="fade-up">
                 <div class="product-image">
-                    <img src="@dt.HinhAnhHienThi" alt="@dt.TenDuThuyen">
+                    <img src="@dt.Anh" alt="@dt.Ten">
                     <span class="badge-rating">⭐ @dt.DanhGiaText</span>
                 </div>
                 <div class="product-content">
                     <div class="product-body">
                         <span class="badge-location"><i class="fa-solid fa-location-dot"></i> @dt.DiaDiem</span>
-                        <h3 class="product-name">@dt.TenDuThuyen</h3>
+                        <h3 class="product-name">@dt.Ten</h3>
                         <p class="product-desc"><i class="fa-solid fa-ship"></i> @dt.MoTaNgan</p>
                     </div>
                     <div class="product-footer">
@@ -126,13 +126,13 @@
 
         @foreach (var cb in danhSachChuyenBay.Take(6))
         {
-            string hinhAnh = cb.HinhAnhHienThi;
+            string hinhAnh = cb.Anh;
 
-            TimeSpan thoiGianBay = cb.GioDen - cb.GioKhoiHanh;
+            TimeSpan thoiGianBay = cb.GioDen - cb.GioDi;
             string thoiLuong = $"{(int)thoiGianBay.TotalHours}h{thoiGianBay.Minutes:00}";
             string giaVe = cb.GiaVe.HasValue ? cb.GiaVe.Value.ToString("N0") + "đ / vé" : "Liên hệ";
 
-            <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.MaChuyenBay" class="product-card">
+            <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.Ma" class="product-card">
                 <div class="product-image">
                     <img src="@hinhAnh" alt="@cb.SoHieu">
                     <span class="badge-rating">✈ @cb.TrangThai</span>
@@ -140,14 +140,14 @@
                 <div class="product-content">
                     <div class="product-body">
                         <span class="badge-location">
-                            <i class="fa-solid fa-plane-departure"></i> @cb.MaHangNavigation?.TenHang
+                            <i class="fa-solid fa-plane-departure"></i> @cb.Hang?.Ten
                         </span>
                         <h3 class="product-name">
-                            @cb.SanBayDiNavigation?.ThanhPho → @cb.SanBayDenNavigation?.ThanhPho
+                            @cb.NoiDi?.ThanhPho → @cb.NoiDen?.ThanhPho
                         </h3>
                         <p class="product-desc">
                             <i class="fa-regular fa-clock"></i>
-                            @cb.SoHieu - @thoiLuong - @cb.GioKhoiHanh.ToString("dd/MM/yyyy HH:mm")
+                            @cb.SoHieu - @thoiLuong - @cb.GioDi.ToString("dd/MM/yyyy HH:mm")
                         </p>
                     </div>
                     <div class="product-footer">
@@ -192,19 +192,19 @@
 
         @foreach (var tau in danhSachTau)
         {
-            <a asp-controller="Home" asp-action="TrainDetail" asp-route-id="@tau.MaChuyenTau" class="product-card">
+            <a asp-controller="Home" asp-action="TrainDetail" asp-route-id="@tau.Ma" class="product-card">
                 <div class="product-image">
-                    <img src="@tau.HinhAnhHienThi" alt="@tau.GaDiNgan - @tau.GaDenNgan">
-                    <span class="badge-rating">🚂 @tau.NhanNoiBat</span>
+                    <img src="@tau.Anh" alt="@tau.GaDiNgan - @tau.GaDenNgan">
+                    <span class="badge-rating">🚂 @tau.Nhan</span>
                 </div>
                 <div class="product-content">
                     <div class="product-body">
-                        <span class="badge-location"><i class="fa-solid fa-train"></i> @tau.TenTau</span>
+                        <span class="badge-location"><i class="fa-solid fa-train"></i> @tau.Ten</span>
                         <h3 class="product-name">@tau.GaDiNgan → @tau.GaDenNgan</h3>
-                        <p class="product-desc"><i class="fa-regular fa-clock"></i> @tau.PhuDe - @tau.GioKhoiHanh.ToString("H'h'mm")</p>
+                        <p class="product-desc"><i class="fa-regular fa-clock"></i> @tau.PhuDe - @tau.GioDi.ToString("H'h'mm")</p>
                     </div>
                     <div class="product-footer">
-                        <p class="product-price">@tau.GiaVeText / vé</p>
+                        <p class="product-price">@tau.GiaText / vé</p>
                         <span class="btn-book">Đặt ngay</span>
                     </div>
                 </div>

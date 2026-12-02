@@ -182,16 +182,16 @@
                     {
                         <div class="product-card">
                             <div class="card-img-wrap">
-                                <img src="@t.HinhAnhHienThi" alt="@t.TenTau">
+                                <img src="@t.Anh" alt="@t.Ten">
                                 <div class="rating-badge"><i class="fa-solid fa-star"></i> @t.DanhGiaText</div>
                             </div>
                             <div class="card-info">
                                 <div>
                                     <div class="card-location"><i class="fa-solid fa-train"></i> Hành trình: @t.GaDi ➔ @t.GaDen</div>
-                                    <h3 class="card-title">@t.TenTau@(string.IsNullOrWhiteSpace(t.PhuDe) ? "" : " • " + t.PhuDe)</h3>
+                                    <h3 class="card-title">@t.Ten@(string.IsNullOrWhiteSpace(t.PhuDe) ? "" : " • " + t.PhuDe)</h3>
                                     <div class="card-sub"><i class="fa-solid fa-clock"></i> Khởi hành: @t.GioDiText - Đến nơi: @t.GioDenText</div>
                                     <div class="tags-row">
-                                        @foreach (var ti in t.TienIchList)
+                                        @foreach (var ti in t.DsTienIch)
                                         {
                                             <span class="tag-badge">@ti</span>
                                         }
@@ -199,10 +199,10 @@
                                 </div>
                                 <div class="card-bottom">
                                     <div class="price-wrap">
-                                        <span class="price-num">@t.GiaVeText</span>
+                                        <span class="price-num">@t.GiaText</span>
                                         <span class="price-unit">/vé</span>
                                     </div>
-                                    <a asp-controller="Home" asp-action="TrainDetail" asp-route-id="@t.MaChuyenTau" class="btn-book">Chọn vé</a>
+                                    <a asp-controller="Home" asp-action="TrainDetail" asp-route-id="@t.Ma" class="btn-book">Chọn vé</a>
                                 </div>
                             </div>
                         </div>

@@ -1,0 +1,29 @@
+@model LTW.Models.DangNhapVM
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="auth-page">
+    <form asp-action="Login" method="post" class="auth-card" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <h1>Đăng nhập</h1>
+        <p class="auth-sub">Chào mừng bạn quay lại 6 Thái Tử.</p>
+
+        <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+
+        <label class="auth-field">
+            <span>Email</span>
+            <input asp-for="Email" type="email" placeholder="ban@example.com" autocomplete="email" />
+            <span asp-validation-for="Email" class="auth-msg"></span>
+        </label>
+
+        <label class="auth-field">
+            <span>Mật khẩu</span>
+            <input asp-for="MatKhau" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+            <span asp-validation-for="MatKhau" class="auth-msg"></span>
+        </label>
+
+        <button type="submit" class="auth-submit">Đăng nhập</button>
+        <p class="auth-switch">Chưa có tài khoản? <a asp-action="Register">Đăng ký ngay</a></p>
+    </form>
+</section>

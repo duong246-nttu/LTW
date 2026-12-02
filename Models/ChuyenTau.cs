@@ -1,26 +1,25 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
+/// <summary>Chuyến tàu hỏa (bảng chuyen_tau)</summary>
 [Table("chuyen_tau")]
-public partial class ChuyenTau
+public class ChuyenTau
 {
     [Key]
     [Column("ma_chuyen_tau")]
-    public int MaChuyenTau { get; set; }
+    public int Ma { get; set; }
 
     [Column("mac_tau")]
     [StringLength(20)]
     [Unicode(false)]
-    public string MacTau { get; set; } = null!;
+    public string Mac { get; set; } = null!;
 
     [Column("ten_tau")]
     [StringLength(100)]
-    public string TenTau { get; set; } = null!;
+    public string Ten { get; set; } = null!;
 
     [Column("phu_de")]
     [StringLength(150)]
@@ -40,7 +39,7 @@ public partial class ChuyenTau
 
     [Column("gio_khoi_hanh")]
     [Precision(0)]
-    public DateTime GioKhoiHanh { get; set; }
+    public DateTime GioDi { get; set; }
 
     [Column("gio_den")]
     [Precision(0)]
@@ -75,12 +74,22 @@ public partial class ChuyenTau
 
     [Column("nhan_noi_bat")]
     [StringLength(30)]
-    public string? NhanNoiBat { get; set; }
+    public string? Nhan { get; set; }
 
     [Column("trang_thai")]
     [StringLength(30)]
     public string TrangThai { get; set; } = "Đang mở bán";
 
-    [InverseProperty("MaChuyenTauNavigation")]
-    public virtual ICollection<LoaiChoTau> LoaiChoTaus { get; set; } = new List<LoaiChoTau>();
+    public virtual ICollection<GheTau> GheTaus { get; set; } = new List<GheTau>();
+
+    // ---- Thuộc tính phụ (không lưu vào database) ----
+    [NotMapped] public string Anh => HamChuyenHTML.Anh(HinhAnh);
+    [NotMapped] public string[] DsTienIch => HamChuyenHTML.TachDau(TienIch, ',');
+    [NotMapped] public string[] DsNoiBat => HamChuyenHTML.TachDau(DiemNoiBat, '|');
+    [NotMapped] public string GiaText => HamChuyenHTML.Tien(GiaVe);
+    [NotMapped] public string GaDiNgan => GaDi.Replace("Ga ", "");
+    [NotMapped] public string GaDenNgan => GaDen.Replace("Ga ", "");
+    [NotMapped] public string DanhGiaText => DanhGia.HasValue ? $"{DanhGia:0.0} ({SoDanhGia}) đánh giá" : "Chưa có đánh giá";
+    [NotMapped] public string GioDiText => GioDi.ToString("HH:mm");
+    [NotMapped] public string GioDenText => GioDen.ToString("HH:mm") + (GioDen.Date > GioDi.Date ? " (ngày hôm sau)" : "");
 }

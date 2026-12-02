@@ -1,0 +1,25 @@
+@model List<NguoiDung>
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+<div class="ad-cards">
+    <a class="ad-stat" href="/Admin/ChuyenBay"><i class="fa-solid fa-plane"></i><b>@ViewBag.SoChuyenBay</b><span>Chuyến bay</span></a>
+    <a class="ad-stat" href="/Admin/ChuyenTau"><i class="fa-solid fa-train"></i><b>@ViewBag.SoChuyenTau</b><span>Chuyến tàu</span></a>
+    <a class="ad-stat" href="/Admin/DuThuyen"><i class="fa-solid fa-ship"></i><b>@ViewBag.SoDuThuyen</b><span>Du thuyền</span></a>
+    <a class="ad-stat" href="/Admin/DonHang"><i class="fa-solid fa-ticket"></i><b>@ViewBag.SoDonHang</b><span>Đơn đặt vé</span></a>
+    <a class="ad-stat" href="/Admin/NguoiDung"><i class="fa-solid fa-users"></i><b>@ViewBag.SoNguoiDung</b><span>Người dùng</span></a>
+</div>
+
+<section class="ad-panel">
+    <h2>Người dùng mới</h2>
+    <table class="ad-table">
+        <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Ngày đăng ký</th></tr></thead>
+        <tbody>
+        @foreach (var n in Model)
+        {
+            <tr><td>@n.HoTen</td><td>@n.Email</td><td>@n.VaiTro</td><td>@n.NgayTao.ToString("dd/MM/yyyy HH:mm")</td></tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="4" class="ad-empty">Chưa có người dùng.</td></tr> }
+        </tbody>
+    </table>
+</section>

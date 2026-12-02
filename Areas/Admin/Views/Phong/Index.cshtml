@@ -1,0 +1,34 @@
+@model List<PhongDuThuyen>
+@{
+    var t = (DuThuyen)ViewBag.Thuyen;
+    ViewData["Title"] = "Phòng - " + t.Ten;
+}
+<div class="ad-bar">
+    <a class="ad-btn ghost" asp-controller="DuThuyen" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Về danh sách du thuyền</a>
+    <a class="ad-btn" asp-action="Create" asp-route-thuyen="@t.Ma"><i class="fa-solid fa-plus"></i> Thêm phòng</a>
+</div>
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Tên phòng</th><th>Diện tích</th><th>Số người</th><th>Giá</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td><b>@x.Ten</b></td>
+                <td>@(x.DienTich.HasValue ? x.DienTich + " m²" : "")</td>
+                <td>@x.SoNguoi</td>
+                <td>@x.GiaText</td>
+                <td class="ad-actions">
+                    <a class="ad-btn ghost sm" asp-action="Edit" asp-route-id="@x.Ma">Sửa</a>
+                    <form asp-action="Xoa" asp-route-id="@x.Ma" method="post" onsubmit="return confirm('Xóa phòng này?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="5" class="ad-empty">Chưa có phòng nào.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

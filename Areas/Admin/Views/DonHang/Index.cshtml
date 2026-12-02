@@ -1,0 +1,52 @@
+@model List<DonHang>
+@using LTW.Areas.Admin.Controllers
+@{
+    ViewData["Title"] = "Đơn đặt vé";
+}
+<div class="ad-bar">
+    <form method="get" class="ad-search">
+        <input name="q" value="@ViewBag.Q" placeholder="Tìm mã đơn, tên, email...">
+        <select name="loai" class="ad-sel">
+            <option value="">Tất cả loại</option>
+            <option value="bay" selected="@(ViewBag.Loai == "bay")">Máy bay</option>
+            <option value="tau" selected="@(ViewBag.Loai == "tau")">Tàu hỏa</option>
+            <option value="thuyen" selected="@(ViewBag.Loai == "thuyen")">Du thuyền</option>
+        </select>
+        <select name="trangThai" class="ad-sel">
+            <option value="">Mọi trạng thái</option>
+            @foreach (var s in DonHangController.TrangThais)
+            {
+                <option value="@s" selected="@(ViewBag.TrangThai == s)">@s</option>
+            }
+        </select>
+        <button class="ad-btn ghost" type="submit">Lọc</button>
+    </form>
+</div>
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Mã đơn</th><th>Khách</th><th>Dịch vụ</th><th>SL</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày đặt</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td><b>#@d.MaDon</b></td>
+                <td>@d.HoTen<br><small>@d.Email</small></td>
+                <td>@d.LoaiText<br><small>@d.TenDichVu</small></td>
+                <td>@d.SoLuong</td>
+                <td>@d.TongText</td>
+                <td><span class="ad-tag">@d.TrangThai</span></td>
+                <td>@d.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                <td class="ad-actions">
+                    <a class="ad-btn ghost sm" asp-action="ChiTiet" asp-route-id="@d.Ma">Chi tiết</a>
+                    <form asp-action="Xoa" asp-route-id="@d.Ma" method="post" onsubmit="return confirm('Xóa đơn @d.MaDon?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="8" class="ad-empty">Không có đơn nào.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

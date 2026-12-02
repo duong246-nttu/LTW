@@ -1,0 +1,78 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/payment.css" asp-append-version="true">
+}
+
+<section class="payment-banner">
+    <h1>THANH TOÁN</h1>
+    <p>Vui lòng kiểm tra lại thông tin đơn hàng trước khi xác nhận đặt vé.</p>
+</section>
+
+        <section class="booking-step">
+            <div class="step completed"><div class="step-icon"><i class="fa-solid fa-check"></i></div><p>Chọn dịch vụ</p></div>
+            <div class="line active"></div>
+            <div class="step completed"><div class="step-icon"><i class="fa-solid fa-check"></i></div><p>Hành khách</p></div>
+            <div class="line active"></div>
+            <div class="step active"><div class="step-icon"><i class="fa-solid fa-credit-card"></i></div><p>Thanh toán</p></div>
+            <div class="line "></div>
+            <div class="step "><div class="step-icon"><i class="fa-solid fa-circle-check"></i></div><p>Hoàn tất</p></div>
+        </section>
+<section class="payment-container">
+    <form asp-action="XacNhan" asp-route-id="@Model.Ma" method="post" style="display:contents">
+        <div class="payment-content">
+            <div class="payment-card">
+                <h2><i class="fa-solid fa-file-invoice"></i> Thông tin đơn hàng</h2>
+                <div class="order-info">
+                    <h3 style="margin:0 0 8px;font-size:15px">@Model.TenDichVu</h3>
+                    <p><strong>Mã đơn:</strong> #@Model.MaDon</p>
+                    <p><strong>Loại:</strong> @Model.LoaiText</p>
+                    @if (!string.IsNullOrEmpty(Model.HanhTrinh)) { <p><strong>Hành trình:</strong> @Model.HanhTrinh</p> }
+                    @if (Model.ThoiGian.HasValue) { <p><strong>Khởi hành:</strong> @Model.ThoiGian.Value.ToString("dd/MM/yyyy HH:mm")</p> }
+                    <p><strong>Số lượng:</strong> @Model.SoLuong</p>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <h2><i class="fa-solid fa-user"></i> Thông tin người đặt</h2>
+                <p><strong>Họ tên:</strong> @Model.HoTen</p>
+                <p><strong>Email:</strong> @Model.Email</p>
+                <p><strong>Số điện thoại:</strong> @Model.SoDienThoai</p>
+                @foreach (var (k, i) in Model.Khachs.Select((k, i) => (k, i)))
+                {
+                    <p><strong>Khách @(i + 1):</strong> @k.HoTen · CCCD @k.Cccd · SĐT @k.SoDienThoai · Sinh @k.NamSinh</p>
+                }
+                @if (!string.IsNullOrEmpty(Model.GhiChu)) { <p><strong>Ghi chú:</strong> @Model.GhiChu</p> }
+            </div>
+
+            <div class="payment-card">
+                <h2><i class="fa-solid fa-wallet"></i> Phương thức thanh toán</h2>
+                <div class="payment-method">
+                    <label class="qr-box" style="cursor:pointer">
+                        <input type="radio" name="phuongThuc" value="QR" checked> <strong>Thanh toán bằng QR</strong>
+                        <img src="~/images/qr.png" alt="QR Thanh toán">
+                        <p>Quét mã QR bằng ứng dụng ngân hàng hoặc ví điện tử để thanh toán.</p>
+                    </label>
+                    <label class="counter-box" style="cursor:pointer">
+                        <input type="radio" name="phuongThuc" value="Tại quầy"> <strong>Thanh toán tại quầy</strong>
+                        <p>Quý khách có thể thanh toán trực tiếp tại sân bay, ga tàu hoặc quầy làm thủ tục trước giờ khởi hành.</p>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <aside class="booking-summary">
+            <h2><i class="fa-solid fa-receipt"></i> Tóm tắt đơn hàng</h2>
+            <div class="summary-card"><p>@Model.DonGiaText × @Model.SoLuong</p><span>@Model.TongText</span></div>
+            <div class="summary-card"><p>Thuế & phí</p><span>Đã bao gồm</span></div>
+            <hr>
+            <div class="summary-total"><h3>Tổng cộng</h3><h2>@Model.TongText</h2></div>
+            <div class="summary-btn">
+                <a asp-action="DonCuaToi" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Để sau</a>
+                <button type="submit" class="continue-btn">Xác nhận đặt vé <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </aside>
+    </form>
+</section>

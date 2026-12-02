@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Tìm vé máy bay giá rẻ";
-    var hangList = (List<HangHangKhong>)ViewBag.Hang;
+    var hangList = (List<Hang>)ViewBag.Hang;
     var hangChon = (int[])ViewBag.HangChon;
     var gioChon = (string[])ViewBag.GioChon;
     string sapXep = ViewBag.SapXep ?? "";
@@ -154,7 +154,7 @@
                                 @foreach (var h in hangList)
                                 {
                                     <label class="checkbox-item">
-                                        <input type="checkbox" name="hang" value="@h.MaHang" checked="@hangChon.Contains(h.MaHang)" onchange="this.form.submit()"> @h.TenHang
+                                        <input type="checkbox" name="hang" value="@h.Ma" checked="@hangChon.Contains(h.Ma)" onchange="this.form.submit()"> @h.Ten
                                     </label>
                                 }
                             </div>
@@ -182,29 +182,29 @@
                     {
                         <div class="product-card">
                             <div class="card-img-wrap">
-                                <img src="@cb.HinhAnhHienThi" alt="@cb.MaHangNavigation.TenHang">
+                                <img src="@cb.Anh" alt="@cb.Hang.Ten">
                             </div>
 
                             <div class="card-info">
                                 <div>
-                                    <div class="card-location"><i class="fa-solid fa-plane"></i> Chặng: @cb.SanBayDiNavigation.ThanhPho (@cb.SanBayDiNavigation.MaIata) ➔ @cb.SanBayDenNavigation.ThanhPho (@cb.SanBayDenNavigation.MaIata)</div>
-                                    <h3 class="card-title">@cb.MaHangNavigation.TenHang • Chuyến bay @cb.SoHieu</h3>
-                                    <div class="card-sub"><i class="fa-solid fa-clock"></i> Khởi hành: @cb.GioKhoiHanh.ToString("HH:mm dd/MM/yyyy") - Đến nơi: @cb.GioDen.ToString("HH:mm") (@cb.ThoiLuongText)</div>
+                                    <div class="card-location"><i class="fa-solid fa-plane"></i> Chặng: @cb.NoiDi.ThanhPho (@cb.NoiDi.Iata) ➔ @cb.NoiDen.ThanhPho (@cb.NoiDen.Iata)</div>
+                                    <h3 class="card-title">@cb.Hang.Ten • Chuyến bay @cb.SoHieu</h3>
+                                    <div class="card-sub"><i class="fa-solid fa-clock"></i> Khởi hành: @cb.GioDi.ToString("HH:mm dd/MM/yyyy") - Đến nơi: @cb.GioDen.ToString("HH:mm") (@cb.ThoiLuongText)</div>
                                     <div class="tags-row">
                                         <span class="tag-badge">@cb.TrangThai</span>
-                                        @if (cb.MaMayBayNavigation != null)
+                                        @if (cb.MayBay != null)
                                         {
-                                            <span class="tag-badge">@cb.MaMayBayNavigation.DongMayBay</span>
+                                            <span class="tag-badge">@cb.MayBay.Dong</span>
                                         }
                                     </div>
                                 </div>
 
                                 <div class="card-bottom">
                                     <div class="price-wrap">
-                                        <span class="price-num">@cb.GiaVeText</span>
+                                        <span class="price-num">@cb.GiaText</span>
                                         <span class="price-unit">/vé</span>
                                     </div>
-                                    <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.MaChuyenBay" class="btn-book">Chọn chuyến</a>
+                                    <a asp-controller="Home" asp-action="FlightDetail" asp-route-id="@cb.Ma" class="btn-book">Chọn chuyến</a>
                                 </div>
                             </div>
                         </div>

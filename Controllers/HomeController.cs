@@ -9,35 +9,35 @@ namespace LTW.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
-        private readonly CoSoDuLieuChuyenBayContext _context;
+        private readonly AppDb _context;
 
         public HomeController(
             ILogger<HomeController> logger,
-            CoSoDuLieuChuyenBayContext context)
+            AppDb context)
         {
             _logger = logger;
             _context = context;
         }
 
         private IQueryable<ChuyenBay> Query() => _context.ChuyenBays
-            .Include(cb => cb.MaMayBayNavigation)
-            .Include(cb => cb.MaHangNavigation)
-            .Include(cb => cb.SanBayDiNavigation)
-            .Include(cb => cb.SanBayDenNavigation)
+            .Include(cb => cb.MayBay)
+            .Include(cb => cb.Hang)
+            .Include(cb => cb.NoiDi)
+            .Include(cb => cb.NoiDen)
             .AsNoTracking();
 
         // Trang chủ: chuyến bay, tàu hỏa, du thuyền nổi bật
         public IActionResult Index()
         {
-            var vm = new TrangChuViewModel
+            var vm = new TrangChuVM
             {
-                ChuyenBays = Query().OrderBy(cb => cb.GioKhoiHanh).Take(6).ToList(),
+                ChuyenBays = Query().Where(cb => cb.SoHieu != "VJ392" && cb.SoHieu != "VN7201").OrderBy(cb => cb.GioDi).Take(6).ToList(),
                 ChuyenTaus = _context.ChuyenTaus.AsNoTracking()
-                    .Where(t => t.NhanNoiBat != null)
-                    .OrderBy(t => t.MaChuyenTau).Take(3).ToList(),
+                    .Where(t => t.Nhan != null)
+                    .OrderBy(t => t.Ma).Take(3).ToList(),
                 DuThuyens = _context.DuThuyens.AsNoTracking()
                     .Where(d => d.NoiBat)
-                    .OrderBy(d => d.MaDuThuyen).Take(3).ToList()
+                    .OrderBy(d => d.Ma).Take(3).ToList()
             };
             return View(vm);
         }
@@ -50,18 +50,18 @@ namespace LTW.Controllers
             if (!string.IsNullOrWhiteSpace(di))
             {
                 di = di.Trim();
-                d = d.Where(c => c.SanBayDiNavigation.MaIata == di || c.SanBayDiNavigation.ThanhPho.Contains(di));
+                d = d.Where(c => c.NoiDi.Iata == di || c.NoiDi.ThanhPho.Contains(di));
             }
             if (!string.IsNullOrWhiteSpace(den))
             {
                 den = den.Trim();
-                d = d.Where(c => c.SanBayDenNavigation.MaIata == den || c.SanBayDenNavigation.ThanhPho.Contains(den));
+                d = d.Where(c => c.NoiDen.Iata == den || c.NoiDen.ThanhPho.Contains(den));
             }
             if (!string.IsNullOrWhiteSpace(q))
             {
                 q = q.Trim();
-                d = d.Where(c => c.SanBayDiNavigation.ThanhPho.Contains(q) || c.SanBayDenNavigation.ThanhPho.Contains(q)
-                              || c.MaHangNavigation.TenHang.Contains(q));
+                d = d.Where(c => c.NoiDi.ThanhPho.Contains(q) || c.NoiDen.ThanhPho.Contains(q)
+                              || c.Hang.Ten.Contains(q));
             }
             if (hang is { Length: > 0 })
             {
@@ -70,25 +70,25 @@ namespace LTW.Controllers
             if (ngay.HasValue)
             {
                 var n = ngay.Value.Date;
-                d = d.Where(c => c.GioKhoiHanh.Date == n);
+                d = d.Where(c => c.GioDi.Date == n);
             }
             if (gio is { Length: > 0 })
             {
                 bool sang = gio.Contains("sang"), chieu = gio.Contains("chieu"), toi = gio.Contains("toi");
-                d = d.Where(c => (sang && c.GioKhoiHanh.Hour < 12)
-                              || (chieu && c.GioKhoiHanh.Hour >= 12 && c.GioKhoiHanh.Hour < 18)
-                              || (toi && c.GioKhoiHanh.Hour >= 18));
+                d = d.Where(c => (sang && c.GioDi.Hour < 12)
+                              || (chieu && c.GioDi.Hour >= 12 && c.GioDi.Hour < 18)
+                              || (toi && c.GioDi.Hour >= 18));
             }
 
             d = sapXep switch
             {
-                "gia"   => d.OrderBy(c => c.GiaVe),
-                "gio"   => d.OrderBy(c => c.GioKhoiHanh),
-                "nhanh" => d.OrderBy(c => EF.Functions.DateDiffMinute(c.GioKhoiHanh, c.GioDen)),
-                _       => d.OrderBy(c => c.MaChuyenBay)
+                "gia" => d.OrderBy(c => c.GiaVe),
+                "gio" => d.OrderBy(c => c.GioDi),
+                "nhanh" => d.OrderBy(c => EF.Functions.DateDiffMinute(c.GioDi, c.GioDen)),
+                _ => d.OrderBy(c => c.Ma)
             };
 
-            ViewBag.Hang = _context.HangHangKhongs.AsNoTracking().OrderBy(h => h.TenHang).ToList();
+            ViewBag.Hang = _context.Hangs.AsNoTracking().OrderBy(h => h.Ten).ToList();
             ViewBag.Di = di;
             ViewBag.Den = den;
             ViewBag.SapXep = sapXep ?? "";
@@ -102,7 +102,7 @@ namespace LTW.Controllers
         // Trang chi tiết một chuyến bay
         public IActionResult FlightDetail(int id)
         {
-            var cb = Query().FirstOrDefault(c => c.MaChuyenBay == id);
+            var cb = Query().FirstOrDefault(c => c.Ma == id);
             if (cb == null) return NotFound();
             return View(cb);
         }
@@ -112,14 +112,14 @@ namespace LTW.Controllers
         {
             var d = _context.ChuyenTaus.AsNoTracking().AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(di))  { di = di.Trim();   d = d.Where(t => t.GaDi.Contains(di)); }
+            if (!string.IsNullOrWhiteSpace(di)) { di = di.Trim(); d = d.Where(t => t.GaDi.Contains(di)); }
             if (!string.IsNullOrWhiteSpace(den)) { den = den.Trim(); d = d.Where(t => t.GaDen.Contains(den)); }
             if (!string.IsNullOrWhiteSpace(q))
             {
                 q = q.Trim();
-                d = d.Where(t => t.TenTau.Contains(q) || t.GaDi.Contains(q) || t.GaDen.Contains(q) || t.HanhTrinh!.Contains(q));
+                d = d.Where(t => t.Ten.Contains(q) || t.GaDi.Contains(q) || t.GaDen.Contains(q) || t.HanhTrinh!.Contains(q));
             }
-            if (mac is { Length: > 0 }) d = d.Where(t => mac.Contains(t.MacTau));
+            if (mac is { Length: > 0 }) d = d.Where(t => mac.Contains(t.Mac));
             if (tienIch != null)
             {
                 foreach (var ti in tienIch.Where(x => !string.IsNullOrWhiteSpace(x)))
@@ -132,13 +132,13 @@ namespace LTW.Controllers
             d = sapXep switch
             {
                 "gia" => d.OrderBy(t => t.GiaVe),
-                "gio" => d.OrderBy(t => t.GioKhoiHanh.TimeOfDay),
-                _     => d.OrderBy(t => t.MaChuyenTau)
+                "gio" => d.OrderBy(t => t.GioDi.TimeOfDay),
+                _ => d.OrderBy(t => t.Ma)
             };
 
-            var tatCa = _context.ChuyenTaus.AsNoTracking().Select(t => new { t.MacTau, t.TienIch, t.TenTau }).ToList();
-            ViewBag.MacMap = tatCa.DistinctBy(t => t.MacTau).ToDictionary(t => t.MacTau, t => t.TenTau);
-            ViewBag.TienIchAll = tatCa.SelectMany(t => DichVuHelper.TachDau(t.TienIch, ',')).Distinct().OrderBy(x => x).ToList();
+            var tatCa = _context.ChuyenTaus.AsNoTracking().Select(t => new { t.Mac, t.TienIch, t.Ten }).ToList();
+            ViewBag.MacMap = tatCa.DistinctBy(t => t.Mac).ToDictionary(t => t.Mac, t => t.Ten);
+            ViewBag.TienIchAll = tatCa.SelectMany(t => HamChuyenHTML.TachDau(t.TienIch, ',')).Distinct().OrderBy(x => x).ToList();
             ViewBag.Di = di; ViewBag.Den = den; ViewBag.SapXep = sapXep ?? "";
             ViewBag.MacChon = mac ?? Array.Empty<string>();
             ViewBag.TienIchChon = tienIch ?? Array.Empty<string>();
@@ -148,10 +148,10 @@ namespace LTW.Controllers
 
         public IActionResult TrainDetail(int id)
         {
-            var t = _context.ChuyenTaus.AsNoTracking().Include(x => x.LoaiChoTaus).FirstOrDefault(x => x.MaChuyenTau == id);
+            var t = _context.ChuyenTaus.AsNoTracking().Include(x => x.GheTaus).FirstOrDefault(x => x.Ma == id);
             if (t == null) return NotFound();
-            ViewBag.AnhKhac = _context.ChuyenTaus.AsNoTracking().Where(x => x.MaChuyenTau != id)
-                .OrderBy(x => x.MaChuyenTau).Select(x => x.HinhAnh).Take(3).ToList();
+            ViewBag.AnhKhac = _context.ChuyenTaus.AsNoTracking().Where(x => x.Ma != id)
+                .OrderBy(x => x.Ma).Select(x => x.HinhAnh).Take(3).ToList();
             return View(t);
         }
 
@@ -161,11 +161,11 @@ namespace LTW.Controllers
             var d = _context.DuThuyens.AsNoTracking().AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(vinh)) { vinh = vinh.Trim(); d = d.Where(c => c.DiaDiem.Contains(vinh)); }
-            if (!string.IsNullOrWhiteSpace(ten))  { ten = ten.Trim();   d = d.Where(c => c.TenDuThuyen.Contains(ten)); }
+            if (!string.IsNullOrWhiteSpace(ten)) { ten = ten.Trim(); d = d.Where(c => c.Ten.Contains(ten)); }
             if (!string.IsNullOrWhiteSpace(q))
             {
                 q = q.Trim();
-                d = d.Where(c => c.TenDuThuyen.Contains(q) || c.DiaDiem.Contains(q));
+                d = d.Where(c => c.Ten.Contains(q) || c.DiaDiem.Contains(q));
             }
             if (sao is { Length: > 0 }) d = d.Where(c => sao.Contains(c.SoSao));
             if (tienIch != null)
@@ -179,16 +179,16 @@ namespace LTW.Controllers
 
             d = sapXep switch
             {
-                "gia"     => d.OrderBy(c => c.GiaTu),
+                "gia" => d.OrderBy(c => c.GiaTu),
                 "giagiam" => d.OrderByDescending(c => c.GiaTu),
                 "danhgia" => d.OrderByDescending(c => c.DanhGia),
-                _         => d.OrderBy(c => c.MaDuThuyen)
+                _ => d.OrderBy(c => c.Ma)
             };
 
-            var tatCa = _context.DuThuyens.AsNoTracking().Select(c => new { c.TenDuThuyen, c.DiaDiem, c.TienIch }).ToList();
-            ViewBag.TenAll = tatCa.Select(c => c.TenDuThuyen).OrderBy(x => x).ToList();
+            var tatCa = _context.DuThuyens.AsNoTracking().Select(c => new { c.Ten, c.DiaDiem, c.TienIch }).ToList();
+            ViewBag.TenAll = tatCa.Select(c => c.Ten).OrderBy(x => x).ToList();
             ViewBag.VinhAll = tatCa.Select(c => c.DiaDiem).Distinct().OrderBy(x => x).ToList();
-            ViewBag.TienIchAll = tatCa.SelectMany(c => DichVuHelper.TachDau(c.TienIch, ',')).Distinct().OrderBy(x => x).ToList();
+            ViewBag.TienIchAll = tatCa.SelectMany(c => HamChuyenHTML.TachDau(c.TienIch, ',')).Distinct().OrderBy(x => x).ToList();
             ViewBag.Vinh = vinh; ViewBag.Ten = ten; ViewBag.SapXep = sapXep ?? "";
             ViewBag.SaoChon = sao ?? Array.Empty<int>();
             ViewBag.TienIchChon = tienIch ?? Array.Empty<string>();
@@ -198,10 +198,10 @@ namespace LTW.Controllers
 
         public IActionResult CruiseDetail(int id)
         {
-            var c = _context.DuThuyens.AsNoTracking().Include(x => x.PhongDuThuyens).FirstOrDefault(x => x.MaDuThuyen == id);
+            var c = _context.DuThuyens.AsNoTracking().Include(x => x.PhongDuThuyens).FirstOrDefault(x => x.Ma == id);
             if (c == null) return NotFound();
-            ViewBag.AnhKhac = _context.DuThuyens.AsNoTracking().Where(x => x.MaDuThuyen != id)
-                .OrderBy(x => x.MaDuThuyen).Select(x => x.HinhAnh).Take(4).ToList();
+            ViewBag.AnhKhac = _context.DuThuyens.AsNoTracking().Where(x => x.Ma != id)
+                .OrderBy(x => x.Ma).Select(x => x.HinhAnh).Take(4).ToList();
             return View(c);
         }
 

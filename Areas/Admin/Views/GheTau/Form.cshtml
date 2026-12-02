@@ -1,0 +1,20 @@
+@model GheTau
+@{
+    bool moi = Model.Ma == 0;
+    ViewData["Title"] = moi ? "Thêm loại ghế" : "Sửa loại ghế";
+}
+<form method="post" asp-action="@(moi ? "Create" : "Edit")" asp-route-id="@(moi ? null : Model.Ma)" asp-route-tau="@Model.MaChuyenTau" class="ad-panel ad-form">
+    <div asp-validation-summary="All" class="ad-err full"></div>
+    <label>Tên loại ghế / khoang<input asp-for="Ten" placeholder="Ghế mềm điều hòa"><span asp-validation-for="Ten" class="ad-err"></span></label>
+    <label>Giá (đ)<input asp-for="Gia" type="number" step="1000" min="0"><span asp-validation-for="Gia" class="ad-err"></span></label>
+    <label>Hình ảnh<input asp-for="HinhAnh" placeholder="/images/ten-anh"><span asp-validation-for="HinhAnh" class="ad-err"></span></label>
+    <label>Icon 1 (tên Font Awesome)<input asp-for="Icon1" placeholder="fa-snowflake"><span asp-validation-for="Icon1" class="ad-err"></span></label>
+    <label>Tính năng 1<input asp-for="TinhNang1"><span asp-validation-for="TinhNang1" class="ad-err"></span></label>
+    <label>Icon 2<input asp-for="Icon2" placeholder="fa-plug"><span asp-validation-for="Icon2" class="ad-err"></span></label>
+    <label>Tính năng 2<input asp-for="TinhNang2"><span asp-validation-for="TinhNang2" class="ad-err"></span></label>
+
+    <div class="ad-form-actions">
+        <button type="submit" class="ad-btn">Lưu</button>
+        <a class="ad-btn ghost" asp-action="Index" asp-route-tau="@Model.MaChuyenTau">Hủy</a>
+    </div>
+</form>

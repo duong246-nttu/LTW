@@ -1,0 +1,49 @@
+@model List<DonHang>
+@{
+    ViewData["Title"] = "Vé đã đặt";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/account.css" asp-append-version="true">
+}
+<section class="orders-page">
+    <div class="orders-head">
+        <h1>Vé đã đặt</h1>
+        <span>@Model.Count đơn</span>
+    </div>
+
+    @foreach (var d in Model)
+    {
+        <article class="order-card">
+            <div class="order-main">
+                <span class="order-type">@d.LoaiText · #@d.MaDon</span>
+                <strong>@d.TenDichVu</strong>
+                @if (!string.IsNullOrEmpty(d.HanhTrinh)) { <span class="order-sub">@d.HanhTrinh</span> }
+                <span class="order-sub">
+                    @(d.ThoiGian.HasValue ? d.ThoiGian.Value.ToString("dd/MM/yyyy HH:mm") + " · " : "")Số lượng: @d.SoLuong · Đặt ngày @d.NgayDat.ToString("dd/MM/yyyy")
+                </span>
+            </div>
+            <div class="order-side">
+                <strong class="order-price">@d.TongText</strong>
+                <span class="ad-tag-lite @(d.TrangThai == "Chờ thanh toán" ? "wait" : "")">@d.TrangThai</span>
+                <div class="order-actions">
+                    @if (d.TrangThai == "Chờ thanh toán")
+                    {
+                        <a asp-action="ThanhToan" asp-route-id="@d.Ma" class="header-btn solid">Thanh toán</a>
+                    }
+                    <form asp-action="Xoa" asp-route-id="@d.Ma" method="post" onsubmit="return confirm('Xóa vé @d.MaDon?');">
+                        <button type="submit" class="header-btn muted">Xóa vé</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="orders-empty">
+            <strong>Bạn chưa có vé nào</strong>
+            <span>Các vé bạn đặt sẽ hiện ở đây.</span>
+            <a asp-controller="Home" asp-action="Flight" class="header-btn solid">Tìm vé ngay</a>
+        </div>
+    }
+</section>

@@ -1,0 +1,61 @@
+@model DonHang
+@using LTW.Areas.Admin.Controllers
+@{
+    ViewData["Title"] = "Đơn #" + Model.MaDon;
+}
+<div class="ad-bar">
+    <a class="ad-btn ghost" asp-action="Index"><i class="fa-solid fa-arrow-left"></i> Về danh sách</a>
+</div>
+
+<section class="ad-panel">
+    <h2>Thông tin đơn</h2>
+    <dl class="ad-dl">
+        <dt>Mã đơn</dt><dd>#@Model.MaDon</dd>
+        <dt>Loại</dt><dd>@Model.LoaiText</dd>
+        <dt>Dịch vụ</dt><dd>@Model.TenDichVu</dd>
+        @if (!string.IsNullOrEmpty(Model.HanhTrinh)) { <dt>Hành trình</dt><dd>@Model.HanhTrinh</dd> }
+        @if (Model.ThoiGian.HasValue) { <dt>Khởi hành</dt><dd>@Model.ThoiGian.Value.ToString("dd/MM/yyyy HH:mm")</dd> }
+        <dt>Số lượng</dt><dd>@Model.SoLuong × @Model.DonGiaText</dd>
+        <dt>Tổng tiền</dt><dd><b>@Model.TongText</b></dd>
+        <dt>Thanh toán</dt><dd>@(Model.PhuongThuc ?? "Chưa chọn")</dd>
+        <dt>Ngày đặt</dt><dd>@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</dd>
+    </dl>
+</section>
+
+<section class="ad-panel">
+    <h2>Người đặt</h2>
+    <dl class="ad-dl">
+        <dt>Họ tên</dt><dd>@Model.HoTen</dd>
+        <dt>Email</dt><dd>@Model.Email</dd>
+        <dt>Điện thoại</dt><dd>@Model.SoDienThoai</dd>
+        @if (!string.IsNullOrEmpty(Model.GhiChu)) { <dt>Ghi chú</dt><dd>@Model.GhiChu</dd> }
+    </dl>
+</section>
+
+<section class="ad-panel">
+    <h2>Hành khách (@Model.Khachs.Count)</h2>
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>#</th><th>Họ tên</th><th>CCCD / Hộ chiếu</th><th>Số điện thoại</th><th>Năm sinh</th></tr></thead>
+        <tbody>
+        @foreach (var (k, i) in Model.Khachs.Select((k, i) => (k, i)))
+        {
+            <tr><td>@(i + 1)</td><td>@k.HoTen</td><td>@k.Cccd</td><td>@k.SoDienThoai</td><td>@k.NamSinh</td></tr>
+        }
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section class="ad-panel">
+    <h2>Trạng thái</h2>
+    <form asp-action="DoiTrangThai" asp-route-id="@Model.Ma" method="post" class="ad-search">
+        <select name="trangThai" class="ad-sel">
+            @foreach (var s in DonHangController.TrangThais)
+            {
+                <option value="@s" selected="@(Model.TrangThai == s)">@s</option>
+            }
+        </select>
+        <button type="submit" class="ad-btn">Cập nhật</button>
+    </form>
+</section>
