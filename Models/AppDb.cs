@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>DbContext của website (database quanlycacchuyen)</summary>
+/// DbContext của website 
 public class AppDb : DbContext
 {
     public AppDb(DbContextOptions<AppDb> options) : base(options)

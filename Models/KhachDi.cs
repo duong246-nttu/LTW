@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Hành khách / khách đi cùng trong một đơn (bảng hanh_khach)</summary>
+/// Hành khách / khách đi cùng trong một đơn
 [Table("hanh_khach")]
 public class KhachDi
 {
