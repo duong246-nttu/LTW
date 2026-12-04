@@ -77,3 +77,8 @@
 .ad-tag-lite.wait { background: #FEF0C7; color: #7A4B00; }
 .orders-empty { background: #fff; border: 1px dashed #D0D5DD; border-radius: 12px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .auth-ok{background:#E7F8EE;border:1px solid #75E0A7;color:#067647;border-radius:8px;padding:10px 14px;font-size:13px}
+
+/* Chân trang luôn nằm sát đáy màn hình khi nội dung ngắn (ví dụ trang Vé đã đặt chỉ có vài đơn) */
+body { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+body > footer { margin-top: 80px; flex-shrink: 0; }

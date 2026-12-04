@@ -1,93 +1,27 @@
+using System.Linq.Expressions;
 using LTW.Models;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Areas.Admin.Controllers
 {
-    public class DuThuyenController : AdminBaseController
+    /// <summary>Quản lý du thuyền (danh sách, thêm, sửa, xóa lấy từ QuanLyChungController)</summary>
+    public class DuThuyenController : QuanLyChungController<DuThuyen>
     {
-        private readonly AppDb _context;
-        public DuThuyenController(AppDb context) { _context = context; }
+        public DuThuyenController(AppDb context) : base(context) { }
 
-        public async Task<IActionResult> Index(string? q)
+        protected override DbSet<DuThuyen> Bang => _context.DuThuyens;
+        protected override string TenGoi => "du thuyền";
+
+        protected override IQueryable<DuThuyen> TimKiem(IQueryable<DuThuyen> d, string k) =>
+            d.Where(x => x.Ten.Contains(k) || x.DiaDiem.Contains(k));
+
+        protected override IQueryable<DuThuyen> SapXep(IQueryable<DuThuyen> d) => d.OrderBy(x => x.Ten);
+
+        protected override Expression<Func<DuThuyen, object>>[] TruongChoPhep => new Expression<Func<DuThuyen, object>>[]
         {
-            var d = _context.DuThuyens.AsNoTracking().AsQueryable();
-            if (!string.IsNullOrWhiteSpace(q))
-            {
-                q = q.Trim();
-                d = d.Where(x => x.Ten.Contains(q) || x.DiaDiem.Contains(q));
-            }
-            ViewBag.Q = q;
-            return View(await d.OrderBy(x => x.Ten).ToListAsync());
-        }
-
-        public IActionResult Create() => View("Form", new DuThuyen());
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(IFormCollection _)
-        {
-            var e = new DuThuyen();
-            if (!await Nap(e)) return View("Form", e);
-            _context.DuThuyens.Add(e);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        public async Task<IActionResult> Edit(int id)
-        {
-            var e = await _context.DuThuyens.FindAsync(id);
-            if (e == null) return NotFound();
-            return View("Form", e);
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, IFormCollection _)
-        {
-            var e = await _context.DuThuyens.FindAsync(id);
-            if (e == null) return NotFound();
-            if (!await Nap(e)) return View("Form", e);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Xoa(int id)
-        {
-            var e = await _context.DuThuyens.FindAsync(id);
-            if (e != null)
-            {
-                try
-                {
-                    _context.DuThuyens.Remove(e);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateException)
-                {
-                    TempData["Loi"] = "Không xóa được du thuyền này vì còn dữ liệu liên quan (ví dụ loại chỗ / phòng).";
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-
-        // Chỉ cập nhật các trường cho phép, giữ nguyên dữ liệu khác trong database
-        private Task<bool> Nap(DuThuyen e) => TryUpdateModelAsync(e, "",
-                x => x.Ten,
-                x => x.DiaDiem,
-                x => x.NamHaThuy,
-                x => x.VoTau,
-                x => x.SoPhong,
-                x => x.SoSao,
-                x => x.GiaTu,
-                x => x.HinhAnh,
-                x => x.DanhGia,
-                x => x.SoDanhGia,
-                x => x.TienIch,
-                x => x.DiemNoiBat,
-                x => x.GioiThieu,
-                x => x.DiaChiCang,
-                x => x.HanhTrinh,
-                x => x.DieuHanh,
-                x => x.NoiBat,
-                x => x.TrangThai);
+            x => x.Ten, x => x.DiaDiem, x => x.NamHaThuy, x => x.VoTau, x => x.SoPhong, x => x.SoSao,
+            x => x.GiaTu, x => x.HinhAnh, x => x.DanhGia, x => x.SoDanhGia, x => x.TienIch, x => x.DiemNoiBat,
+            x => x.GioiThieu, x => x.DiaChiCang, x => x.HanhTrinh, x => x.DieuHanh, x => x.NoiBat, x => x.TrangThai
+        };
     }
 }
