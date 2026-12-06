@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Phòng (cabin) trên du thuyền (bảng phong_du_thuyen)</summary>
 [Table("phong_du_thuyen")]
 public class PhongDuThuyen
 {

@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Du thuyền (bảng du_thuyen)</summary>
 [Table("du_thuyen")]
 public class DuThuyen
 {
@@ -77,7 +76,6 @@ public class DuThuyen
 
     public virtual ICollection<PhongDuThuyen> PhongDuThuyens { get; set; } = new List<PhongDuThuyen>();
 
-    // ---- Thuộc tính phụ (không lưu vào database) ----
     [NotMapped] public string Anh => HamChuyenHTML.Anh(HinhAnh);
     [NotMapped] public string[] DsTienIch => HamChuyenHTML.TachDau(TienIch, ',');
     [NotMapped] public string[] DsNoiBat => HamChuyenHTML.TachDau(DiemNoiBat, '|');

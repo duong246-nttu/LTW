@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// DbContext của website 
 public class AppDb : DbContext
 {
     public AppDb(DbContextOptions<AppDb> options) : base(options)
@@ -26,6 +25,8 @@ public class AppDb : DbContext
     public DbSet<NguoiDung> NguoiDungs { get; set; }
     public DbSet<DonHang> DonHangs { get; set; }
     public DbSet<KhachDi> KhachDis { get; set; }
+
+    public DbSet<LienHe> LienHes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

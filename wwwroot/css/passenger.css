@@ -1,8 +1,7 @@
 /* =====================================================
-   PASSENGER.CSS — Trang nhập thông tin hành khách 
+   PASSENGER.CSS — Trang nhập thông tin hành khách
    ===================================================== */
 
-/* ── Banner gradient ── */
 .passenger-banner {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     text-align: center;
@@ -22,7 +21,6 @@
     margin-top: 6px;
 }
 
-/* ── Layout 2 cột: form + sidebar ── */
 .booking-container {
     display: flex;
     gap: 28px;
@@ -35,7 +33,6 @@
     flex: 2;
 }
 
-/* ── Form card ── */
 .form-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -59,7 +56,6 @@
     color: var(--primary);
 }
 
-/* ── Form controls ── */
 .form-group {
     margin-bottom: 14px;
 }
@@ -113,7 +109,6 @@
     box-shadow: 0 0 0 3px rgba(0, 207, 232, 0.1);
 }
 
-/* ── Sidebar summary ── */
 .booking-summary {
     flex: 1;
     position: sticky;
@@ -210,7 +205,6 @@
     text-align: center;
 }
 
-/* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
     .booking-container {
         gap: 20px;

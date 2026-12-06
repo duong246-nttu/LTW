@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Dữ liệu cho trang chủ: chuyến bay + tàu + du thuyền nổi bật</summary>
 public class TrangChuVM
 {
     public List<ChuyenBay> ChuyenBays { get; set; } = new();

@@ -11,7 +11,6 @@
     display: block;
 }
 
-/* ── Search Card: nổi giữa bên dưới banner ── */
 .search-card {
     position: relative;
     max-width: 920px;
@@ -39,7 +38,6 @@
     margin-bottom: 28px;
 }
 
-/* ── Search Inputs Row ── */
 .search-inputs {
     display: flex;
     align-items: center;
@@ -111,7 +109,6 @@
     flex-shrink: 0;
 }
 
-/* Search submit button */
 .search-submit-btn {
     flex-shrink: 0;
     padding: 12px 28px;
@@ -132,7 +129,6 @@
     transform: translateY(-1px);
 }
 
-/* ── SECTION HEADER: tiêu đề trái + mô tả phải + gạch vàng ── */
 .section-header {
     display: flex;
     align-items: flex-start;
@@ -175,83 +171,6 @@
     padding-top: 4px;
 }
 
-/* ── REVIEW SECTION ── */
-.review {
-    padding: 80px 0 60px;
-}
-
-.review > h2 {
-    /* Nếu dùng h2 trực tiếp thay vì section-header */
-    text-align: center;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--gray-900);
-    margin-bottom: 48px;
-    position: relative;
-}
-
-.review > h2::after {
-    content: '';
-    display: block;
-    margin: 12px auto 0;
-    width: 80px;
-    height: 4px;
-    background: linear-gradient(90deg, #D4A574, #E8C9A0, #D4A574, #E8C9A0, #D4A574);
-    border-radius: 4px;
-    background-size: 20px 4px;
-}
-
-.review-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.review-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    padding: 28px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.review-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-}
-
-.review-card .stars {
-    color: #FDB022;
-    margin-bottom: 12px;
-    font-size: 16px;
-}
-
-.review-card p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.review-card h4 {
-    color: var(--gray-900);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* ── SERVICES SECTION ── */
-.services {
-    padding: 60px 24px;
-    max-width: var(--container);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
 .service {
     text-align: center;
     padding: 28px 20px;
@@ -291,7 +210,6 @@
     line-height: 1.5;
 }
 
-/* ── POPULAR SECTION (Product Cards giống Mixivivu) ── */
 .popular-section {
     padding: 80px 0 40px;
     max-width: var(--container);
@@ -304,7 +222,6 @@
     margin-top: 12px;
 }
 
-/* ── Product Grid ── */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -312,7 +229,6 @@
     padding: 0 24px;
 }
 
-/* ── Product Card ── */
 .product-card {
     display: flex;
     flex-direction: column;
@@ -331,7 +247,6 @@
     box-shadow: var(--shadow-lg);
 }
 
-/* ── Product Image ── */
 .product-image {
     position: relative;
     width: 100%;
@@ -350,7 +265,6 @@
     transform: scale(1.05);
 }
 
-/* Badge rating (góc trái ảnh) */
 .badge-rating {
     position: absolute;
     top: 12px;
@@ -365,7 +279,6 @@
     white-space: nowrap;
 }
 
-/* ── Product Content ── */
 .product-content {
     display: flex;
     flex-direction: column;
@@ -378,7 +291,6 @@
     margin-bottom: 16px;
 }
 
-/* Location badge */
 .badge-location {
     display: inline-flex;
     align-items: center;
@@ -392,7 +304,6 @@
     font-size: 10px;
 }
 
-/* Product name */
 .product-name {
     font-size: 16px;
     font-weight: 600;
@@ -401,7 +312,6 @@
     margin-bottom: 6px;
 }
 
-/* Product description (ship info) */
 .product-desc {
     font-size: 13px;
     color: var(--gray-500);
@@ -415,7 +325,6 @@
     font-size: 14px;
 }
 
-/* ── Product Footer: price + button ── */
 .product-footer {
     display: flex;
     align-items: center;
@@ -447,7 +356,6 @@
     background: var(--primary-hover);
 }
 
-/* ── View All Link ── */
 .view-all {
     text-align: center;
     padding: 40px 0 0;
@@ -481,7 +389,6 @@
     transform: translateX(4px);
 }
 
-/* ── TESTIMONIAL SECTION (Đánh giá từ khách hàng - Mixivivu style) ── */
 .testimonial-section {
     padding: 80px 0 70px;
     background: #f4faf9;
@@ -543,7 +450,6 @@
     transition: opacity 0.15s ease;
 }
 
-/* ── Testimonial Pills (Danh sách người đánh giá) ── */
 .testimonial-pills {
     display: flex;
     flex-wrap: wrap;
@@ -614,7 +520,6 @@
     margin: 12px auto 0;
 }
 
-/* ── Grid điểm đến ── */
 .destinations-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -696,7 +601,6 @@
     padding: 0 24px;
 }
 
-/* ── Filter Tabs ── */
 .partner-tabs {
     display: flex;
     justify-content: center;
@@ -736,7 +640,6 @@
     box-shadow: 0 4px 14px rgba(0, 207, 232, 0.25);
 }
 
-/* ── Luxury Partner Cards Grid ── */
 .partners-luxury-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -813,7 +716,6 @@
     color: var(--gray-500);
 }
 
-/* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
     .banner-bg {
         height: 400px;
@@ -857,13 +759,6 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .review-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .services {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 768px) {
@@ -957,13 +852,6 @@
         font-size: 13px;
     }
 
-    .services {
-        grid-template-columns: 1fr;
-    }
-
-    .review-list {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 480px) {
@@ -972,28 +860,28 @@
         margin-top: 24px;
         margin-bottom: 24px;
     }
-    
+
     .partner-tab {
         padding: 8px 14px;
         font-size: 12px;
     }
-    
+
     .partner-card {
         padding: 18px 14px 16px;
     }
-    
+
     .partner-card-logo {
         height: 58px;
     }
-    
+
     .partner-card-logo img {
         max-height: 42px;
     }
-    
+
     .partner-card-name {
         font-size: 14px;
     }
-    
+
     .partner-card-sub {
         font-size: 11px;
     }

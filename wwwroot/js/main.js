@@ -16,12 +16,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initDetailCounters();
 });
 
-/* ── 1. Dynamic Mobile Header & Hamburger Slide Drawer ── */
 function initMobileMenu() {
     const headerRight = document.querySelector('.header-right');
     if (!headerRight) return;
 
-    // Inject hamburger toggle button into header-right if not present
     if (!document.getElementById('mobileMenuToggle')) {
         const toggleBtn = document.createElement('button');
         toggleBtn.id = 'mobileMenuToggle';
@@ -31,7 +29,6 @@ function initMobileMenu() {
         headerRight.appendChild(toggleBtn);
     }
 
-    // Inject backdrop overlay & drawer if not present
     if (!document.getElementById('mobileMenuOverlay')) {
         const overlay = document.createElement('div');
         overlay.id = 'mobileMenuOverlay';
@@ -41,7 +38,6 @@ function initMobileMenu() {
         drawer.id = 'mobileMenuDrawer';
         drawer.className = 'mobile-menu-drawer';
 
-        // Read active page to highlight current link
         const currentPath = window.location.pathname.toLowerCase();
         const isHome = currentPath === '/' || currentPath === '/home' || currentPath === '/home/index' || currentPath === '/index.html';
 
@@ -95,7 +91,6 @@ function initMobileMenu() {
         document.body.appendChild(drawer);
     }
 
-    // Toggle menu event listeners
     const toggleBtn = document.getElementById('mobileMenuToggle');
     const closeBtn = document.getElementById('mobileMenuClose');
     const overlay = document.getElementById('mobileMenuOverlay');
@@ -104,7 +99,7 @@ function initMobileMenu() {
     function openMenu() {
         if (overlay) overlay.classList.add('active');
         if (drawer) drawer.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        document.body.style.overflow = 'hidden';
     }
 
     function closeMenu() {
@@ -117,19 +112,17 @@ function initMobileMenu() {
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
     if (overlay) overlay.addEventListener('click', closeMenu);
 
-    // Close menu when clicking any nav item
     const drawerItems = document.querySelectorAll('.drawer-nav-item');
     drawerItems.forEach(item => {
         item.addEventListener('click', closeMenu);
     });
 }
 
-/* ── 2. Lenis Smooth Scroll ── */
 function initLenisScroll() {
     if (typeof Lenis !== 'undefined') {
         lenis = new Lenis({
             duration: 0.9,
-            easing: (t) => 1 - Math.pow(1 - t, 3), // Natural smooth cubic easing
+            easing: (t) => 1 - Math.pow(1 - t, 3),
             smoothWheel: true,
             smoothTouch: false,
             wheelMultiplier: 1.1,
@@ -146,7 +139,6 @@ function initLenisScroll() {
     }
 }
 
-/* ── 3. AOS (Animate On Scroll) Initialization & Lenis Sync ── */
 function initAOSAnimation() {
     if (typeof AOS !== 'undefined') {
         AOS.init({
@@ -156,7 +148,6 @@ function initAOSAnimation() {
             offset: 40
         });
 
-        // Sync AOS trigger checks on Lenis smooth scroll updates
         if (lenis) {
             lenis.on('scroll', () => {
                 AOS.refresh();
@@ -165,7 +156,6 @@ function initAOSAnimation() {
     }
 }
 
-/* ── 4. Glassmorphism Header Scroll Effect ── */
 function initHeaderScroll() {
     const header = document.querySelector('header');
     if (!header) return;
@@ -179,7 +169,6 @@ function initHeaderScroll() {
     });
 }
 
-/* ── 5. Luxury Ripple Effect on Button Clicks ── */
 function initButtonRipples() {
     const buttons = document.querySelectorAll(
         '.btn-book, .search-submit-btn, .header-contact-btn, ' +
@@ -208,7 +197,6 @@ function initButtonRipples() {
     });
 }
 
-/* ── 6. Back to Top Smooth Scroll ── */
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
     if (!btn) return;
@@ -233,7 +221,6 @@ function scrollToTop() {
     }
 }
 
-/* ── 7. Interactive Filter Clear Button (Xóa lọc) ── */
 function initClearFilters() {
     document.addEventListener('click', function(e) {
         if (e.target && e.target.classList.contains('filter-clear')) {
@@ -249,7 +236,6 @@ function initClearFilters() {
     });
 }
 
-/* ── 8. Detail Interactive Counters (- 0 +) & Total Price Calculation ── */
 function setGalleryActive(thumb) {
     const mainImg = document.getElementById('mainGalleryImg');
     const thumbImg = thumb ? thumb.querySelector('img') : null;
@@ -277,7 +263,6 @@ function initDetailCounters() {
     }
 
     document.addEventListener('click', function(e) {
-        // Plus button
         if (e.target && e.target.classList.contains('plus-btn')) {
             const item = e.target.closest('.room-item');
             const valEl = item ? item.querySelector('.counter-val') : null;
@@ -291,7 +276,6 @@ function initDetailCounters() {
             }
         }
 
-        // Minus button
         if (e.target && e.target.classList.contains('minus-btn')) {
             const item = e.target.closest('.room-item');
             const valEl = item ? item.querySelector('.counter-val') : null;
@@ -308,7 +292,6 @@ function initDetailCounters() {
             }
         }
 
-        // Clear selection button
         if (e.target && (e.target.classList.contains('clear-rooms-btn') || e.target.closest('.clear-rooms-btn'))) {
             const roomItems = document.querySelectorAll('.room-item');
             roomItems.forEach(item => {
@@ -320,12 +303,10 @@ function initDetailCounters() {
             updatePricingTotal();
         }
 
-        // Thumbnail gallery click
         if (e.target && e.target.closest('.thumb-item')) {
             setGalleryActive(e.target.closest('.thumb-item'));
         }
 
-        // Gallery prev / next buttons
         const navBtn = e.target && e.target.closest ? e.target.closest('.gallery-nav') : null;
         if (navBtn) {
             const thumbs = Array.from(document.querySelectorAll('.thumb-item'));

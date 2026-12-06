@@ -1,0 +1,45 @@
+@model List<LienHe>
+@{
+    ViewData["Title"] = "Liên hệ";
+    string? tt = ViewBag.TrangThai;
+}
+<div class="ad-bar">
+    <form method="get" class="ad-search">
+        <input name="q" value="@ViewBag.Q" placeholder="Tìm tên, email, số điện thoại, chủ đề...">
+        <select name="trangThai" class="ad-sel">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var s in new[] { "Chưa xử lý", "Đã xử lý" })
+            {
+                <option value="@s" selected="@(tt == s)">@s</option>
+            }
+        </select>
+        <button class="ad-btn ghost" type="submit">Lọc</button>
+    </form>
+</div>
+<section class="ad-panel">
+    <div class="ad-scroll">
+    <table class="ad-table">
+        <thead><tr><th>Khách</th><th>Chủ đề & nội dung</th><th>Trạng thái</th><th>Ngày gửi</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.HoTen<br><small>@l.Email</small><br><small>@l.SoDienThoai</small></td>
+                <td><b>@l.ChuDe</b><br><small style="white-space:pre-line">@l.NoiDung</small></td>
+                <td><span class="ad-tag @(l.DaXuLy ? "" : "adm")">@l.TrangThai</span></td>
+                <td>@l.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                <td class="ad-actions">
+                    <form asp-action="DoiTrangThai" asp-route-id="@l.Ma" method="post">
+                        <button type="submit" class="ad-btn ghost sm">@(l.DaXuLy ? "Mở lại" : "Đã xử lý")</button>
+                    </form>
+                    <form asp-action="Xoa" asp-route-id="@l.Ma" method="post" onsubmit="return confirm('Xóa liên hệ của @l.HoTen?');">
+                        <button type="submit" class="ad-btn danger sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="5" class="ad-empty">Chưa có liên hệ nào.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</section>

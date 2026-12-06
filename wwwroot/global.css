@@ -1,18 +1,17 @@
 /* =====================================================
-   GLOBAL - 6 Thái Tử 
+   GLOBAL - 6 Thái Tử
    Dùng chung cho TẤT CẢ các trang: reset cơ bản, header, footer
    ===================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* ── Màu chính ── */
+
      --primary: #00CFE8;
     --primary-light: #4DE1F7;
     --primary-bg: #EAFBFE;
     --primary-hover: #00AFC4;
 
-    /* ── Màu xám ── */
     --gray-50: #F9FAFB;
     --gray-100: #F2F4F7;
     --gray-200: #EAECF0;
@@ -24,37 +23,30 @@
     --gray-800: #1D2939;
     --gray-900: #101828;
 
-    /* ── Màu khác ── */
     --white: #ffffff;
     --warning: #F79009;
     --success: #12B76A;
     --error: #F04438;
 
-    /* ── Text ── */
     --text-dark: #1D2939;
     --text-secondary: #475467;
     --text-light: #667085;
 
-    /* ── Border / Shadow ── */
     --border: #EAECF0;
     --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
     --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.1), 0 2px 4px -2px rgba(16, 24, 40, 0.06);
     --shadow-lg: 0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.03);
     --shadow-xl: 0 20px 24px -4px rgba(16, 24, 40, 0.08), 0 8px 8px -4px rgba(16, 24, 40, 0.03);
 
-    /* ── Bo góc ── */
     --radius-sm: 6px;
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
     --radius-full: 100px;
 
-    /* ── Layout ── */
     --container: 1200px;
     --header-height: 72px;
 }
-
-/* ── RESET ── */
 
 html {
     scroll-behavior: smooth;
@@ -94,14 +86,6 @@ input, select, textarea, button {
     font-size: inherit;
 }
 
-/* ── Container ── */
-
-.container {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
 /* =====================================================
    HEADER  (logo+nav trái, hotline+btn phải)
    ===================================================== */
@@ -125,7 +109,6 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
-/* ── Header Left: Logo + Nav ── */
 .header-left {
     display: flex;
     align-items: center;
@@ -152,7 +135,6 @@ header .logo img {
     object-fit: contain;
 }
 
-/* ── Nav ── */
 header nav {
     display: flex;
     align-items: center;
@@ -183,7 +165,6 @@ header nav a.active {
     font-weight: 600;
 }
 
-/* ── Header Right: Hotline + Contact Button ── */
 .header-right {
     display: flex;
     align-items: center;
@@ -239,15 +220,12 @@ header nav a.active {
     color: var(--white);
 }
 
-/* ── DESKTOP DEFAULT: ALWAYS HIDE MOBILE MENU & HAMBURGER ON DESKTOP (> 768px) ── */
 .mobile-toggle-btn,
 .mobile-menu-overlay,
 .mobile-menu-drawer,
 .mobile-bottom-nav {
     display: none !important;
 }
-
-/* ── RESPONSIVE HEADER ── */
 
 @media (max-width: 1200px) {
     header {
@@ -305,7 +283,6 @@ header nav a.active {
         height: 38px !important;
     }
 
-    /* Hide desktop nav & desktop hotline on mobile top bar */
     header nav,
     .header-right .hotline {
         display: none !important;
@@ -318,14 +295,12 @@ header nav a.active {
         gap: 10px !important;
     }
 
-    /* Quick Contact Button on Mobile Bar */
     .header-contact-btn {
         padding: 6px 14px !important;
         font-size: 13px !important;
         border-radius: 100px !important;
     }
 
-    /* Mobile Hamburger Button */
     .mobile-toggle-btn {
         display: flex !important;
         align-items: center;
@@ -347,7 +322,6 @@ header nav a.active {
         color: var(--primary);
     }
 
-    /* ── Mobile Menu Overlay ── */
     .mobile-menu-overlay {
         display: block !important;
         position: fixed;
@@ -369,7 +343,6 @@ header nav a.active {
         visibility: visible;
     }
 
-    /* ── Mobile Menu Slide Drawer ── */
     .mobile-menu-drawer {
         display: flex !important;
         flex-direction: column;
@@ -391,7 +364,6 @@ header nav a.active {
         transform: translateX(0);
     }
 
-    /* Drawer Header */
     .drawer-header {
         display: flex;
         align-items: center;
@@ -425,7 +397,6 @@ header nav a.active {
         color: var(--text-dark);
     }
 
-    /* Drawer Body & Nav Items */
     .drawer-body {
         padding: 20px 16px;
         flex: 1;
@@ -467,7 +438,6 @@ header nav a.active {
         margin: 12px 0;
     }
 
-    /* Drawer Call Box */
     .drawer-call-box {
         background: linear-gradient(135deg, #00CFE8 0%, #0096B4 100%);
         border-radius: var(--radius-lg);
@@ -506,10 +476,8 @@ header nav a.active {
     }
 }
 
-
-
 /* =====================================================
-   FOOTER  
+   FOOTER
    ===================================================== */
 
 footer {
@@ -825,7 +793,6 @@ footer {
    FLOATING WIDGETS & MOBILE STICKY BOTTOM NAV
    ===================================================== */
 
-/* ── Floating Contact Buttons (Zalo + Hotline) ── */
 .floating-contacts {
     position: fixed;
     bottom: 28px;
@@ -877,7 +844,6 @@ footer {
     }
 }
 
-/* ── Back to Top Button ── */
 .back-to-top {
     position: fixed;
     bottom: 28px;
@@ -912,7 +878,6 @@ footer {
     transform: translateY(-3px);
 }
 
-/* ── Mobile Sticky Bottom Bar (Dành cho Điện thoại <= 768px) ── */
 .mobile-bottom-nav {
     display: none;
 }
@@ -929,7 +894,7 @@ footer {
     }
 
     body {
-        padding-bottom: 68px; /* Khoảng trống cho bottom nav */
+        padding-bottom: 68px;
     }
 
     .mobile-bottom-nav {
@@ -982,7 +947,6 @@ footer {
    LUXURY ANIMATIONS & VISUAL EFFECTS
    ===================================================== */
 
-/* ── Glassmorphism Header ── */
 header {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -995,18 +959,10 @@ header.scrolled {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ── Scroll Reveal Effects ── */
-.reveal-on-scroll {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ── Button Shine Light Flare ── */
-.btn-book, 
-.search-submit-btn, 
-.header-contact-btn, 
-.continue-btn, 
+.btn-book,
+.search-submit-btn,
+.header-contact-btn,
+.continue-btn,
 .search-btn,
 .btn-destination-view {
     position: relative;
@@ -1014,10 +970,10 @@ header.scrolled {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-.btn-book::after, 
-.search-submit-btn::after, 
-.header-contact-btn::after, 
-.continue-btn::after, 
+.btn-book::after,
+.search-submit-btn::after,
+.header-contact-btn::after,
+.continue-btn::after,
 .search-btn::after,
 .btn-destination-view::after {
     content: '';
@@ -1037,10 +993,10 @@ header.scrolled {
     pointer-events: none;
 }
 
-.btn-book:hover::after, 
-.search-submit-btn:hover::after, 
-.header-contact-btn:hover::after, 
-.continue-btn:hover::after, 
+.btn-book:hover::after,
+.search-submit-btn:hover::after,
+.header-contact-btn:hover::after,
+.continue-btn:hover::after,
 .search-btn:hover::after,
 .btn-destination-view:hover::after {
     left: 140%;
@@ -1054,7 +1010,6 @@ header.scrolled {
     transform: scale(0.97) !important;
 }
 
-/* ── Luxury Ripple Animation ── */
 span.luxury-ripple {
     position: absolute;
     border-radius: 50%;
@@ -1071,7 +1026,6 @@ span.luxury-ripple {
     }
 }
 
-/* ── Lenis Smooth Scroll Rules ── */
 html.lenis, html.lenis body {
   height: auto;
 }
@@ -1092,7 +1046,6 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* ── Guaranteed Visibility Safety Fallback ── */
 [data-aos] {
     opacity: 1 !important;
     transform: none !important;

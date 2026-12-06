@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Chuyến bay (bảng chuyen_bay)</summary>
 [Table("chuyen_bay")]
 [Index("MaDi", "MaDen", "GioDi", Name = "idx_chuyen_bay_hanh_trinh")]
 public class ChuyenBay
@@ -59,11 +58,9 @@ public class ChuyenBay
     [InverseProperty("ChuyenBayDens")]
     public virtual SanBay NoiDen { get; set; } = null!;
 
-    // ---- Thuộc tính phụ (không lưu vào database) ----
     [NotMapped] public TimeSpan ThoiGianBay => GioDen - GioDi;
     [NotMapped] public string ThoiLuongText => $"{(int)ThoiGianBay.TotalHours}h {ThoiGianBay.Minutes:00}m";
     [NotMapped] public string GiaText => GiaVe.HasValue ? GiaVe.Value.ToString("N0") + "đ" : "Liên hệ";
 
-    /// <summary>Ảnh máy bay nếu có, không thì logo hãng</summary>
     [NotMapped] public string Anh => HamChuyenHTML.Anh(MayBay?.HinhAnh, Hang?.Logo ?? "/images/logo.png");
 }

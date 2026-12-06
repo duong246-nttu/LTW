@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Máy bay (bảng may_bay)</summary>
 [Table("may_bay")]
 [Index("SoDK", Name = "UQ__may_bay__4B2B773EF82E48B4", IsUnique = true)]
 public class MayBay

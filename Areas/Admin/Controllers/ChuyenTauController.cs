@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Areas.Admin.Controllers
 {
-    /// <summary>Quản lý chuyến tàu (danh sách, thêm, sửa, xóa lấy từ QuanLyChungController)</summary>
     public class ChuyenTauController : QuanLyChungController<ChuyenTau>
     {
         public ChuyenTauController(AppDb context) : base(context) { }

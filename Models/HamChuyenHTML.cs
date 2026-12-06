@@ -4,17 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Các hàm dùng chung (ảnh, tiền, tách chuỗi)</summary>
 public static class HamChuyenHTML
 {
-    /// <summary>Thư mục wwwroot, gán 1 lần trong Program.cs</summary>
     public static string? WebRoot { get; set; }
 
-    /// <summary>
-    /// Chuẩn hóa đường dẫn ảnh lưu trong DB thành đường dẫn web (gốc là wwwroot).
-    /// Tự dò file thật: không cần ghi đuôi (.png/.jpg...), không phân biệt hoa/thường,
-    /// và nếu chỉ ghi tên file thì tìm trong thư mục /images.
-    /// </summary>
+    // Chuẩn hóa đường dẫn ảnh lưu trong DB thành đường dẫn web (gốc là wwwroot).
     public static string Anh(string? path, string macDinh = "/images/logo.png")
     {
         if (string.IsNullOrWhiteSpace(path)) return Resolve(macDinh);
@@ -31,7 +25,7 @@ public static class HamChuyenHTML
 
     private static string? TimFile(string p)
     {
-        if (string.IsNullOrEmpty(WebRoot)) return p;          // chưa biết wwwroot -> giữ nguyên
+        if (string.IsNullOrEmpty(WebRoot)) return p;
         var full = Path.Combine(WebRoot, p.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
         if (File.Exists(full)) return p;
         var dir = Path.GetDirectoryName(full);

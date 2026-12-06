@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LTW.Models;
 
-/// <summary>Dữ liệu trang nhập thông tin đặt vé</summary>
 public class ThongTinDatVeVM
 {
     public string Loai { get; set; } = "";
@@ -23,20 +22,17 @@ public class ThongTinDatVeVM
     [RegularExpression(@"^(0|\+84)\d{9,10}$", ErrorMessage = "Số điện thoại không hợp lệ")]
     public string SoDienThoai { get; set; } = "";
 
-    /// <summary>Thông tin từng hành khách / khách</summary>
     public List<KhachVM> HanhKhach { get; set; } = new();
 
     [StringLength(500)]
     public string? GhiChu { get; set; }
 
-    // Thông tin dịch vụ để hiển thị (không do người dùng nhập)
     public string TenDichVu { get; set; } = "";
     public string? HanhTrinh { get; set; }
     public DateTime? ThoiGian { get; set; }
     public decimal DonGia { get; set; }
     public string? Anh { get; set; }
 
-    /// <summary>Hạng ghế đã chọn (chỉ với vé máy bay có hạng ghế)</summary>
     public int? MaHangGhe { get; set; }
     public List<HangGheBay> HangGhes { get; set; } = new();
 }

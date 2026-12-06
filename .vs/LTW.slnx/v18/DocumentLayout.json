@@ -3,8 +3,28 @@
   "WorkspaceRootPath": "D:\\LTW\\LTW\\LTW\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\nguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\nguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\controllers\\datvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:controllers\\datvecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\views\\chuyenbay\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\views\\chuyenbay\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\views\\chuyenbay\\form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\views\\chuyenbay\\form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\quanlyconcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\quanlyconcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\quanlychungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -13,6 +33,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\phongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\phongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\nguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\nguoidungcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\ghetaucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -25,6 +49,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\duthuyencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\duthuyencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\donhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\donhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -43,12 +71,88 @@
       "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\controllers\\adminbasecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\areas\\admin\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:areas\\admin\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\appdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\appdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\chuyenbay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\chuyenbay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\chuyentau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\chuyentau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\datvevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\datvevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\duthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\duthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\ghetau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\ghetau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\hamchuyenhtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\hamchuyenhtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\hang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\hang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\hangghebay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\hangghebay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\khachdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\khachdi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\maybay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\maybay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\phongduthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\phongduthuyen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\sanbay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\sanbay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\taikhoanvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\taikhoanvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\models\\trangchuvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:models\\trangchuvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|d:\\ltw\\ltw\\ltw\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB35F1DB-6DCA-81FA-3D9E-A2EC11668FC3}|LTW.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,64 +162,76 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "NguoiDungController.cs",
-              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\NguoiDungController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\NguoiDungController.cs",
-              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\NguoiDungController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\NguoiDungController.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T05:48:11.051Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "PhongController.cs",
-              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\PhongController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\PhongController.cs",
-              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\PhongController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\PhongController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T05:48:10.335Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "GheTauController.cs",
-              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheTauController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\GheTauController.cs",
-              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheTauController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\GheTauController.cs",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\ChuyenBay\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ChuyenBay\\Index.cshtml",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\ChuyenBay\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\ChuyenBay\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T05:48:09.177Z",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T14:36:31.593Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "Form.cshtml",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\ChuyenBay\\Form.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ChuyenBay\\Form.cshtml",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\ChuyenBay\\Form.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\ChuyenBay\\Form.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T14:36:26.959Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "QuanLyConController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\QuanLyConController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\QuanLyConController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\QuanLyConController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\QuanLyConController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T14:36:12.639Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NguoiDungController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\NguoiDungController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\NguoiDungController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\NguoiDungController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\NguoiDungController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T05:48:11.051Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "GheBayController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheBayController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\GheBayController.cs",
               "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheBayController.cs",
               "RelativeToolTip": "Areas\\Admin\\Controllers\\GheBayController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:48:08.423Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 11,
               "Title": "DuThuyenController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DuThuyenController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DuThuyenController.cs",
@@ -128,46 +244,112 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "DashboardController.cs",
-              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DashboardController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",
-              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DashboardController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T05:48:06.088Z",
+              "WhenOpened": "2026-12-05T09:48:18.32Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
+              "Title": "DatVeController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Controllers\\DatVeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DatVeController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Controllers\\DatVeController.cs",
+              "RelativeToolTip": "Controllers\\DatVeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:16.732Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:33:53.654Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DonHangController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DonHangController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DonHangController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DonHangController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DonHangController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T14:35:58.049Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "ChuyenTauController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\ChuyenTauController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\ChuyenTauController.cs",
               "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\ChuyenTauController.cs",
               "RelativeToolTip": "Areas\\Admin\\Controllers\\ChuyenTauController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:41:32.159Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
+              "Title": "GheTauController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheTauController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\GheTauController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\GheTauController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\GheTauController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T05:48:09.177Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PhongController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\PhongController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\PhongController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\PhongController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\PhongController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T05:48:10.335Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "QuanLyChungController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\QuanLyChungController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\QuanLyChungController.cs",
               "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\QuanLyChungController.cs",
               "RelativeToolTip": "Areas\\Admin\\Controllers\\QuanLyChungController.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAIwB4AAABFAAAAAAAAAA==",
+              "ViewState": "AgIAABUAAAAAAAAAAAAIwB4AAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:41:55.612Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 15,
               "Title": "ChuyenBayController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\ChuyenBayController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\ChuyenBayController.cs",
@@ -180,7 +362,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 16,
               "Title": "AdminBaseController.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\AdminBaseController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\AdminBaseController.cs",
@@ -193,28 +375,288 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 20,
+              "Title": "ChuyenBay.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\ChuyenBay.cs",
+              "RelativeDocumentMoniker": "Models\\ChuyenBay.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\ChuyenBay.cs",
+              "RelativeToolTip": "Models\\ChuyenBay.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:03.296Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T05:48:06.088Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AppDb.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\AppDb.cs",
+              "RelativeDocumentMoniker": "Models\\AppDb.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\AppDb.cs",
+              "RelativeToolTip": "Models\\AppDb.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:04.108Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T09:48:19.736Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-05T09:48:24.614Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ChuyenTau.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\ChuyenTau.cs",
+              "RelativeDocumentMoniker": "Models\\ChuyenTau.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\ChuyenTau.cs",
+              "RelativeToolTip": "Models\\ChuyenTau.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:02.468Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DatVeVM.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\DatVeVM.cs",
+              "RelativeDocumentMoniker": "Models\\DatVeVM.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\DatVeVM.cs",
+              "RelativeToolTip": "Models\\DatVeVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:01.623Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DonHang.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\DonHang.cs",
+              "RelativeDocumentMoniker": "Models\\DonHang.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\DonHang.cs",
+              "RelativeToolTip": "Models\\DonHang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:48:00.365Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "DuThuyen.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\DuThuyen.cs",
+              "RelativeDocumentMoniker": "Models\\DuThuyen.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\DuThuyen.cs",
+              "RelativeToolTip": "Models\\DuThuyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:58.517Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:54.777Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "GheTau.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\GheTau.cs",
+              "RelativeDocumentMoniker": "Models\\GheTau.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\GheTau.cs",
+              "RelativeToolTip": "Models\\GheTau.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:33.864Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "HamChuyenHTML.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\HamChuyenHTML.cs",
+              "RelativeDocumentMoniker": "Models\\HamChuyenHTML.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\HamChuyenHTML.cs",
+              "RelativeToolTip": "Models\\HamChuyenHTML.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:32.668Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Hang.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\Hang.cs",
+              "RelativeDocumentMoniker": "Models\\Hang.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\Hang.cs",
+              "RelativeToolTip": "Models\\Hang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:31.647Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "HangGheBay.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\HangGheBay.cs",
+              "RelativeDocumentMoniker": "Models\\HangGheBay.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\HangGheBay.cs",
+              "RelativeToolTip": "Models\\HangGheBay.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:30.905Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "KhachDi.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\KhachDi.cs",
+              "RelativeDocumentMoniker": "Models\\KhachDi.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\KhachDi.cs",
+              "RelativeToolTip": "Models\\KhachDi.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:30.16Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "MayBay.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\MayBay.cs",
+              "RelativeDocumentMoniker": "Models\\MayBay.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\MayBay.cs",
+              "RelativeToolTip": "Models\\MayBay.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:28.871Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "PhongDuThuyen.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\PhongDuThuyen.cs",
+              "RelativeDocumentMoniker": "Models\\PhongDuThuyen.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\PhongDuThuyen.cs",
+              "RelativeToolTip": "Models\\PhongDuThuyen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:28.155Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "SanBay.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\SanBay.cs",
+              "RelativeDocumentMoniker": "Models\\SanBay.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\SanBay.cs",
+              "RelativeToolTip": "Models\\SanBay.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:20.837Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "TaiKhoanVM.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\TaiKhoanVM.cs",
+              "RelativeDocumentMoniker": "Models\\TaiKhoanVM.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\TaiKhoanVM.cs",
+              "RelativeToolTip": "Models\\TaiKhoanVM.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:13.045Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "TrangChuVM.cs",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Models\\TrangChuVM.cs",
+              "RelativeDocumentMoniker": "Models\\TrangChuVM.cs",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\Models\\TrangChuVM.cs",
+              "RelativeToolTip": "Models\\TrangChuVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:47:08.646Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\LTW\\LTW\\LTW\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-05T09:47:05.821Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "D:\\LTW\\LTW\\LTW\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAAABoAAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:46:10.488Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\LTW\\LTW\\LTW\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "D:\\LTW\\LTW\\LTW\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFwAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T14:33:53.654Z",
               "OwnerCaption": "%2"
             }
           ]

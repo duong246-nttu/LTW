@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Sân bay (bảng san_bay)</summary>
 [Table("san_bay")]
 [Index("Iata", Name = "UQ__san_bay__76AEBF7F2CA29289", IsUnique = true)]
 public class SanBay
@@ -30,11 +29,9 @@ public class SanBay
     [StringLength(50)]
     public string QuocGia { get; set; } = null!;
 
-    /// <summary>Các chuyến bay xuất phát từ sân bay này</summary>
     [InverseProperty("NoiDi")]
     public virtual ICollection<ChuyenBay> ChuyenBayDis { get; set; } = new List<ChuyenBay>();
 
-    /// <summary>Các chuyến bay hạ cánh tại sân bay này</summary>
     [InverseProperty("NoiDen")]
     public virtual ICollection<ChuyenBay> ChuyenBayDens { get; set; } = new List<ChuyenBay>();
 }

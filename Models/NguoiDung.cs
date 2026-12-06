@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Tài khoản người dùng (bảng nguoi_dung)</summary>
 [Table("nguoi_dung")]
 [Index("Email", Name = "UQ_nguoi_dung_email", IsUnique = true)]
 public class NguoiDung

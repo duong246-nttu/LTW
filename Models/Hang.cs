@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Hãng hàng không (bảng hang_hang_khong)</summary>
 [Table("hang_hang_khong")]
 [Index("Iata", Name = "UQ__hang_han__76AEBF7F0CED2453", IsUnique = true)]
 public class Hang
@@ -30,7 +29,6 @@ public class Hang
 
     public virtual ICollection<MayBay> MayBays { get; set; } = new List<MayBay>();
 
-    /// <summary>Logo hãng theo mã IATA (tự dò file trong wwwroot/images)</summary>
     [NotMapped]
     public string Logo => HamChuyenHTML.Anh((Iata ?? "").Trim() switch
     {

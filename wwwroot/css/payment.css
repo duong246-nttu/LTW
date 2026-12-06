@@ -2,7 +2,6 @@
    PAYMENT.CSS — Trang thanh toán
    ===================================================== */
 
-/* ── Banner ── */
 .payment-banner {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     text-align: center;
@@ -22,7 +21,6 @@
     margin-top: 6px;
 }
 
-/* ── Layout 2 cột ── */
 .payment-container {
     display: flex;
     gap: 28px;
@@ -35,7 +33,6 @@
     flex: 2;
 }
 
-/* ── Payment card ── */
 .payment-card {
     background: var(--white);
     border: 1px solid var(--border);
@@ -59,7 +56,6 @@
     color: var(--primary);
 }
 
-/* ── Order info ── */
 .order-info h3 {
     font-size: 14px;
     font-weight: 600;
@@ -84,7 +80,6 @@
     margin: 14px 0;
 }
 
-/* ── Payment method ── */
 .payment-method {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -134,7 +129,6 @@
     line-height: 1.7;
 }
 
-/* ── Sidebar summary ── */
 .booking-summary {
     flex: 1;
     position: sticky;
@@ -217,7 +211,6 @@
     text-align: center;
 }
 
-/* ── RESPONSIVE ── */
 @media (max-width: 768px) {
     .payment-container {
         flex-direction: column;

@@ -1,0 +1,28 @@
+@model SoKhachVM
+
+<div class="form-row col-4">
+    <div class="field-box">
+        <label>Người lớn</label>
+        <div class="input-wrap">
+            <i class="fa-regular fa-user"></i>
+            <input type="number" value="@Model.NguoiLon" min="1">
+        </div>
+    </div>
+
+    @foreach (var ten in new[] { "Trẻ em", "Em bé" })
+    {
+        <div class="field-box">
+            <label>@ten</label>
+            <div class="input-wrap">
+                <i class="fa-regular fa-user"></i>
+                <input type="number" value="0" min="0">
+            </div>
+        </div>
+    }
+
+    <div class="field-box">
+        <button type="submit" class="submit-btn">
+            @Model.NutTim
+        </button>
+    </div>
+</div>

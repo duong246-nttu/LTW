@@ -26,7 +26,6 @@ namespace LTW.Areas.Admin.Controllers
         {
             var nd = await _context.NguoiDungs.FindAsync(id);
             if (nd == null) return NotFound();
-            // Không cho tự hạ quyền của chính mình để tránh mất quyền admin
             if (nd.Ma.ToString() != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
             {
                 nd.VaiTro = nd.VaiTro == "Admin" ? "User" : "Admin";

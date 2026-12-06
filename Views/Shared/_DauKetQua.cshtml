@@ -1,0 +1,17 @@
+@model DauKetQuaVM
+
+<div class="results-header" data-aos="fade-up">
+    <div class="results-count">
+        <h2>@Model.TieuDe</h2>
+        <div class="results-dash">///////</div>
+    </div>
+
+    <div class="sort-dropdown">
+        <select name="sapXep" form="filterForm" onchange="this.form.submit()">
+            @foreach (var c in Model.CachSapXep)
+            {
+                <option value="@c.GiaTri" selected="@(Model.SapXep == c.GiaTri)">@c.Nhan</option>
+            }
+        </select>
+    </div>
+</div>

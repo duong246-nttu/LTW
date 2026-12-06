@@ -5,6 +5,34 @@
     var danhSachChuyenBay = (Model?.ChuyenBays ?? new List<LTW.Models.ChuyenBay>()).AsEnumerable();
     var danhSachTau = Model?.ChuyenTaus ?? new List<LTW.Models.ChuyenTau>();
     var danhSachThuyen = Model?.DuThuyens ?? new List<LTW.Models.DuThuyen>();
+
+    var diemDen = new[]
+    {
+        ("vinhhalong.png", "Vịnh Hạ Long", "Cruise"),
+        ("vinhlanha.jpg", "Vịnh Lan Hạ", "Cruise"),
+        ("hanoi.jpg", "Hà Nội - Sapa", "Train"),
+        ("danang.jpg", "Đà Nẵng - Nha Trang", "Flight")
+    };
+
+    var nhomDoiTac = new Dictionary<string, (string Icon, string Ten)>
+    {
+        ["air"] = ("fa-plane", "Hàng không"),
+        ["train"] = ("fa-train", "Đường sắt"),
+        ["cruise"] = ("fa-ship", "Du thuyền")
+    };
+    // (nhóm, logo, tên, mô tả, chữ thay thế ảnh nếu khác tên)
+    var doiTac = new (string Nhom, string Logo, string Ten, string MoTa, string? Alt)[]
+    {
+        ("air", "logo-vietnamairlines.jpg", "Vietnam Airlines", "Hãng Hàng Không Quốc Gia", null),
+        ("air", "Logo-VietjetAir.jpg", "VietJet Air", "Bay Là Thích Ngay", null),
+        ("air", "logo-bambooairways.png", "Bamboo Airways", "Hơn Cả Một Chuyến Bay", null),
+        ("train", "logo-duongsatbacnam.webp", "Đường Sắt Bắc Nam", "Tổng Công Ty ĐSVN", null),
+        ("train", "Logo_Spsapa.webp", "Tàu Du Lịch SP Sapa", "Hành Trình Mây Ngàn", "Tàu SP Sapa"),
+        ("train", "logo-TàuSE3SE7.jpg", "Tàu 5★ SE3 / SE7", "Tàu Hỏa Hạng Sang", "Tàu SE3 SE7"),
+        ("cruise", "logo-Ambassador Cruise.jpg", "Ambassador Cruise", "Du Thuyền 5★ Hạ Long", null),
+        ("cruise", "logo-Grand Pioneers.jpg", "Grand Pioneers", "Du Thuyền Đẳng Cấp", null),
+        ("cruise", "logo-Scarlet Pearl.png", "Scarlet Pearl", "Sang Trọng & Tinh Tế", null)
+    };
 }
 
 @section Styles {
@@ -270,39 +298,16 @@
         </div>
 
         <div class="destinations-grid">
-
-            <div class="destination-card">
-                <div class="destination-img">
-                    <img src="~/images/vinhhalong.png" alt="Vịnh Hạ Long">
+            @foreach (var (anh, ten, trang) in diemDen)
+            {
+                <div class="destination-card">
+                    <div class="destination-img">
+                        <img src="~/images/@anh" alt="@ten">
+                    </div>
+                    <h3 class="destination-title">@ten</h3>
+                    <a asp-controller="Home" asp-action="@trang" class="btn-destination-view">Xem ngay</a>
                 </div>
-                <h3 class="destination-title">Vịnh Hạ Long</h3>
-                <a asp-controller="Home" asp-action="Cruise" class="btn-destination-view">Xem ngay</a>
-            </div>
-
-            <div class="destination-card">
-                <div class="destination-img">
-                    <img src="~/images/vinhlanha.jpg" alt="Vịnh Lan Hạ">
-                </div>
-                <h3 class="destination-title">Vịnh Lan Hạ</h3>
-                <a asp-controller="Home" asp-action="Cruise" class="btn-destination-view">Xem ngay</a>
-            </div>
-
-            <div class="destination-card">
-                <div class="destination-img">
-                    <img src="~/images/hanoi.jpg" alt="Hà Nội - Sapa">
-                </div>
-                <h3 class="destination-title">Hà Nội - Sapa</h3>
-                <a asp-controller="Home" asp-action="Train" class="btn-destination-view">Xem ngay</a>
-            </div>
-
-            <div class="destination-card">
-                <div class="destination-img">
-                    <img src="~/images/danang.jpg" alt="Đà Nẵng - Nha Trang">
-                </div>
-                <h3 class="destination-title">Đà Nẵng - Nha Trang</h3>
-                <a asp-controller="Home" asp-action="Flight" class="btn-destination-view">Xem ngay</a>
-            </div>
-
+            }
         </div>
     </div>
 </section>
@@ -325,108 +330,38 @@
         </div>
 
         <div class="partners-luxury-grid">
-
-            <div class="partner-card" data-category="air">
-                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
-                <div class="partner-card-logo"><img src="~/images/logo-vietnamairlines.jpg" alt="Vietnam Airlines"></div>
-                <h4 class="partner-card-name">Vietnam Airlines</h4>
-                <p class="partner-card-sub">Hãng Hàng Không Quốc Gia</p>
-            </div>
-
-            <div class="partner-card" data-category="air">
-                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
-                <div class="partner-card-logo"><img src="~/images/Logo-VietjetAir.jpg" alt="VietJet Air"></div>
-                <h4 class="partner-card-name">VietJet Air</h4>
-                <p class="partner-card-sub">Bay Là Thích Ngay</p>
-            </div>
-
-            <div class="partner-card" data-category="air">
-                <span class="partner-cat-badge"><i class="fa-solid fa-plane"></i> Hàng không</span>
-                <div class="partner-card-logo"><img src="~/images/logo-bambooairways.png" alt="Bamboo Airways"></div>
-                <h4 class="partner-card-name">Bamboo Airways</h4>
-                <p class="partner-card-sub">Hơn Cả Một Chuyến Bay</p>
-            </div>
-
-            <div class="partner-card" data-category="train">
-                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
-                <div class="partner-card-logo"><img src="~/images/logo-duongsatbacnam.webp" alt="Đường Sắt Bắc Nam"></div>
-                <h4 class="partner-card-name">Đường Sắt Bắc Nam</h4>
-                <p class="partner-card-sub">Tổng Công Ty ĐSVN</p>
-            </div>
-
-            <div class="partner-card" data-category="train">
-                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
-                <div class="partner-card-logo"><img src="~/images/Logo_Spsapa.webp" alt="Tàu SP Sapa"></div>
-                <h4 class="partner-card-name">Tàu Du Lịch SP Sapa</h4>
-                <p class="partner-card-sub">Hành Trình Mây Ngàn</p>
-            </div>
-
-            <div class="partner-card" data-category="train">
-                <span class="partner-cat-badge"><i class="fa-solid fa-train"></i> Đường sắt</span>
-                <div class="partner-card-logo"><img src="~/images/logo-TàuSE3SE7.jpg" alt="Tàu SE3 SE7"></div>
-                <h4 class="partner-card-name">Tàu 5★ SE3 / SE7</h4>
-                <p class="partner-card-sub">Tàu Hỏa Hạng Sang</p>
-            </div>
-
-            <div class="partner-card" data-category="cruise">
-                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
-                <div class="partner-card-logo"><img src="~/images/logo-Ambassador Cruise.jpg" alt="Ambassador Cruise"></div>
-                <h4 class="partner-card-name">Ambassador Cruise</h4>
-                <p class="partner-card-sub">Du Thuyền 5★ Hạ Long</p>
-            </div>
-
-            <div class="partner-card" data-category="cruise">
-                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
-                <div class="partner-card-logo"><img src="~/images/logo-Grand Pioneers.jpg" alt="Grand Pioneers"></div>
-                <h4 class="partner-card-name">Grand Pioneers</h4>
-                <p class="partner-card-sub">Du Thuyền Đẳng Cấp</p>
-            </div>
-
-            <div class="partner-card" data-category="cruise">
-                <span class="partner-cat-badge"><i class="fa-solid fa-ship"></i> Du thuyền</span>
-                <div class="partner-card-logo"><img src="~/images/logo-Scarlet Pearl.png" alt="Scarlet Pearl"></div>
-                <h4 class="partner-card-name">Scarlet Pearl</h4>
-                <p class="partner-card-sub">Sang Trọng & Tinh Tế</p>
-            </div>
-
+            @foreach (var dt in doiTac)
+            {
+                var (icon, tenNhom) = nhomDoiTac[dt.Nhom];
+                <div class="partner-card" data-category="@dt.Nhom">
+                    <span class="partner-cat-badge"><i class="fa-solid @icon"></i> @tenNhom</span>
+                    <div class="partner-card-logo"><img src="~/images/@dt.Logo" alt="@(dt.Alt ?? dt.Ten)"></div>
+                    <h4 class="partner-card-name">@dt.Ten</h4>
+                    <p class="partner-card-sub">@dt.MoTa</p>
+                </div>
+            }
         </div>
     </div>
 </section>
 
 @section Scripts {
     <script>
-        // @@ts-nocheck
+        // Chuyển sang trang tìm kiếm phù hợp với dịch vụ / từ khóa.
         function executeSearch() {
-            const serviceSelect = document.getElementById('search-service-type');
-            const keywordInput = document.getElementById('search-keyword');
-
-            const serviceValue = serviceSelect instanceof HTMLSelectElement
-                ? serviceSelect.value
-                : '';
-
-            const keyword = keywordInput instanceof HTMLInputElement
-                ? keywordInput.value.trim()
-                : '';
-
+            const service = document.getElementById('search-service-type').value;
+            const keyword = document.getElementById('search-keyword').value.trim();
             const kw = keyword.toLowerCase();
 
-            let targetUrl = '/Home/Flight';
-            if (serviceValue === 'train') {
-                targetUrl = '/Home/Train';
-            } else if (serviceValue === 'cruise') {
-                targetUrl = '/Home/Cruise';
-            } else if (serviceValue === 'all') {
-                if (kw.includes('sapa') || kw.includes('tàu')) {
-                    targetUrl = '/Home/Train';
-                } else if (kw.includes('vịnh') || kw.includes('hạ long') || kw.includes('thuyền')) {
-                    targetUrl = '/Home/Cruise';
-                }
+            let url = '/Home/Flight';
+            if (service === 'train') url = '/Home/Train';
+            else if (service === 'cruise') url = '/Home/Cruise';
+            else if (service === 'all') {
+                if (kw.includes('sapa') || kw.includes('tàu')) url = '/Home/Train';
+                else if (kw.includes('vịnh') || kw.includes('hạ long') || kw.includes('thuyền')) url = '/Home/Cruise';
             }
 
-            if (keyword) {
-                targetUrl += '?q=' + encodeURIComponent(keyword);
-            }
-            window.location.href = targetUrl;
+            if (keyword) url += '?q=' + encodeURIComponent(keyword);
+            window.location.href = url;
         }
 
         const reviewsData = [
@@ -462,61 +397,25 @@
             const item = reviewsData[index];
             if (!item) return;
 
-            const serviceEl = document.getElementById('review-service');
-            const textEl = document.getElementById('review-text');
-            const authorEl = document.getElementById('review-author');
+            const els = ['review-service', 'review-text', 'review-author'].map(id => document.getElementById(id));
+            els.forEach(el => el.style.opacity = '0');
+            setTimeout(() => {
+                [els[0].textContent, els[1].textContent, els[2].textContent] = [item.service, item.text, item.author];
+                els.forEach(el => el.style.opacity = '1');
+            }, 150);
 
-            if (
-                serviceEl instanceof HTMLElement &&
-                textEl instanceof HTMLElement &&
-                authorEl instanceof HTMLElement
-            ) {
-                serviceEl.style.opacity = '0';
-                textEl.style.opacity = '0';
-                authorEl.style.opacity = '0';
-
-                setTimeout(() => {
-                    serviceEl.textContent = item.service;
-                    textEl.textContent = item.text;
-                    authorEl.textContent = item.author;
-
-                    serviceEl.style.opacity = '1';
-                    textEl.style.opacity = '1';
-                    authorEl.style.opacity = '1';
-                }, 150);
-            }
-
-            const reviewButtons = document.querySelectorAll(
-                '.testimonial-pills .pill-btn'
-            );
-
-            reviewButtons.forEach((button, buttonIndex) => {
-                button.classList.toggle('active', buttonIndex === index);
-            });
+            document.querySelectorAll('.testimonial-pills .pill-btn')
+                .forEach((btn, i) => btn.classList.toggle('active', i === index));
         }
 
         // Lọc danh sách đối tác theo nhóm dịch vụ.
         function filterPartners(category) {
-            const partnerTabs = document.querySelectorAll('.partner-tab');
+            const tabIndex = ['all', 'air', 'train', 'cruise'].indexOf(category);
+            document.querySelectorAll('.partner-tab')
+                .forEach((tab, i) => tab.classList.toggle('active', i === tabIndex));
 
-            const activeTabIndex =
-                category === 'all' ? 0 :
-                category === 'air' ? 1 :
-                category === 'train' ? 2 : 3;
-
-            partnerTabs.forEach((tab, tabIndex) => {
-                tab.classList.toggle('active', tabIndex === activeTabIndex);
-            });
-
-            const partnerCards = document.querySelectorAll('.partner-card');
-
-            partnerCards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                const shouldShow = category === 'all' || cardCategory === category;
-
-                if (card instanceof HTMLElement) {
-                    card.style.display = shouldShow ? 'block' : 'none';
-                }
+            document.querySelectorAll('.partner-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
             });
         }
     </script>

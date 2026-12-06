@@ -1,0 +1,13 @@
+@model NhomLocVM
+
+<div class="filter-group">
+    <div class="filter-title">@Model.TieuDe</div>
+    <div class="checkbox-list">
+        @foreach (var c in Model.DanhSach)
+        {
+            <label class="checkbox-item">
+                <input type="checkbox" name="@Model.TenO" value="@c.GiaTri" checked="@Model.DaChon.Contains(c.GiaTri)" onchange="this.form.submit()"> @c.Nhan
+            </label>
+        }
+    </div>
+</div>

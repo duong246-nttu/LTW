@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Areas.Admin.Controllers
 {
-    /// <summary>Đơn đặt vé của khách</summary>
     public class DonHangController : AdminBaseController
     {
         public static readonly string[] TrangThais = { "Chờ thanh toán", "Đã đặt", "Đã hoàn tất", "Đã hủy" };

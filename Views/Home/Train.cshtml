@@ -29,26 +29,8 @@
 
                 <form asp-controller="Home" asp-action="Train" method="get" class="form-grid">
 
-                    <!-- Options Bar (Radio & Checkbox) -->
-                    <div class="options-bar">
-                        <div class="radio-group">
-                            <label class="radio-item">
-                                <input type="radio" name="tripType" value="oneWay" checked>
-                                <span>Một chiều</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="tripType" value="roundTrip">
-                                <span>Khứ hồi</span>
-                            </label>
-                        </div>
+                    <partial name="_TuyChonChuyen" model='new TuyChonVM("Một chiều", "Khứ hồi", "Vé rẻ nhất tháng")' />
 
-                        <label class="checkbox-right">
-                            <input type="checkbox">
-                            <span>Vé rẻ nhất tháng</span>
-                        </label>
-                    </div>
-
-                    <!-- Row 1: Ga đi & Ga đến -->
                     <div class="form-row col-2">
                         <div class="field-box">
                             <label>Ga đi</label>
@@ -67,7 +49,6 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Ngày đi -->
                     <div class="form-row col-1">
                         <div class="field-box">
                             <label>Ngày đi</label>
@@ -78,38 +59,7 @@
                         </div>
                     </div>
 
-                    <!-- Row 3: Hành khách & Nút tìm kiếm -->
-                    <div class="form-row col-4">
-                        <div class="field-box">
-                            <label>Người lớn</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="1" min="1">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <label>Trẻ em</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="0" min="0">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <label>Em bé</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="0" min="0">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <button type="submit" class="submit-btn">
-                                Tìm vé tàu
-                            </button>
-                        </div>
-                    </div>
+                    <partial name="_SoKhach" model='new SoKhachVM(1, "Tìm vé tàu")' />
 
                 </form>
             </div>
@@ -118,20 +68,8 @@
         <!-- ═══ MAIN LISTING CONTAINER ═══ -->
         <div class="listing-container">
 
-            <div class="results-header" data-aos="fade-up">
-                <div class="results-count">
-                    <h2>Tìm thấy @Model.Count chuyến tàu</h2>
-                    <div class="results-dash">///////</div>
-                </div>
-
-                <div class="sort-dropdown">
-                    <select name="sapXep" form="filterForm" onchange="this.form.submit()">
-                        <option value="" selected="@(sapXep == "")">Không sắp xếp</option>
-                        <option value="gia" selected="@(sapXep == "gia")">Giá rẻ nhất</option>
-                        <option value="gio" selected="@(sapXep == "gio")">Giờ khởi hành sớm nhất</option>
-                    </select>
-                </div>
-            </div>
+            <partial name="_DauKetQua" model='new DauKetQuaVM($"Tìm thấy {Model.Count} chuyến tàu", sapXep, new() {
+                new("", "Không sắp xếp"), new("gia", "Giá rẻ nhất"), new("gio", "Giờ khởi hành sớm nhất") })' />
 
             <div class="listing-grid">
 
@@ -146,29 +84,11 @@
                                onclick="location.href=this.href">Xóa lọc</a>
                         </div>
 
-                        <div class="filter-group">
-                            <div class="filter-title">Mác tàu</div>
-                            <div class="checkbox-list">
-                                @foreach (var m in macMap)
-                                {
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="mac" value="@m.Key" checked="@macChon.Contains(m.Key)" onchange="this.form.submit()"> @m.Key - @m.Value
-                                    </label>
-                                }
-                            </div>
-                        </div>
+                        <partial name="_NhomLoc" model='new NhomLocVM("Mác tàu", "mac",
+                            macMap.Select(m => new LuaChon(m.Key, $"{m.Key} - {m.Value}")), macChon)' />
 
-                        <div class="filter-group">
-                            <div class="filter-title">Tiện ích kèm theo</div>
-                            <div class="checkbox-list">
-                                @foreach (var ti in tienIchAll)
-                                {
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="tienIch" value="@ti" checked="@tienIchChon.Contains(ti)" onchange="this.form.submit()"> @ti
-                                    </label>
-                                }
-                            </div>
-                        </div>
+                        <partial name="_NhomLoc" model='new NhomLocVM("Tiện ích kèm theo", "tienIch",
+                            tienIchAll.Select(ti => new LuaChon(ti, ti)), tienIchChon)' />
                     </form>
                 </aside>
 

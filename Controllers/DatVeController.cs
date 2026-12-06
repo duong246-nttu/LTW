@@ -6,25 +6,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Controllers
 {
-    /// <summary>
-    /// Luồng đặt vé (phải đăng nhập): ThongTin (nhập thông tin) → ThanhToan (chọn cách trả) → ThanhCong,
-    /// cộng với DonCuaToi (xem và xóa vé đã đặt). Giá luôn lấy từ SQL, không tin dữ liệu từ form.
-    /// </summary>
     [Authorize]
     public class DatVeController : Controller
     {
-        private readonly AppDb _context;   // cầu nối tới SQL (được đưa vào qua constructor)
+        private readonly AppDb _context;
         public DatVeController(AppDb context) { _context = context; }
 
-        // Mã người dùng đang đăng nhập, đọc từ cookie. Dùng để chỉ cho người dùng thấy và sửa đơn CỦA MÌNH.
         private int MaNguoiDung => int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
 
-        // Gói thông tin chung của một dịch vụ (chuyến bay / tàu / du thuyền) để các hàm bên dưới dùng chung.
         private record DichVu(string Ten, string? HanhTrinh, DateTime? ThoiGian, decimal Gia, string? Anh);
 
         // Lấy thông tin + giá dịch vụ từ SQL (giá luôn lấy từ database, không tin dữ liệu từ form).
-        // loai: "bay" / "tau" / "thuyen" (theo link nút "Đặt ngay"); id: mã chuyến.
-        // ➜ Trả về null nếu không tìm thấy, nơi gọi sẽ trả lỗi 404.
         private async Task<DichVu?> TimDichVu(string loai, int id)
         {
             switch (loai)
@@ -58,7 +50,6 @@ namespace LTW.Controllers
         }
 
         // Vé máy bay: nếu chuyến có hạng ghế thì giá và tên lấy theo hạng đã chọn (mặc định hạng rẻ nhất).
-        // Bước: (1) chỉ áp dụng cho vé bay → (2) lấy các hạng của chuyến từ SQL → (3) chọn hạng → (4) đổi giá, đổi tên.
         private async Task NapHangGhe(ThongTinDatVeVM vm, DichVu dv)
         {
             if (vm.Loai != "bay") return;
@@ -73,7 +64,6 @@ namespace LTW.Controllers
         }
 
         // Không cho hai hành khách trong cùng một đơn dùng chung CCCD / Hộ chiếu.
-        // Cách làm: gom các CCCD giống nhau thành nhóm → từ người thứ 2 trở đi trong nhóm bị báo lỗi ở đúng ô của họ.
         private void KiemTraTrungCccd(ThongTinDatVeVM vm)
         {
             var trung = vm.HanhKhach
@@ -100,11 +90,9 @@ namespace LTW.Controllers
         [HttpGet]
         public async Task<IActionResult> ThongTin(string loai, int id, int sl = 1, int? hg = null)
         {
-            // Bước 1: tìm dịch vụ trong SQL; không có thì trả 404.
             var dv = await TimDichVu(loai, id);
             if (dv == null) return NotFound();
 
-            // Bước 2: tạo dữ liệu cho trang, điền sẵn tên và email của người đang đăng nhập.
             var vm = new ThongTinDatVeVM
             {
                 Loai = loai,
@@ -114,32 +102,28 @@ namespace LTW.Controllers
                 HoTen = User.Identity?.Name ?? "",
                 Email = User.FindFirst(ClaimTypes.Email)?.Value ?? ""
             };
-            DoDichVu(vm, dv);                  // Bước 3: gắn thông tin + giá dịch vụ
-            await NapHangGhe(vm, dv);          // Bước 4: nếu là vé bay, nạp hạng ghế và đổi giá theo hạng
-            CoDinhHanhKhach(vm);               // Bước 5: tạo đủ khung nhập hành khách
-            vm.HanhKhach[0].HoTen = vm.HoTen;  // gợi ý: hành khách 1 là người đặt
-            return View(vm);                   // ➜ Tiếp theo: hiện Views/DatVe/ThongTin.cshtml
+            DoDichVu(vm, dv);
+            await NapHangGhe(vm, dv);
+            CoDinhHanhKhach(vm);
+            vm.HanhKhach[0].HoTen = vm.HoTen;
+            return View(vm);
         }
 
         // POST /DatVe/ThongTin: người dùng bấm "Tiếp tục". Có form đã điền được gửi lên trong vm.
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> ThongTin(ThongTinDatVeVM vm)
         {
-            // Bước 1-2: lấy lại dịch vụ và giá từ SQL (không dùng giá từ form, tránh bị sửa giá).
             var dv = await TimDichVu(vm.Loai, vm.MaDichVu);
             if (dv == null) return NotFound();
             DoDichVu(vm, dv);
             await NapHangGhe(vm, dv);
 
-            // Bước 3: chuẩn hóa số lượng (1 đến 9) và số khung hành khách.
             vm.SoLuong = Math.Clamp(vm.SoLuong, 1, 9);
             CoDinhHanhKhach(vm);
 
-            // Bước 4: kiểm tra dữ liệu: quy tắc trong ThongTinDatVeVM / KhachVM + không trùng CCCD.
             KiemTraTrungCccd(vm);
-            if (!ModelState.IsValid) return View(vm);   // sai thì hiện lại form kèm lỗi, dừng tại đây
+            if (!ModelState.IsValid) return View(vm);
 
-            // Bước 5: tạo đơn hàng; tổng tiền = đơn giá × số lượng.
             var don = new DonHang
             {
                 MaDon = await TaoMaDon(),
@@ -164,11 +148,9 @@ namespace LTW.Controllers
                 }).ToList(),
                 GhiChu = string.IsNullOrWhiteSpace(vm.GhiChu) ? null : vm.GhiChu.Trim()
             };
-            // Bước 6: lưu vào SQL (đơn + các hành khách đi kèm được lưu cùng lúc), trạng thái "Chờ thanh toán".
             _context.DonHangs.Add(don);
             await _context.SaveChangesAsync();
 
-            // Bước 7: ➜ Tiếp theo: chuyển sang trang thanh toán của đơn vừa tạo.
             return RedirectToAction(nameof(ThanhToan), new { id = don.Ma });
         }
 
@@ -178,9 +160,9 @@ namespace LTW.Controllers
         [HttpGet]
         public async Task<IActionResult> ThanhToan(int id)
         {
-            var don = await TimDon(id);                  // chỉ tìm trong các đơn của chính người đang đăng nhập
+            var don = await TimDon(id);
             if (don == null) return NotFound();
-            if (don.TrangThai != "Chờ thanh toán")       // đã thanh toán rồi thì không cho trả lại, sang trang kết quả
+            if (don.TrangThai != "Chờ thanh toán")
                 return RedirectToAction(nameof(ThanhCong), new { id });
             return View(don);
         }
@@ -191,12 +173,12 @@ namespace LTW.Controllers
         {
             var don = await _context.DonHangs.FirstOrDefaultAsync(x => x.Ma == id && x.MaNguoiDung == MaNguoiDung);
             if (don == null) return NotFound();
-            if (phuongThuc != "QR" && phuongThuc != "Tại quầy") phuongThuc = "QR";   // chỉ nhận 2 giá trị hợp lệ
+            if (phuongThuc != "QR" && phuongThuc != "Tại quầy") phuongThuc = "QR";
 
-            don.PhuongThuc = phuongThuc;       // ghi cách thanh toán
-            don.TrangThai = "Đã đặt";          // đổi trạng thái: Chờ thanh toán → Đã đặt
-            await _context.SaveChangesAsync(); // lưu vào SQL (sửa dòng đã có, không thêm dòng mới)
-            return RedirectToAction(nameof(ThanhCong), new { id });   // ➜ Tiếp theo: trang thành công
+            don.PhuongThuc = phuongThuc;
+            don.TrangThai = "Đã đặt";
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(ThanhCong), new { id });
         }
 
         // ═════════════ BƯỚC 3: HOÀN TẤT ═════════════

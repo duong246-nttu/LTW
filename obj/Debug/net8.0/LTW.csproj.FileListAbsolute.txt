@@ -24,9 +24,7 @@ D:\LTW\LTW\LTW\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 D:\LTW\LTW\LTW\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
 D:\LTW\LTW\LTW\obj\Debug\net8.0\jsmodules\jsmodules.build.manifest.json
 D:\LTW\LTW\LTW\obj\Debug\net8.0\scopedcss\scopedcss.cache
-D:\LTW\LTW\LTW\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\LTW\LTW\LTW\obj\Debug\net8.0\scopedcss\bundle\LTW.styles.css
-D:\LTW\LTW\LTW\obj\Debug\net8.0\scopedcss\projectbundle\LTW.bundle.scp.css
 D:\LTW\LTW\LTW\obj\Debug\net8.0\staticwebassets.build.json
 D:\LTW\LTW\LTW\obj\Debug\net8.0\staticwebassets.build.json.cache
 D:\LTW\LTW\LTW\obj\Debug\net8.0\staticwebassets.development.json

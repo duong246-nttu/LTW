@@ -1,0 +1,67 @@
+@model LienHe
+@{
+    ViewData["Title"] = "Liên hệ";
+    ViewData["Trang"] = "contact";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="css/contact.css">
+}
+
+<section class="contact-banner">
+    <img src="images/banner-lienhe.png" alt="Banner">
+    <div class="banner-content">
+        <h1>Liên Hệ Với Chúng Tôi</h1>
+        <p>Hãy để lại thông tin, chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
+    </div>
+</section>
+
+<section class="contact-form-section">
+    <div class="contact-form">
+        <h2>Gửi liên hệ</h2>
+
+        @if (TempData["DaGuiLienHe"] is true)
+        {
+            <div class="contact-alert success"><i class="fa-solid fa-circle-check"></i> Cảm ơn bạn! Chúng tôi đã nhận được liên hệ và sẽ phản hồi sớm nhất.</div>
+        }
+
+        <form method="post">
+
+            <div class="input-box">
+                <label>Họ và tên <span>*</span></label>
+                <input type="text" asp-for="HoTen" placeholder="Nhập họ và tên" required>
+                <span asp-validation-for="HoTen" class="field-error"></span>
+            </div>
+
+            <div class="input-box">
+                <label>Email <span>*</span></label>
+                <input type="email" asp-for="Email" placeholder="Nhập email" required>
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="input-box">
+                <label>Số điện thoại <span>*</span></label>
+                <input type="tel" asp-for="SoDienThoai" placeholder="Nhập số điện thoại" required>
+                <span asp-validation-for="SoDienThoai" class="field-error"></span>
+            </div>
+
+            <div class="input-box">
+                <label>Chủ đề <span>*</span></label>
+                <input type="text" asp-for="ChuDe" placeholder="Nhập chủ đề" required>
+                <span asp-validation-for="ChuDe" class="field-error"></span>
+            </div>
+
+            <div class="input-box">
+                <label>Nội dung <span>*</span></label>
+                <textarea rows="6" asp-for="NoiDung" placeholder="Nhập nội dung cần hỗ trợ..." required></textarea>
+                <span asp-validation-for="NoiDung" class="field-error"></span>
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-paper-plane"></i>
+                Gửi liên hệ
+            </button>
+
+        </form>
+    </div>
+</section>

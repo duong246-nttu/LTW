@@ -1,5 +1,5 @@
 /* =====================================================
-                    ABOUT PAGE 
+                    ABOUT PAGE
    ===================================================== */
 
 .about-page-container {
@@ -41,7 +41,6 @@
     margin-bottom: 16px;
 }
 
-/* 4 Feature Cards Grid (2x2) */
 .about-features-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -91,7 +90,6 @@
     margin: 0;
 }
 
-/* Services Bullet List */
 .about-services-list {
     list-style: none;
     padding: 0;
@@ -116,7 +114,6 @@
     font-size: 16px;
 }
 
-/* Contact Info Card */
 .about-contact-card {
     background: #ffffff;
     border: 1px solid #E5E7EB;

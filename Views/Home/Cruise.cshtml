@@ -30,26 +30,8 @@
 
                 <form asp-controller="Home" asp-action="Cruise" method="get" class="form-grid">
 
-                    <!-- Options Bar (Radio & Checkbox) -->
-                    <div class="options-bar">
-                        <div class="radio-group">
-                            <label class="radio-item">
-                                <input type="radio" name="tripType" value="oneWay" checked>
-                                <span>2 Ngày 1 Đêm</span>
-                            </label>
-                            <label class="radio-item">
-                                <input type="radio" name="tripType" value="roundTrip">
-                                <span>3 Ngày 2 Đêm</span>
-                            </label>
-                        </div>
+                    <partial name="_TuyChonChuyen" model='new TuyChonVM("2 Ngày 1 Đêm", "3 Ngày 2 Đêm", "Ưu đãi tốt nhất")' />
 
-                        <label class="checkbox-right">
-                            <input type="checkbox">
-                            <span>Ưu đãi tốt nhất</span>
-                        </label>
-                    </div>
-
-                    <!-- Row 1: Điểm đến & Hãng du thuyền -->
                     <div class="form-row col-2">
                         <div class="field-box">
                             <label>Khu vực vịnh</label>
@@ -80,7 +62,6 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Ngày đi -->
                     <div class="form-row col-1">
                         <div class="field-box">
                             <label>Ngày khởi hành</label>
@@ -91,38 +72,7 @@
                         </div>
                     </div>
 
-                    <!-- Row 3: Hành khách & Nút tìm kiếm -->
-                    <div class="form-row col-4">
-                        <div class="field-box">
-                            <label>Người lớn</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="2" min="1">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <label>Trẻ em</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="0" min="0">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <label>Em bé</label>
-                            <div class="input-wrap">
-                                <i class="fa-regular fa-user"></i>
-                                <input type="number" value="0" min="0">
-                            </div>
-                        </div>
-
-                        <div class="field-box">
-                            <button type="submit" class="submit-btn">
-                                Tìm du thuyền
-                            </button>
-                        </div>
-                    </div>
+                    <partial name="_SoKhach" model='new SoKhachVM(2, "Tìm du thuyền")' />
 
                 </form>
             </div>
@@ -131,21 +81,8 @@
         <!-- ═══ MAIN LISTING CONTAINER ═══ -->
         <div class="listing-container">
 
-            <div class="results-header" data-aos="fade-up">
-                <div class="results-count">
-                    <h2>Tìm thấy @Model.Count kết quả</h2>
-                    <div class="results-dash">///////</div>
-                </div>
-
-                <div class="sort-dropdown">
-                    <select name="sapXep" form="filterForm" onchange="this.form.submit()">
-                        <option value="" selected="@(sapXep == "")">Không sắp xếp</option>
-                        <option value="gia" selected="@(sapXep == "gia")">Giá tăng dần</option>
-                        <option value="giagiam" selected="@(sapXep == "giagiam")">Giá giảm dần</option>
-                        <option value="danhgia" selected="@(sapXep == "danhgia")">Đánh giá cao nhất</option>
-                    </select>
-                </div>
-            </div>
+            <partial name="_DauKetQua" model='new DauKetQuaVM($"Tìm thấy {Model.Count} kết quả", sapXep, new() {
+                new("", "Không sắp xếp"), new("gia", "Giá tăng dần"), new("giagiam", "Giá giảm dần"), new("danhgia", "Đánh giá cao nhất") })' />
 
             <div class="listing-grid">
 
@@ -160,29 +97,11 @@
                                onclick="location.href=this.href">Xóa lọc</a>
                         </div>
 
-                        <div class="filter-group">
-                            <div class="filter-title">Xếp hạng sao</div>
-                            <div class="checkbox-list">
-                                @foreach (var s in new[] { 5, 4, 3 })
-                                {
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="sao" value="@s" checked="@saoChon.Contains(s)" onchange="this.form.submit()"> @s sao
-                                    </label>
-                                }
-                            </div>
-                        </div>
+                        <partial name="_NhomLoc" model='new NhomLocVM("Xếp hạng sao", "sao",
+                            new[] { 5, 4, 3 }.Select(s => new LuaChon(s.ToString(), $"{s} sao")), saoChon.Select(x => x.ToString()))' />
 
-                        <div class="filter-group">
-                            <div class="filter-title">Tiện ích</div>
-                            <div class="checkbox-list">
-                                @foreach (var ti in tienIchAll)
-                                {
-                                    <label class="checkbox-item">
-                                        <input type="checkbox" name="tienIch" value="@ti" checked="@tienIchChon.Contains(ti)" onchange="this.form.submit()"> @ti
-                                    </label>
-                                }
-                            </div>
-                        </div>
+                        <partial name="_NhomLoc" model='new NhomLocVM("Tiện ích", "tienIch",
+                            tienIchAll.Select(ti => new LuaChon(ti, ti)), tienIchChon)' />
                     </form>
                 </aside>
 

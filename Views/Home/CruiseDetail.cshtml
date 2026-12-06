@@ -93,25 +93,12 @@
                                     </p>
                                 </div>
                             </div>
-                            <div class="room-right">
-                                <div class="room-price"><div class="num">@p.GiaText</div><div class="unit">/KHÁCH</div></div>
-                                <div class="counter-control">
-                                    <button type="button" class="counter-btn minus-btn" disabled>-</button>
-                                    <span class="counter-val">0</span>
-                                    <button type="button" class="counter-btn plus-btn">+</button>
-                                </div>
-                            </div>
+                            <partial name="_GiaPhong" model='new GiaPhongVM(p.GiaText, "/KHÁCH")' />
                         </div>
                     }
                 </div>
 
-                <div class="pricing-bottom-bar">
-                    <div class="total-left"><span>Tổng tiền</span><h2 id="totalPriceVal">0 đ</h2></div>
-                    <div class="total-actions">
-                        <a href="~/contact.html" class="charter-btn">Thuê trọn tàu</a>
-                        <a asp-controller="DatVe" asp-action="ThongTin" asp-route-loai="thuyen" asp-route-id="@Model.Ma" class="book-now-btn">Đặt ngay <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
+                <partial name="_ThanhDatVe" model='new ThanhDatVeVM("Thuê trọn tàu", "thuyen", Model.Ma)' />
             </section>
 
             <section id="sec-intro" class="intro-section" data-aos="fade-up">
@@ -124,16 +111,5 @@
                 </div>
             </section>
 
-            <section id="sec-rules" class="rules-section" data-aos="fade-up">
-                <div class="rule-box">
-                    <h3>Quy định chung và lưu ý</h3>
-                    <div class="sec-dash">///////</div>
-                    <p>Bạn có thể xem Quy định chung và lưu ý: <a href="~/terms.html">Tại đây ➔</a></p>
-                </div>
-                <div class="rule-box">
-                    <h3>Câu hỏi thường gặp</h3>
-                    <div class="sec-dash">///////</div>
-                    <p>Bạn có thể xem Câu hỏi thường gặp: <a href="~/contact.html">Tại đây ➔</a></p>
-                </div>
-            </section>
+            <partial name="_QuyDinh" />
         </div>

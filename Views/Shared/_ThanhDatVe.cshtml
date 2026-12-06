@@ -1,0 +1,9 @@
+@model ThanhDatVeVM
+
+<div class="pricing-bottom-bar">
+    <div class="total-left"><span>Tổng tiền</span><h2 id="totalPriceVal">0 đ</h2></div>
+    <div class="total-actions">
+        <a href="~/contact.html" class="charter-btn">@Model.NutPhu</a>
+        <a asp-controller="DatVe" asp-action="ThongTin" asp-route-loai="@Model.Loai" asp-route-id="@Model.Ma" class="book-now-btn">Đặt ngay <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</div>

@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LTW.Models;
 
-/// <summary>Hạng ghế của một chuyến bay: Phổ thông, Thương gia... (bảng hang_ghe_bay)</summary>
 [Table("hang_ghe_bay")]
 public class HangGheBay
 {

@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Loại chỗ trên chuyến tàu: ghế mềm, khoang 6, khoang 4 VIP... (bảng loai_cho_tau)</summary>
 [Table("loai_cho_tau")]
 public class GheTau
 {

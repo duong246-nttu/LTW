@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Models;
 
-/// <summary>Đơn đặt vé / dịch vụ (bảng don_hang)</summary>
 [Table("don_hang")]
 [Index("MaDon", Name = "UQ_don_hang_ma_don", IsUnique = true)]
 public class DonHang
@@ -13,7 +12,6 @@ public class DonHang
     [Column("ma_don_hang")]
     public int Ma { get; set; }
 
-    /// <summary>Mã hiển thị cho khách, ví dụ 6TT-892461</summary>
     [Column("ma_don")]
     [StringLength(20)]
     [Unicode(false)]
@@ -22,7 +20,6 @@ public class DonHang
     [Column("ma_nguoi_dung")]
     public int MaNguoiDung { get; set; }
 
-    /// <summary>bay / tau / thuyen</summary>
     [Column("loai")]
     [StringLength(10)]
     [Unicode(false)]
@@ -68,7 +65,6 @@ public class DonHang
     [StringLength(500)]
     public string? GhiChu { get; set; }
 
-    /// <summary>QR / Tại quầy (để trống khi chưa chọn)</summary>
     [Column("phuong_thuc")]
     [StringLength(20)]
     public string? PhuongThuc { get; set; }

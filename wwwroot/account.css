@@ -1,18 +1,5 @@
-/* Header: giỏ hàng + đăng nhập / đăng ký */
+
 .header-right { display: flex; align-items: center; gap: 12px; }
-.header-cart {
-    position: relative; width: 40px; height: 40px; border-radius: 50%;
-    border: 1.5px solid var(--border, #EAECF0); background: #fff; color: var(--text-dark, #1D2939);
-    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-}
-.header-cart:hover { border-color: var(--primary, #00CFE8); color: var(--primary-hover, #00AFC4); }
-.header-cart svg { width: 20px; height: 20px; }
-.header-cart-badge {
-    position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
-    box-sizing: border-box; border-radius: 9px; background: var(--primary, #00CFE8); color: #0B2B33;
-    font-size: 11px; font-weight: 700; display: none; align-items: center; justify-content: center;
-}
-.header-cart-badge.show { display: flex; }
 
 .header-btn {
     display: inline-flex; align-items: center; padding: 8px 20px; font-size: 13px; font-weight: 600;
@@ -35,7 +22,6 @@
     .header-user-name, .hotline { display: none; }
 }
 
-/* Trang đăng nhập / đăng ký */
 .auth-page { min-height: 70vh; padding: 120px 16px 56px; display: flex; justify-content: center; align-items: flex-start; }
 .auth-card {
     width: 100%; max-width: 420px; box-sizing: border-box; background: #fff; border: 1px solid #EAECF0;
@@ -60,7 +46,6 @@
 .auth-switch { margin: 0; font-size: 13px; color: #475467; text-align: center; }
 .auth-switch a { color: #007F91; font-weight: 600; }
 
-/* Trang vé đã đặt */
 .orders-page { max-width: 880px; margin: 0 auto; padding: 120px 16px 56px; display: flex; flex-direction: column; gap: 16px; }
 .orders-head { display: flex; justify-content: space-between; align-items: baseline; }
 .orders-head h1 { margin: 0; font-size: 24px; }
@@ -78,7 +63,6 @@
 .orders-empty { background: #fff; border: 1px dashed #D0D5DD; border-radius: 12px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .auth-ok{background:#E7F8EE;border:1px solid #75E0A7;color:#067647;border-radius:8px;padding:10px 14px;font-size:13px}
 
-/* Chân trang luôn nằm sát đáy màn hình khi nội dung ngắn (ví dụ trang Vé đã đặt chỉ có vài đơn) */
 body { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 body > footer { margin-top: 80px; flex-shrink: 0; }

@@ -1,0 +1,19 @@
+@model TuyChonVM
+
+<div class="options-bar">
+    <div class="radio-group">
+        <label class="radio-item">
+            <input type="radio" name="tripType" value="oneWay" checked>
+            <span>@Model.Radio1</span>
+        </label>
+        <label class="radio-item">
+            <input type="radio" name="tripType" value="roundTrip">
+            <span>@Model.Radio2</span>
+        </label>
+    </div>
+
+    <label class="checkbox-right">
+        <input type="checkbox">
+        <span>@Model.OTick</span>
+    </label>
+</div>

@@ -4,68 +4,38 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LTW.Areas.Admin.Controllers
 {
-    /// <summary>Phòng (cabin) của một du thuyền</summary>
-    public class PhongController : AdminBaseController
+    public class PhongController : QuanLyConController<PhongDuThuyen>
     {
-        private readonly AppDb _context;
-        public PhongController(AppDb context) { _context = context; }
+        public PhongController(AppDb context) : base(context) { }
 
+        protected override string ThamSoCha => "thuyen";
+        protected override DbSet<PhongDuThuyen> Bang => _context.PhongDuThuyens;
+        protected override int MaCha(PhongDuThuyen e) => e.MaDuThuyen;
+
+        // Danh sách phòng của một du thuyền: /Admin/Phong?thuyen=3
         public async Task<IActionResult> Index(int thuyen)
         {
             var t = await _context.DuThuyens.AsNoTracking().FirstOrDefaultAsync(x => x.Ma == thuyen);
             if (t == null) return NotFound();
             ViewBag.Thuyen = t;
-            return View(await _context.PhongDuThuyens.AsNoTracking().Where(p => p.MaDuThuyen == thuyen).OrderBy(p => p.Gia).ToListAsync());
+            return View(await Bang.AsNoTracking().Where(p => p.MaDuThuyen == thuyen).OrderBy(p => p.Gia).ToListAsync());
         }
 
-        public async Task<IActionResult> Create(int thuyen)
+        public Task<IActionResult> Create(int thuyen) => HienFormMoi(thuyen);
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public Task<IActionResult> Create(int thuyen, IFormCollection _) => LuuMoi(thuyen);
+
+        protected override async Task<PhongDuThuyen?> TaoMoi(int thuyen)
         {
             var t = await _context.DuThuyens.FindAsync(thuyen);
-            if (t == null) return NotFound();
-            return View("Form", new PhongDuThuyen { MaDuThuyen = thuyen, DuThuyen = t, SoNguoi = 2 });
+            return t == null ? null : new PhongDuThuyen { MaDuThuyen = thuyen, DuThuyen = t, SoNguoi = 2 };
         }
 
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(int thuyen, IFormCollection _)
-        {
-            var t = await _context.DuThuyens.FindAsync(thuyen);
-            if (t == null) return NotFound();
-            var e = new PhongDuThuyen { MaDuThuyen = thuyen, DuThuyen = t };
-            if (!await Nap(e)) return View("Form", e);
-            _context.PhongDuThuyens.Add(e);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index), new { thuyen });
-        }
+        protected override Task<PhongDuThuyen?> TimKemCha(int id) =>
+            Bang.Include(x => x.DuThuyen).FirstOrDefaultAsync(x => x.Ma == id);
 
-        public async Task<IActionResult> Edit(int id)
-        {
-            var e = await _context.PhongDuThuyens.Include(x => x.DuThuyen).FirstOrDefaultAsync(x => x.Ma == id);
-            if (e == null) return NotFound();
-            return View("Form", e);
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, IFormCollection _)
-        {
-            var e = await _context.PhongDuThuyens.Include(x => x.DuThuyen).FirstOrDefaultAsync(x => x.Ma == id);
-            if (e == null) return NotFound();
-            if (!await Nap(e)) return View("Form", e);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index), new { thuyen = e.MaDuThuyen });
-        }
-
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Xoa(int id)
-        {
-            var e = await _context.PhongDuThuyens.FindAsync(id);
-            if (e == null) return NotFound();
-            int thuyen = e.MaDuThuyen;
-            _context.PhongDuThuyens.Remove(e);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index), new { thuyen });
-        }
-
-        private Task<bool> Nap(PhongDuThuyen e) => TryUpdateModelAsync(e, "",
+        protected override Task<bool> Nap(PhongDuThuyen e) => TryUpdateModelAsync(e, "",
             x => x.Ten, x => x.DienTich, x => x.SoNguoi, x => x.Gia, x => x.HinhAnh);
     }
 }
