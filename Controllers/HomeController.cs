@@ -9,7 +9,10 @@ namespace LTW.Controllers
     {
         private readonly AppDb _context;
 
-        public HomeController(AppDb context) { _context = context; }
+        public HomeController(AppDb context)
+        {
+            _context = context;
+        }
 
         // Chuẩn hóa ô tìm kiếm: bỏ khoảng trắng thừa, ô trống thì thành null
         private static string? Cat(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
@@ -48,13 +51,27 @@ namespace LTW.Controllers
         // GET /Home/Flight?di=SGN&den=HAN&sapXep=gia ...: các tham số lấy từ ô tìm kiếm và bộ lọc trên trang.
         public IActionResult Flight(string? di, string? den, DateTime? ngay, string? q, string? sapXep, int[]? hang, string[]? gio)
         {
-            di = Cat(di); den = Cat(den); q = Cat(q);
+            di = Cat(di);
+            den = Cat(den);
+            q = Cat(q);
             var d = ChuyenBayDayDu();
 
-            if (di != null)  d = d.Where(c => c.NoiDi.Iata == di || c.NoiDi.ThanhPho.Contains(di));
-            if (den != null) d = d.Where(c => c.NoiDen.Iata == den || c.NoiDen.ThanhPho.Contains(den));
-            if (q != null)   d = d.Where(c => c.NoiDi.ThanhPho.Contains(q) || c.NoiDen.ThanhPho.Contains(q) || c.Hang.Ten.Contains(q));
-            if (hang is { Length: > 0 }) d = d.Where(c => hang.Contains(c.MaHang));
+            if (di != null)
+            {
+                d = d.Where(c => c.NoiDi.Iata == di || c.NoiDi.ThanhPho.Contains(di));
+            }
+            if (den != null)
+            {
+                d = d.Where(c => c.NoiDen.Iata == den || c.NoiDen.ThanhPho.Contains(den));
+            }
+            if (q != null)
+            {
+                d = d.Where(c => c.NoiDi.ThanhPho.Contains(q) || c.NoiDen.ThanhPho.Contains(q) || c.Hang.Ten.Contains(q));
+            }
+            if (hang is { Length: > 0 })
+            {
+                d = d.Where(c => hang.Contains(c.MaHang));
+            }
             if (ngay.HasValue)
             {
                 var n = ngay.Value.Date;
@@ -90,20 +107,37 @@ namespace LTW.Controllers
         public IActionResult FlightDetail(int id)
         {
             var cb = ChuyenBayDayDu().FirstOrDefault(c => c.Ma == id);
-            if (cb == null) return NotFound();
+            if (cb == null)
+            {
+                return NotFound();
+            }
             return View(cb);
         }
 
         // ═════════════ VÉ TÀU HỎA ═════════════ (cùng cách làm với vé máy bay)
         public IActionResult Train(string? di, string? den, string? q, string? sapXep, string[]? mac, string[]? tienIch)
         {
-            di = Cat(di); den = Cat(den); q = Cat(q);
+            di = Cat(di);
+            den = Cat(den);
+            q = Cat(q);
             var d = _context.ChuyenTaus.AsNoTracking().AsQueryable();
 
-            if (di != null)  d = d.Where(t => t.GaDi.Contains(di));
-            if (den != null) d = d.Where(t => t.GaDen.Contains(den));
-            if (q != null)   d = d.Where(t => t.Ten.Contains(q) || t.GaDi.Contains(q) || t.GaDen.Contains(q) || t.HanhTrinh!.Contains(q));
-            if (mac is { Length: > 0 }) d = d.Where(t => mac.Contains(t.Mac));
+            if (di != null)
+            {
+                d = d.Where(t => t.GaDi.Contains(di));
+            }
+            if (den != null)
+            {
+                d = d.Where(t => t.GaDen.Contains(den));
+            }
+            if (q != null)
+            {
+                d = d.Where(t => t.Ten.Contains(q) || t.GaDi.Contains(q) || t.GaDen.Contains(q) || t.HanhTrinh!.Contains(q));
+            }
+            if (mac is { Length: > 0 })
+            {
+                d = d.Where(t => mac.Contains(t.Mac));
+            }
             foreach (var k in (tienIch ?? []).Where(x => !string.IsNullOrWhiteSpace(x)))
                 d = d.Where(t => t.TienIch!.Contains(k));
 
@@ -128,7 +162,10 @@ namespace LTW.Controllers
         public IActionResult TrainDetail(int id)
         {
             var t = _context.ChuyenTaus.AsNoTracking().Include(x => x.GheTaus).FirstOrDefault(x => x.Ma == id);
-            if (t == null) return NotFound();
+            if (t == null)
+            {
+                return NotFound();
+            }
 
             ViewBag.AnhKhac = _context.ChuyenTaus.AsNoTracking()
                 .Where(x => x.Ma != id).OrderBy(x => x.Ma).Select(x => x.HinhAnh).Take(3).ToList();
@@ -138,13 +175,27 @@ namespace LTW.Controllers
         // ═════════════ DU THUYỀN ═════════════ (cùng cách làm với vé máy bay)
         public IActionResult Cruise(string? vinh, string? ten, string? q, string? sapXep, int[]? sao, string[]? tienIch)
         {
-            vinh = Cat(vinh); ten = Cat(ten); q = Cat(q);
+            vinh = Cat(vinh);
+            ten = Cat(ten);
+            q = Cat(q);
             var d = _context.DuThuyens.AsNoTracking().AsQueryable();
 
-            if (vinh != null) d = d.Where(c => c.DiaDiem.Contains(vinh));
-            if (ten != null)  d = d.Where(c => c.Ten.Contains(ten));
-            if (q != null)    d = d.Where(c => c.Ten.Contains(q) || c.DiaDiem.Contains(q));
-            if (sao is { Length: > 0 }) d = d.Where(c => sao.Contains(c.SoSao));
+            if (vinh != null)
+            {
+                d = d.Where(c => c.DiaDiem.Contains(vinh));
+            }
+            if (ten != null)
+            {
+                d = d.Where(c => c.Ten.Contains(ten));
+            }
+            if (q != null)
+            {
+                d = d.Where(c => c.Ten.Contains(q) || c.DiaDiem.Contains(q));
+            }
+            if (sao is { Length: > 0 })
+            {
+                d = d.Where(c => sao.Contains(c.SoSao));
+            }
             foreach (var k in (tienIch ?? []).Where(x => !string.IsNullOrWhiteSpace(x)))
                 d = d.Where(c => c.TienIch!.Contains(k));
 
@@ -171,7 +222,10 @@ namespace LTW.Controllers
         public IActionResult CruiseDetail(int id)
         {
             var c = _context.DuThuyens.AsNoTracking().Include(x => x.PhongDuThuyens).FirstOrDefault(x => x.Ma == id);
-            if (c == null) return NotFound();
+            if (c == null)
+            {
+                return NotFound();
+            }
 
             ViewBag.AnhKhac = _context.DuThuyens.AsNoTracking()
                 .Where(x => x.Ma != id).OrderBy(x => x.Ma).Select(x => x.HinhAnh).Take(4).ToList();

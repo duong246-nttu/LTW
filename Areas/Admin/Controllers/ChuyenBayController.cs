@@ -8,7 +8,10 @@ namespace LTW.Areas.Admin.Controllers
     public class ChuyenBayController : AdminBaseController
     {
         private readonly AppDb _context;
-        public ChuyenBayController(AppDb context) { _context = context; }
+        public ChuyenBayController(AppDb context)
+        {
+            _context = context;
+        }
 
         public async Task<IActionResult> Index(string? q)
         {
@@ -34,7 +37,11 @@ namespace LTW.Areas.Admin.Controllers
         {
             BoNavigation();
             Kiem(cb);
-            if (!ModelState.IsValid) { await NapDanhSach(); return View("Form", cb); }
+            if (!ModelState.IsValid)
+            {
+                await NapDanhSach();
+                return View("Form", cb);
+            }
             _context.ChuyenBays.Add(cb);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -43,7 +50,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var cb = await _context.ChuyenBays.FindAsync(id);
-            if (cb == null) return NotFound();
+            if (cb == null)
+            {
+                return NotFound();
+            }
             await NapDanhSach();
             return View("Form", cb);
         }
@@ -51,10 +61,17 @@ namespace LTW.Areas.Admin.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, ChuyenBay cb)
         {
-            if (id != cb.Ma) return NotFound();
+            if (id != cb.Ma)
+            {
+                return NotFound();
+            }
             BoNavigation();
             Kiem(cb);
-            if (!ModelState.IsValid) { await NapDanhSach(); return View("Form", cb); }
+            if (!ModelState.IsValid)
+            {
+                await NapDanhSach();
+                return View("Form", cb);
+            }
             _context.Update(cb);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -91,9 +108,13 @@ namespace LTW.Areas.Admin.Controllers
         private void Kiem(ChuyenBay cb)
         {
             if (cb.GioDen <= cb.GioDi)
+            {
                 ModelState.AddModelError(nameof(cb.GioDen), "Giờ đến phải sau giờ khởi hành");
+            }
             if (cb.MaDi == cb.MaDen)
+            {
                 ModelState.AddModelError(nameof(cb.MaDen), "Nơi đến phải khác nơi đi");
+            }
         }
 
         private async Task NapDanhSach()

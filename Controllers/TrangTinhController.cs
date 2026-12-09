@@ -7,7 +7,10 @@ namespace LTW.Controllers
     public class TrangTinhController : Controller
     {
         private readonly AppDb _context;
-        public TrangTinhController(AppDb context) { _context = context; }
+        public TrangTinhController(AppDb context)
+        {
+            _context = context;
+        }
 
         [Route("about.html")]     public IActionResult About() => View();
         [Route("terms.html")]     public IActionResult Terms() => View();
@@ -23,7 +26,10 @@ namespace LTW.Controllers
         public async Task<IActionResult> Contact(
             [Bind(nameof(LienHe.HoTen), nameof(LienHe.Email), nameof(LienHe.SoDienThoai), nameof(LienHe.ChuDe), nameof(LienHe.NoiDung))] LienHe lh)
         {
-            if (!ModelState.IsValid) return View(lh);
+            if (!ModelState.IsValid)
+            {
+                return View(lh);
+            }
 
             lh.HoTen = lh.HoTen.Trim();
             lh.Email = lh.Email.Trim();

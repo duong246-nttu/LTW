@@ -7,7 +7,10 @@ namespace LTW.Areas.Admin.Controllers
     public class NguoiDungController : AdminBaseController
     {
         private readonly AppDb _context;
-        public NguoiDungController(AppDb context) { _context = context; }
+        public NguoiDungController(AppDb context)
+        {
+            _context = context;
+        }
 
         public async Task<IActionResult> Index(string? q)
         {
@@ -25,7 +28,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> DoiVaiTro(int id)
         {
             var nd = await _context.NguoiDungs.FindAsync(id);
-            if (nd == null) return NotFound();
+            if (nd == null)
+            {
+                return NotFound();
+            }
             if (nd.Ma.ToString() != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
             {
                 nd.VaiTro = nd.VaiTro == "Admin" ? "User" : "Admin";

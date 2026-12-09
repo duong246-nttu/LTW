@@ -10,7 +10,10 @@ namespace LTW.Controllers
     public class DatVeController : Controller
     {
         private readonly AppDb _context;
-        public DatVeController(AppDb context) { _context = context; }
+        public DatVeController(AppDb context)
+        {
+            _context = context;
+        }
 
         private int MaNguoiDung => int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
 
@@ -52,10 +55,17 @@ namespace LTW.Controllers
         // Vé máy bay: nếu chuyến có hạng ghế thì giá và tên lấy theo hạng đã chọn (mặc định hạng rẻ nhất).
         private async Task NapHangGhe(ThongTinDatVeVM vm, DichVu dv)
         {
-            if (vm.Loai != "bay") return;
+            if (vm.Loai != "bay")
+            {
+                return;
+            }
             vm.HangGhes = await _context.HangGheBays.AsNoTracking()
                 .Where(h => h.MaChuyenBay == vm.MaDichVu).OrderBy(h => h.Gia).ToListAsync();
-            if (vm.HangGhes.Count == 0) { vm.MaHangGhe = null; return; }
+            if (vm.HangGhes.Count == 0)
+            {
+                vm.MaHangGhe = null;
+                return;
+            }
 
             var chon = vm.HangGhes.FirstOrDefault(h => h.Ma == vm.MaHangGhe) ?? vm.HangGhes[0];
             vm.MaHangGhe = chon.Ma;
@@ -81,7 +91,10 @@ namespace LTW.Controllers
         {
             vm.HanhKhach ??= new List<KhachVM>();
             while (vm.HanhKhach.Count < vm.SoLuong) vm.HanhKhach.Add(new KhachVM());
-            if (vm.HanhKhach.Count > vm.SoLuong) vm.HanhKhach = vm.HanhKhach.Take(vm.SoLuong).ToList();
+            if (vm.HanhKhach.Count > vm.SoLuong)
+            {
+                vm.HanhKhach = vm.HanhKhach.Take(vm.SoLuong).ToList();
+            }
         }
 
         // ═════════════ BƯỚC 1: THÔNG TIN ═════════════
@@ -91,7 +104,10 @@ namespace LTW.Controllers
         public async Task<IActionResult> ThongTin(string loai, int id, int sl = 1, int? hg = null)
         {
             var dv = await TimDichVu(loai, id);
-            if (dv == null) return NotFound();
+            if (dv == null)
+            {
+                return NotFound();
+            }
 
             var vm = new ThongTinDatVeVM
             {
@@ -114,7 +130,10 @@ namespace LTW.Controllers
         public async Task<IActionResult> ThongTin(ThongTinDatVeVM vm)
         {
             var dv = await TimDichVu(vm.Loai, vm.MaDichVu);
-            if (dv == null) return NotFound();
+            if (dv == null)
+            {
+                return NotFound();
+            }
             DoDichVu(vm, dv);
             await NapHangGhe(vm, dv);
 
@@ -122,7 +141,10 @@ namespace LTW.Controllers
             CoDinhHanhKhach(vm);
 
             KiemTraTrungCccd(vm);
-            if (!ModelState.IsValid) return View(vm);
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
 
             var don = new DonHang
             {
@@ -161,9 +183,14 @@ namespace LTW.Controllers
         public async Task<IActionResult> ThanhToan(int id)
         {
             var don = await TimDon(id);
-            if (don == null) return NotFound();
+            if (don == null)
+            {
+                return NotFound();
+            }
             if (don.TrangThai != "Chờ thanh toán")
+            {
                 return RedirectToAction(nameof(ThanhCong), new { id });
+            }
             return View(don);
         }
 
@@ -172,8 +199,14 @@ namespace LTW.Controllers
         public async Task<IActionResult> XacNhan(int id, string phuongThuc)
         {
             var don = await _context.DonHangs.FirstOrDefaultAsync(x => x.Ma == id && x.MaNguoiDung == MaNguoiDung);
-            if (don == null) return NotFound();
-            if (phuongThuc != "QR" && phuongThuc != "Tại quầy") phuongThuc = "QR";
+            if (don == null)
+            {
+                return NotFound();
+            }
+            if (phuongThuc != "QR" && phuongThuc != "Tại quầy")
+            {
+                phuongThuc = "QR";
+            }
 
             don.PhuongThuc = phuongThuc;
             don.TrangThai = "Đã đặt";
@@ -187,7 +220,10 @@ namespace LTW.Controllers
         public async Task<IActionResult> ThanhCong(int id)
         {
             var don = await TimDon(id);
-            if (don == null) return NotFound();
+            if (don == null)
+            {
+                return NotFound();
+            }
             return View(don);
         }
 
@@ -223,7 +259,10 @@ namespace LTW.Controllers
         private async Task<string> TaoMaDon()
         {
             string ma;
-            do { ma = "6TT-" + Random.Shared.Next(100000, 999999); }
+            do
+            {
+                ma = "6TT-" + Random.Shared.Next(100000, 999999);
+            }
             while (await _context.DonHangs.AnyAsync(x => x.MaDon == ma));
             return ma;
         }

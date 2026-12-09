@@ -6,7 +6,9 @@ namespace LTW.Areas.Admin.Controllers
 {
     public class GheBayController : QuanLyConController<HangGheBay>
     {
-        public GheBayController(AppDb context) : base(context) { }
+        public GheBayController(AppDb context) : base(context)
+        {
+        }
 
         protected override string ThamSoCha => "bay";
         protected override DbSet<HangGheBay> Bang => _context.HangGheBays;
@@ -16,7 +18,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Index(int bay)
         {
             var cb = await _context.ChuyenBays.AsNoTracking().Include(c => c.Hang).FirstOrDefaultAsync(x => x.Ma == bay);
-            if (cb == null) return NotFound();
+            if (cb == null)
+            {
+                return NotFound();
+            }
             ViewBag.Bay = cb;
             return View(await Bang.AsNoTracking().Where(h => h.MaChuyenBay == bay).OrderBy(h => h.Gia).ToListAsync());
         }

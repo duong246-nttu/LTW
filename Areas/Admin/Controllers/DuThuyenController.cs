@@ -6,7 +6,9 @@ namespace LTW.Areas.Admin.Controllers
 {
     public class DuThuyenController : QuanLyChungController<DuThuyen>
     {
-        public DuThuyenController(AppDb context) : base(context) { }
+        public DuThuyenController(AppDb context) : base(context)
+        {
+        }
 
         protected override DbSet<DuThuyen> Bang => _context.DuThuyens;
         protected override string TenGoi => "du thuyền";

@@ -23,7 +23,10 @@ namespace LTW.Controllers
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
-            if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Home");
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Home");
+            }
 
             return View(new DangNhapVM { ReturnUrl = returnUrl });
         }
@@ -32,7 +35,10 @@ namespace LTW.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(DangNhapVM vm)
         {
-            if (!ModelState.IsValid) return View(vm);
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
 
             var email = vm.Email.Trim().ToLower();
             var nd = await _context.NguoiDungs.FirstOrDefaultAsync(x => x.Email == email);
@@ -53,7 +59,10 @@ namespace LTW.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Home");
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Home");
+            }
             return View(new DangKyVM());
         }
 
@@ -61,7 +70,10 @@ namespace LTW.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(DangKyVM vm)
         {
-            if (!ModelState.IsValid) return View(vm);
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
 
             var email = vm.Email.Trim().ToLower();
             if (await _context.NguoiDungs.AnyAsync(x => x.Email == email))
@@ -103,11 +115,17 @@ namespace LTW.Controllers
         [Authorize, HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> ChangePassword(DoiMatKhauVM vm)
         {
-            if (!ModelState.IsValid) return View(vm);
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
 
             var ma = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             var nd = await _context.NguoiDungs.FirstOrDefaultAsync(x => x.Ma == ma);
-            if (nd == null) return RedirectToAction(nameof(Login));
+            if (nd == null)
+            {
+                return RedirectToAction(nameof(Login));
+            }
 
             if (nd.MatKhau != vm.MatKhauCu)
             {
@@ -146,7 +164,10 @@ namespace LTW.Controllers
         // Sau khi đăng nhập: có returnUrl hợp lệ (trang trong web này) thì quay lại đó, không thì về trang chủ.
         private IActionResult ChuyenVe(string? returnUrl)
         {
-            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)) return Redirect(returnUrl);
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
             return RedirectToAction("Index", "Home");
         }
     }

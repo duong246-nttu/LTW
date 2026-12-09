@@ -8,7 +8,10 @@ namespace LTW.Areas.Admin.Controllers
     public abstract class QuanLyChungController<T> : AdminBaseController where T : class, new()
     {
         protected readonly AppDb _context;
-        protected QuanLyChungController(AppDb context) { _context = context; }
+        protected QuanLyChungController(AppDb context)
+        {
+            _context = context;
+        }
 
         protected abstract DbSet<T> Bang { get; }
         protected abstract string TenGoi { get; }
@@ -20,7 +23,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Index(string? q)
         {
             var d = Bang.AsNoTracking();
-            if (!string.IsNullOrWhiteSpace(q)) d = TimKiem(d, q.Trim());
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                d = TimKiem(d, q.Trim());
+            }
             ViewBag.Q = q;
             return View(await SapXep(d).ToListAsync());
         }
@@ -32,7 +38,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Create(IFormCollection _)
         {
             var e = new T();
-            if (!await Nap(e)) return View("Form", e);
+            if (!await Nap(e))
+            {
+                return View("Form", e);
+            }
             Bang.Add(e);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
@@ -42,7 +51,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var e = await Bang.FindAsync(id);
-            if (e == null) return NotFound();
+            if (e == null)
+            {
+                return NotFound();
+            }
             return View("Form", e);
         }
 
@@ -50,8 +62,14 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(int id, IFormCollection _)
         {
             var e = await Bang.FindAsync(id);
-            if (e == null) return NotFound();
-            if (!await Nap(e)) return View("Form", e);
+            if (e == null)
+            {
+                return NotFound();
+            }
+            if (!await Nap(e))
+            {
+                return View("Form", e);
+            }
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }

@@ -12,7 +12,10 @@ namespace LTW.Areas.Admin.Controllers
     public abstract class QuanLyConController<T> : AdminBaseController where T : class
     {
         protected readonly AppDb _context;
-        protected QuanLyConController(AppDb context) { _context = context; }
+        protected QuanLyConController(AppDb context)
+        {
+            _context = context;
+        }
 
         // ── Phần lớp con phải khai báo ──
         protected abstract string ThamSoCha { get; }      // tên tham số chuyến cha trên URL: "bay" / "tau" / "thuyen"
@@ -26,15 +29,24 @@ namespace LTW.Areas.Admin.Controllers
         protected async Task<IActionResult> HienFormMoi(int maCha)
         {
             var e = await TaoMoi(maCha);
-            if (e == null) return NotFound();
+            if (e == null)
+            {
+                return NotFound();
+            }
             return View("Form", e);
         }
 
         protected async Task<IActionResult> LuuMoi(int maCha)
         {
             var e = await TaoMoi(maCha);
-            if (e == null) return NotFound();
-            if (!await Nap(e)) return View("Form", e);
+            if (e == null)
+            {
+                return NotFound();
+            }
+            if (!await Nap(e))
+            {
+                return View("Form", e);
+            }
             Bang.Add(e);
             await _context.SaveChangesAsync();
             return VeDanhSach(maCha);
@@ -44,7 +56,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             var e = await TimKemCha(id);
-            if (e == null) return NotFound();
+            if (e == null)
+            {
+                return NotFound();
+            }
             return View("Form", e);
         }
 
@@ -52,8 +67,14 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Edit(int id, IFormCollection _)
         {
             var e = await TimKemCha(id);
-            if (e == null) return NotFound();
-            if (!await Nap(e)) return View("Form", e);
+            if (e == null)
+            {
+                return NotFound();
+            }
+            if (!await Nap(e))
+            {
+                return View("Form", e);
+            }
             await _context.SaveChangesAsync();
             return VeDanhSach(MaCha(e));
         }
@@ -63,7 +84,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Xoa(int id)
         {
             var e = await Bang.FindAsync(id);
-            if (e == null) return NotFound();
+            if (e == null)
+            {
+                return NotFound();
+            }
             Bang.Remove(e);
             await _context.SaveChangesAsync();
             return VeDanhSach(MaCha(e));

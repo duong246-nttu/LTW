@@ -6,7 +6,9 @@ namespace LTW.Areas.Admin.Controllers
 {
     public class PhongController : QuanLyConController<PhongDuThuyen>
     {
-        public PhongController(AppDb context) : base(context) { }
+        public PhongController(AppDb context) : base(context)
+        {
+        }
 
         protected override string ThamSoCha => "thuyen";
         protected override DbSet<PhongDuThuyen> Bang => _context.PhongDuThuyens;
@@ -16,7 +18,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Index(int thuyen)
         {
             var t = await _context.DuThuyens.AsNoTracking().FirstOrDefaultAsync(x => x.Ma == thuyen);
-            if (t == null) return NotFound();
+            if (t == null)
+            {
+                return NotFound();
+            }
             ViewBag.Thuyen = t;
             return View(await Bang.AsNoTracking().Where(p => p.MaDuThuyen == thuyen).OrderBy(p => p.Gia).ToListAsync());
         }

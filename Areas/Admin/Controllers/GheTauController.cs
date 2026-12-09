@@ -6,7 +6,9 @@ namespace LTW.Areas.Admin.Controllers
 {
     public class GheTauController : QuanLyConController<GheTau>
     {
-        public GheTauController(AppDb context) : base(context) { }
+        public GheTauController(AppDb context) : base(context)
+        {
+        }
 
         protected override string ThamSoCha => "tau";
         protected override DbSet<GheTau> Bang => _context.GheTaus;
@@ -16,7 +18,10 @@ namespace LTW.Areas.Admin.Controllers
         public async Task<IActionResult> Index(int tau)
         {
             var t = await _context.ChuyenTaus.AsNoTracking().FirstOrDefaultAsync(x => x.Ma == tau);
-            if (t == null) return NotFound();
+            if (t == null)
+            {
+                return NotFound();
+            }
             ViewBag.Tau = t;
             return View(await Bang.AsNoTracking().Where(g => g.MaChuyenTau == tau).OrderBy(g => g.Gia).ToListAsync());
         }

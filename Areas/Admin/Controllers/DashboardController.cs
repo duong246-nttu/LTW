@@ -7,7 +7,10 @@ namespace LTW.Areas.Admin.Controllers
     public class DashboardController : AdminBaseController
     {
         private readonly AppDb _context;
-        public DashboardController(AppDb context) { _context = context; }
+        public DashboardController(AppDb context)
+        {
+            _context = context;
+        }
 
         public async Task<IActionResult> Index()
         {
