@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LTW")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34365ecd51660e5f297ab392763fec4a689cbf69")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ae7fb69656d02aa34d10f7502ffcfc12816dc1")]
 [assembly: System.Reflection.AssemblyProductAttribute("LTW")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LTW")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
